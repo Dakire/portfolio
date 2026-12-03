@@ -24,17 +24,17 @@
     "@grichard/tools-core": "workspace:*",
     "@grichard/ui": "workspace:*",
     "astro": "^7.4.13",
-    "lucide-preact": "^1.77.0",
-    "preact": "^11.0.1"
+    "lucide-preact": "^1.84.0",
+    "preact": "^11.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@grichard/config": "workspace:*",
     "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.5",
     "minisearch": "^7.2.0",
-    "oxlint": "^1.94.0",
+    "oxlint": "^1.95.0",
     "pagefind": "^1.6.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
