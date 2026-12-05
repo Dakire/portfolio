@@ -1,4 +1,4 @@
-# Déploiement (OVH hosting-free, FTP/SFTP)
+# Déploiement (OVH hosting-perso, FTP/SFTP)
 
 **Push direct sur `main` = mise en production.** Il n'y a ni pull request ni préproduction : chaque push sur `main` déclenche la CI, et le workflow **Déploiement** livre automatiquement en production le commit exact que la CI vient de valider. La vérification se fait donc **avant** le push, en local (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 

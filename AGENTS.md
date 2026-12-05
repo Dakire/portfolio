@@ -4,7 +4,7 @@ Instructions pour les agents de code (tout outil). Version détaillée pour Clau
 
 ## Projet et contrainte d'hébergement
 
-Monorepo de grichard.eu. Production sur OVH mutualisé : **fichiers statiques + PHP 8.5 uniquement**, accès **FTP seul** (ni SSH, ni MySQL, ni Node, ni Docker). Node et pnpm ne servent qu'au build (local, GitHub Actions). Le site en ligne est `apps/web` + `apps/api` ; l'ancien site reste dans `legacy/` (référence, à ne pas supprimer sans accord du propriétaire).
+Monorepo de grichard.eu. Production sur OVH mutualisé : **fichiers statiques + PHP 8.5 uniquement**, offre « hosting-perso », accès **FTP/SFTP seul** (ni SSH, ni Node, ni Docker ; 5 bases MySQL 8.4 disponibles, encore inutilisées, le portail reste sur SQLite). Node et pnpm ne servent qu'au build (local, GitHub Actions). Le site en ligne est `apps/web` + `apps/api` ; l'ancien site reste dans `legacy/` (référence, à ne pas supprimer sans accord du propriétaire).
 
 ## Commandes
 
