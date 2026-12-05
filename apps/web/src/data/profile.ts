@@ -350,6 +350,10 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         desc: "Projet étudiant qui suit les jets de célébrités : une application Angular, une base Firebase (avec un export JSON pour l'essayer) et un serveur Express local.",
         tags: ['Angular', 'Express', 'Firebase'],
         href: 'https://github.com/ju-rouaux/JetTracker',
+        image: {
+          src: '/img/projets/jettracker.jpg',
+          alt: "Écran-titre de la vidéo de démonstration de JetTracker : un avion et le nom de l'application",
+        },
       },
       {
         slug: 'star-seeker',
@@ -358,6 +362,10 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         desc: "Un rogue-like spatial, inspiré de The Binding of Isaac, développé de zéro avec SDL2 dans un projet étudiant de deuxième année : on explore les planètes de galaxies générées aléatoirement, on combat des monstres et l'expérience se conserve d'une partie à l'autre.",
         tags: ['SDL2', 'Makefile', 'Jeu vidéo'],
         href: 'https://github.com/ju-rouaux/Star-Seeker',
+        image: {
+          src: '/img/projets/star-seeker.jpg',
+          alt: 'Capture de Star Seeker : le vaisseau du joueur, ses points de vie en cœurs et un monstre dans une salle bleue',
+        },
       },
       {
         slug: 'nurikabe',
@@ -395,6 +403,32 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         image: {
           src: '/img/projets/notedock.png',
           alt: "Capture de NoteDock en thème sombre : des tâches avec projet, échéance et priorité, puis des notes colorées dans un panneau d'application",
+        },
+      },
+      {
+        slug: 'tidy-later',
+        skill: 'dev',
+        kind: 'perso',
+        title: 'Tidy Later (extension YouTube)',
+        desc: 'Une extension Chrome (Manifest V3) pour trier, filtrer et nettoyer la playlist « À regarder plus tard » de YouTube, même avec plusieurs milliers de vidéos : tableau de bord virtualisé, tri et filtres par durée, date et vues, sélection par plage, déplacement vers une autre playlist et export CSV. Dépôt privé.',
+        tags: ['JavaScript', 'Manifest V3', 'Extension Chrome'],
+      },
+      {
+        slug: 'tixia-support-hub',
+        skill: 'dev',
+        title: 'Tixia Support Hub (extension Gmail)',
+        desc: 'Une extension Chrome pour Gmail qui ajoute une boîte partagée, un mini-CRM et un suivi du temps passé, sans serveur : tout repose sur les libellés Gmail, Google Sheets, Google Contacts et le stockage de Chrome. Chrono par message, notes internes, fusion et scission de fils. Dépôt privé.',
+        tags: ['TypeScript', 'Manifest V3', 'Gmail', 'Google Sheets'],
+      },
+      {
+        slug: 'prompt-optimizer',
+        skill: 'dev',
+        title: 'Prompt Optimizer (extension Chrome)',
+        desc: "Une extension Chrome qui transforme une idée brute en prompt structuré (rôle, contexte, tâche, contraintes, format de sortie). Sans serveur : elle appelle l'API du fournisseur choisi (OpenAI, Anthropic ou Groq) avec la clé de l'utilisateur, avec des permissions minimales et des tests. Dépôt privé.",
+        tags: ['JavaScript', 'Manifest V3', 'API IA'],
+        image: {
+          src: '/img/projets/prompt-optimizer.png',
+          alt: 'Capture de la popup de Prompt Optimizer en thème sombre : une idée saisie et le prompt structuré obtenu',
         },
       },
     ],
@@ -672,6 +706,10 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         desc: "A student project that tracks celebrities' jets: an Angular app, a Firebase database (with a JSON export to try it out) and a local Express server.",
         tags: ['Angular', 'Express', 'Firebase'],
         href: 'https://github.com/ju-rouaux/JetTracker',
+        image: {
+          src: '/img/projets/jettracker.jpg',
+          alt: 'Title card of the JetTracker demo video: an airplane and the app name',
+        },
       },
       {
         slug: 'star-seeker',
@@ -680,6 +718,10 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         desc: 'A space rogue-like inspired by The Binding of Isaac, built from scratch with SDL2 in a second-year student project: you explore the planets of randomly generated galaxies, fight monsters, and experience carries over from one run to the next.',
         tags: ['SDL2', 'Makefile', 'Video game'],
         href: 'https://github.com/ju-rouaux/Star-Seeker',
+        image: {
+          src: '/img/projets/star-seeker.jpg',
+          alt: 'Screenshot of Star Seeker: the player ship, hearts for health and a monster in a blue room',
+        },
       },
       {
         slug: 'nurikabe',
@@ -717,6 +759,32 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         image: {
           src: '/img/projets/notedock.png',
           alt: 'Screenshot of NoteDock in dark theme: tasks with project, due date and priority, then colored notes in an application panel',
+        },
+      },
+      {
+        slug: 'tidy-later',
+        skill: 'dev',
+        kind: 'perso',
+        title: 'Tidy Later (YouTube extension)',
+        desc: 'A Chrome extension (Manifest V3) to sort, filter and clean up YouTube\'s "Watch later" playlist, even with thousands of videos: virtualized dashboard, sorting and filters by length, date and views, range selection, move to another playlist and CSV export. Private repository.',
+        tags: ['JavaScript', 'Manifest V3', 'Chrome extension'],
+      },
+      {
+        slug: 'tixia-support-hub',
+        skill: 'dev',
+        title: 'Tixia Support Hub (Gmail extension)',
+        desc: 'A Chrome extension for Gmail that adds a shared inbox, a mini-CRM and time tracking, with no server: everything relies on Gmail labels, Google Sheets, Google Contacts and Chrome storage. Per-message timer, internal notes, thread merge and split. Private repository.',
+        tags: ['TypeScript', 'Manifest V3', 'Gmail', 'Google Sheets'],
+      },
+      {
+        slug: 'prompt-optimizer',
+        skill: 'dev',
+        title: 'Prompt Optimizer (Chrome extension)',
+        desc: "A Chrome extension that turns a raw idea into a structured prompt (role, context, task, constraints, output format). No backend: it calls the chosen provider's API (OpenAI, Anthropic or Groq) with the user's own key, with minimal permissions and tests. Private repository.",
+        tags: ['JavaScript', 'Manifest V3', 'AI API'],
+        image: {
+          src: '/img/projets/prompt-optimizer.png',
+          alt: 'Screenshot of the Prompt Optimizer popup in dark theme: a typed idea and the resulting structured prompt',
         },
       },
     ],
