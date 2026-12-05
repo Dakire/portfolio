@@ -384,6 +384,19 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
           alt: 'Capture de StreamDak en thème sombre : une grille de boutons de raccourcis',
         },
       },
+      {
+        slug: 'notedock',
+        skill: 'dev',
+        kind: 'perso',
+        title: 'NoteDock (notes et tâches dans un panneau)',
+        desc: "Une application de bureau qui range notes, tâches et projets dans un panneau ancré au bord de l'écran, ou flottant. Données locales, sans compte obligatoire : Kanban, tâches récurrentes, rappels, notes chiffrées, historique des versions, synchronisation Google Tasks, Agenda, Drive et Contacts avec ses propres identifiants, import Google Keep et mises à jour automatiques.",
+        tags: ['Electron', 'JavaScript', 'Windows', 'Productivité'],
+        href: 'https://github.com/Dakire/notedock',
+        image: {
+          src: '/img/projets/notedock.png',
+          alt: "Capture de NoteDock en thème sombre : des tâches avec projet, échéance et priorité, puis des notes colorées dans un panneau d'application",
+        },
+      },
     ],
     educationTitle: 'Formation & langues',
     education: [
@@ -691,6 +704,19 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         image: {
           src: '/img/projets/streamdak.png',
           alt: 'Screenshot of StreamDak in dark theme: a grid of shortcut buttons',
+        },
+      },
+      {
+        slug: 'notedock',
+        skill: 'dev',
+        kind: 'perso',
+        title: 'NoteDock (notes and tasks in a side panel)',
+        desc: 'A desktop app that keeps notes, tasks and projects in a panel docked to the screen edge, or floating. Local data, no account required: Kanban, recurring tasks, reminders, encrypted notes, version history, Google Tasks, Calendar, Drive and Contacts sync with your own credentials, Google Keep import and automatic updates.',
+        tags: ['Electron', 'JavaScript', 'Windows', 'Productivity'],
+        href: 'https://github.com/Dakire/notedock',
+        image: {
+          src: '/img/projets/notedock.png',
+          alt: 'Screenshot of NoteDock in dark theme: tasks with project, due date and priority, then colored notes in an application panel',
         },
       },
     ],
