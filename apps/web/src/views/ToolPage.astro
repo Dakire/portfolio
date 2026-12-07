@@ -21,6 +21,7 @@ import SubnetCalculator from '../tools/subnet/Tool';
 import UnitConverter from '../tools/units/Tool';
 import SeoTool from '../tools/seo/Tool';
 import SitemapTool from '../tools/sitemap/Tool';
+import TlsTool from '../tools/tls/Tool';
 
 interface Props {
   lang: Lang;
@@ -41,6 +42,7 @@ const PRIVACY_NOTE = [
   'seo',
   'sitemap',
   'qr',
+  'tls',
 ];
 const privacy = PRIVACY_NOTE.includes(tool.id) ? (ui.seo.privacy ?? ui.privacy) : undefined;
 const hub = HUB[lang];
@@ -120,6 +122,7 @@ const ld = {
       {toolId === 'units' && <UnitConverter client:load lang={lang} />}
       {toolId === 'seo' && <SeoTool client:load lang={lang} />}
       {toolId === 'sitemap' && <SitemapTool client:load lang={lang} />}
+      {toolId === 'tls' && <TlsTool client:load lang={lang} />}
       {toolId === 'qr' && <QrGenerator client:visible lang={lang} />}
     </div>
 

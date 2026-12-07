@@ -13,6 +13,7 @@ import {
   QrCode,
   ScanSearch,
   Scissors,
+  ShieldCheck,
 } from 'lucide-preact';
 import type { ToolIcon } from './types';
 
@@ -30,4 +31,5 @@ export const TOOL_ICONS = {
   search: ScanSearch,
   sitemap: ListTree,
   qr: QrCode,
+  certificate: ShieldCheck,
 } as const satisfies Record<ToolIcon, unknown>;

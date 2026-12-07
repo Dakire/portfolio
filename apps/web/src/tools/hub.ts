@@ -52,14 +52,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'web',
-    tools: ['seo', 'sitemap'],
+    tools: ['seo', 'sitemap', 'tls'],
     fr: {
       title: 'Sites web et SEO',
-      text: 'Auditer une page ou un sitemap comme le ferait un moteur de recherche.',
+      text: 'Auditer une page ou un sitemap comme le ferait un moteur de recherche, vérifier la chaîne de certificats d’un site.',
     },
     en: {
       title: 'Websites and SEO',
-      text: 'Audit a page or a sitemap the way a search engine would.',
+      text: 'Audit a page or a sitemap the way a search engine would, check a site’s certificate chain.',
     },
   },
   {

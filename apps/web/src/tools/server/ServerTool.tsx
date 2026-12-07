@@ -18,7 +18,7 @@ import Field from '../ui/Field';
 import { downloadBlob } from '../ui/download';
 import type { CheckStatus, Described, ServerCheck, ServerReport, ServerToolTexts } from './types';
 
-// Outil serveur (rapport SEO, vérificateur de sitemap) : formulaire (adresse + Turnstile), appel de tools.php, rapport
+// Outil serveur (rapport SEO, vérificateur de sitemap, vérificateur P-256) : formulaire (adresse + Turnstile), appel de tools.php, rapport
 // classé par gravité (critique, important, info) avec la correction de chaque point, export JSON et impression.
 
 const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
@@ -233,7 +233,7 @@ function Report<R extends ServerReport>({
 
 interface Props<R extends ServerReport> extends Common {
   /** Identifiant de l'outil côté serveur (tools.php). */
-  tool: 'seo' | 'sitemap';
+  tool: 'seo' | 'sitemap' | 'tls';
   /** Préfixe du fichier exporté (ex. « rapport-seo »). */
   filePrefix: string;
   /** Blocs propres à l'outil, affichés entre les points à corriger et les contrôles conformes. */

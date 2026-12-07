@@ -25,7 +25,7 @@ export const SKILL_RELATED: Record<SkillId, Related> = {
       'securiser-microsoft-365-google-workspace-reglages-de-base',
       'spf-dkim-dmarc-expliques',
     ],
-    tools: ['password', 'email-headers'],
+    tools: ['password', 'email-headers', 'tls'],
   },
   messaging: {
     posts: [

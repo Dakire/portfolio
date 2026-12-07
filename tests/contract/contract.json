@@ -220,6 +220,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/verificateur-p256/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/p256-checker/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/formateur-json/",
       "type": "text/html"
     },

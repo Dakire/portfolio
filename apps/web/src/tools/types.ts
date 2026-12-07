@@ -40,4 +40,5 @@ export type ToolIcon =
   | 'globe'
   | 'search'
   | 'sitemap'
-  | 'qr';
+  | 'qr'
+  | 'certificate';

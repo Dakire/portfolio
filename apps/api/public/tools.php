@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Point d'entrée des outils serveur (rapport SEO, vérificateur de sitemap), déployé à la racine web : https://grichard.eu/tools.php
+// Point d'entrée des outils serveur (rapport SEO, vérificateur de sitemap, vérificateur de chaîne TLS P-256), déployé à la racine web : https://grichard.eu/tools.php
 // Tout le code vit hors de la racine web : app/api/ (classes et vendor/) et private/ (configuration, quotas, journaux).
 // Aucune URL analysée n'est conservée : ni journal, ni fichier, ni base.
 
@@ -17,6 +17,8 @@ use Grichard\Api\Net\SafeHttpClient;
 use Grichard\Api\Net\Url;
 use Grichard\Api\Seo\SeoAnalyzer;
 use Grichard\Api\Sitemap\SitemapChecker;
+use Grichard\Api\Tls\ChainInspector;
+use Grichard\Api\Tls\StreamPeerChainFetcher;
 use Grichard\Api\Tools\ToolGuard;
 use Grichard\Api\Tools\ToolsHandler;
 
@@ -62,10 +64,12 @@ $client = static fn(float $budget): SafeHttpClient => new SafeHttpClient(new Cur
 
 $handler = new ToolsHandler(
     // quotas par heure : global, puis par visiteur (le sitemap déclenche jusqu'à ~30 requêtes, il est plus limité)
-    guards: ['seo' => $guard('seo', 150, 12), 'sitemap' => $guard('sitemap', 80, 6)],
+    guards: ['seo' => $guard('seo', 150, 12), 'sitemap' => $guard('sitemap', 80, 6), 'tls' => $guard('tls', 300, 20)],
     tools: [
         'seo' => static fn(Url $url): array => new SeoAnalyzer($client(22.0))->analyze($url),
         'sitemap' => static fn(Url $url): array => new SitemapChecker($client(25.0))->check($url),
+        // une seule poignée de main TLS, sans requête HTTP
+        'tls' => static fn(Url $url): array => new ChainInspector(new DnsResolver(), new StreamPeerChainFetcher(), static fn(): int => time())->inspect($url),
     ],
 );
 

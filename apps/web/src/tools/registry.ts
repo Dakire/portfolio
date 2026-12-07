@@ -16,6 +16,7 @@ import { SUBNET } from './subnet/text';
 import type { ToolIcon, ToolTexts } from './types';
 import { SEO_TOOL } from './seo/text';
 import { SITEMAP_TOOL } from './sitemap/text';
+import { TLS_TOOL } from './tls/text';
 import { UNITS_TOOL } from './units/text';
 
 export const TOOLS_BASE: Record<Lang, string> = {
@@ -94,6 +95,12 @@ export const TOOLS = [
     slug: { fr: 'generateur-qr-code', en: 'qr-code-generator' },
     icon: 'qr',
     text: QR_TOOL,
+  },
+  {
+    id: 'tls',
+    slug: { fr: 'verificateur-p256', en: 'p256-checker' },
+    icon: 'certificate',
+    text: TLS_TOOL,
   },
 ] as const satisfies readonly ToolDef[];
 

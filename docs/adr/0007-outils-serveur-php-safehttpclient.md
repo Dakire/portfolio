@@ -39,3 +39,6 @@
   - une classe dans `apps/api/src/<Outil>/` ;
   - une entrée dans `tools.php` (garde-fou et quota) ;
   - un dossier `apps/web/src/tools/<id>/` qui réutilise `tools/server/ServerTool.tsx`.
+- Le vérificateur P-256 (décembre 2026, `apps/api/src/Tls/`) ne fait pas de requête HTTP : il ouvre une seule connexion TLS
+  (extension openssl de PHP, pas cURL) vers l'IP déjà validée par `IpPolicy`, avec le nom en SNI, lit la chaîne servie et
+  ferme. Mêmes règles que `SafeHttpClient` : refus si une seule adresse du nom n'est pas publique, pas de seconde résolution.
