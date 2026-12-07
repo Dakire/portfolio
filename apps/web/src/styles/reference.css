@@ -21,11 +21,14 @@
 /* ---------- Page d'un aide-mémoire ---------- */
 .ref-page {
   display: grid;
+  /* colonne bornée : un contenu large (code, tableau) défile dans son cadre au lieu d'élargir la page */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
   padding-bottom: var(--space-section);
 }
 .ref-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 .ref-block > .rubric {
@@ -119,7 +122,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
+  margin: var(--space-5) 0 0; /* air sous le champ de recherche (la marge de .stack-lg serait écrasée ici) */
   padding: 0;
   border: 0;
 }
@@ -158,7 +161,7 @@
 }
 
 .ref-status {
-  margin: 0;
+  margin: var(--space-3) 0 0;
   min-height: 1.5em;
   color: var(--muted);
   font-family: var(--font-mono);

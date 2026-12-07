@@ -253,6 +253,8 @@
 .checks .check-box {
   grid-row: 1 / span 2;
   align-self: start;
+  /* même corps que le titre de la ligne (même interlignage hérité) : l'invite tombe sur sa ligne */
+  font-size: var(--text-lg);
 }
 @media (min-width: 56rem) {
   .checks a {
@@ -808,6 +810,11 @@
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-label);
+}
+/* Technologies séparées par un point médian, comme sur l'accueil : « Windows Server · MDT » se lit sans ambiguïté */
+.pcard-tags li + li::before {
+  content: '·';
+  margin-right: var(--space-2);
 }
 .pcard-links {
   position: relative;

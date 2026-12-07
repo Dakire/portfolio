@@ -58,7 +58,7 @@ export default function ProjectGrid({ items, labels }: Props) {
 
   return (
     <div class="pgrid">
-      <div class="pgrid-filters">
+      <div class="pgrid-filters" data-pagefind-ignore>
         <div role="group" aria-label={labels.category} class="pgrid-group">
           {chip('', skill, setSkill, labels.all)}
           {categories.map(([id, name]) => chip(id, skill, setSkill, name))}

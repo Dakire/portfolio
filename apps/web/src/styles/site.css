@@ -639,6 +639,10 @@ html:has(.consent) {
   font-size: var(--text-sm);
 }
 .footer-title {
+  /* même hauteur pour toutes les colonnes, que le titre soit un lien (24 px) ou non */
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
   margin-bottom: var(--space-2);
   color: var(--muted);
   font-family: var(--font-mono);
@@ -842,6 +846,7 @@ ol.row {
   display: flex;
   align-items: center;
   min-height: var(--target);
+  padding-block: var(--space-2); /* un lien sur deux lignes garde de l'air contre ses filets */
   border-bottom: 1px solid var(--line);
 }
 .link-list li:last-child {

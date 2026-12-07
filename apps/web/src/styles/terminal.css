@@ -256,6 +256,9 @@ html[data-terminal-max] {
 .term-plain {
   margin-top: var(--space-7);
 }
+.term-plain > * + * {
+  margin-top: var(--space-3);
+}
 .term-plain h3 {
-  margin-top: var(--space-4);
+  margin-top: var(--space-5);
 }

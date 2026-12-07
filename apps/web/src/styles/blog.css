@@ -102,6 +102,7 @@
 .post-row-body .ledger-sub {
   font-weight: 400;
   font-size: var(--text-base);
+  line-height: var(--leading-snug);
 }
 @media (min-width: 48rem) {
   .post-row {
@@ -174,6 +175,11 @@
 /* Rythme de l'en-tête d'article : .sev et .art-meta remettent leur marge à zéro, on la repose ici */
 .post-head.stack > * + * {
   margin-top: var(--space-4);
+}
+.post-head.stack > .sev {
+  margin-top: var(
+    --space-5
+  ); /* le double filet du tampon déborde de sa boîte : un cran de plus sous le titre */
 }
 .post-head.stack > .art-meta {
   margin-top: var(--space-5);
@@ -593,7 +599,7 @@ article > footer .row a {
     overflow-x: auto;
   }
   .diagram svg {
-    min-width: 40rem;
+    min-width: 46rem;
   }
   .diagram figcaption {
     position: sticky;
@@ -623,6 +629,10 @@ article > footer .row a {
 .code-wrap {
   position: relative;
 }
+/* Paragraphes et blocs de code imbriqués dans une liste d'article : même rythme qu'au premier niveau */
+.post-body li > * + * {
+  margin-top: var(--space-3);
+}
 .code-copy {
   position: absolute;
   top: var(--space-2);
@@ -648,6 +658,10 @@ article > footer .row a {
 .post-pager {
   display: grid;
   gap: var(--space-4);
+}
+/* Pied d'article (auteur, copie du lien, pagination, étiquettes) : .row remet sa marge à zéro, on repose le rythme */
+article > footer.stack > * + * {
+  margin-top: var(--space-5);
 }
 .post-pager a {
   display: grid;

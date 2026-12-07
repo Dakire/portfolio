@@ -289,6 +289,10 @@ legend {
   border-radius: var(--radius-sm);
   color: var(--body);
 }
+.filedrop-wrap > .field-hint,
+.filedrop-wrap > .field-error {
+  margin-top: var(--space-2);
+}
 .filedrop.is-over {
   border-color: var(--ink);
   background: var(--sunk);
@@ -1610,7 +1614,7 @@ legend {
 }
 @media (min-width: 56rem) {
   .tool-row {
-    grid-template-columns: 5rem minmax(0, 20rem) minmax(0, 1fr) auto;
+    grid-template-columns: 5rem minmax(0, 22rem) minmax(0, 1fr) auto;
     align-items: baseline;
   }
   .tool-row-ref {
@@ -1618,6 +1622,9 @@ legend {
   }
   .tool-row-title {
     grid-column: 2;
+    /* en colonne, un cran plus petit : le nom tient sur une ou deux lignes au lieu de trois */
+    font-size: var(--text-lg);
+    line-height: var(--leading-tight);
   }
   .tool-row-text {
     grid-column: 3;
@@ -1633,7 +1640,10 @@ legend {
 .tool-page {
   padding-bottom: var(--space-section);
 }
-.tool-block {
+.tool-block,
+.tool-block.tool-section {
+  /* une seule largeur pour toutes les rubriques d'une page d'outil : filets de titre alignés */
+  max-width: 56rem;
   margin-top: var(--space-section);
 }
 .tool-block > h2 {

@@ -993,9 +993,10 @@ hr {
   align-items: center;
   min-height: var(--target);
 }
-.crumbs li:not(:last-child)::after {
+/* Séparateur porté par l'élément suivant : un retour à la ligne ne laisse jamais « / » seul en fin de ligne */
+.crumbs li:not(:first-child)::before {
   content: '/';
-  margin-left: var(--space-2);
+  margin-right: var(--space-2);
   color: var(--muted);
 }
 .crumbs a {
@@ -1044,8 +1045,10 @@ hr {
   justify-content: space-between;
   gap: var(--space-5);
   padding: clamp(var(--space-5), 2vw + 1rem, var(--space-7));
-  border: var(--stroke) solid var(--ink);
-  background: var(--raised);
+  /* même fiche que le contact de l'accueil : filet fin, coins doux */
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 .cta-band h2 {
   font-size: var(--text-xl);

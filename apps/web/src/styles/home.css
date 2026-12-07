@@ -350,6 +350,7 @@
   list-style: none;
 }
 .hm-toolgroup li {
+  padding-block: var(--space-1);
   border-top: 1px solid var(--line);
 }
 .hm-toolgroup a {
@@ -424,5 +425,14 @@
   }
   .hm-toolgroups {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Le groupe le plus long (4e) occupe deux rangées ; le 5e (cheatsheets) se range sous le premier au lieu de laisser
+     un grand vide sous les colonnes courtes. */
+  .hm-toolgroup:nth-child(4) {
+    grid-row: span 2;
+  }
+  .hm-toolgroup:nth-child(5) {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
