@@ -1,6 +1,7 @@
 ---
 // Page « Ressources » : présente le blog, les outils et les cheatsheets comme le prolongement du métier,
 // avec des situations concrètes (et des exemples à saisir) pour savoir laquelle ouvrir.
+import TitleText from '../components/TitleText.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import '../styles/reference.css';
@@ -140,7 +141,7 @@ const examples = (
               <a class="ledger-row" href={postPath(lang, post.slug)}>
                 <span class="ledger-meta">{ticketOf(post.data.date, post.data.category)}</span>
                 <span class="ledger-title">
-                  {post.data.title}
+                  <TitleText text={post.data.title} />
                   <span class="ledger-sub">
                     {CATEGORIES[post.data.category]?.[lang]} ·{' '}
                     <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>

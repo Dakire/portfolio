@@ -1,0 +1,11 @@
+---
+// Titre mis en forme (lib/typo.ts) : « P-256 » jamais coupé en fin de ligne, espace insécable avant « : ; ! ? ».
+import { titleSegments } from '../lib/typo';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+{titleSegments(text).map((s) => (s.keep ? <span class="nobreak">{s.text}</span> : s.text))}

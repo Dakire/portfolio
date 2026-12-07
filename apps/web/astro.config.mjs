@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import rehypeBase from './src/lib/rehype-base.mjs';
 import rehypeTableScroll from './src/lib/rehype-table-scroll.mjs';
+import rehypeFrSpaces from './src/lib/rehype-fr-spaces.mjs';
 import { sourceDates } from './scripts/lib/lastmod.mjs';
 
 // Préproduction : le site est servi depuis un sous-dossier (SITE_BASE=/preprod/). Production : racine.
@@ -100,7 +101,9 @@ export default defineConfig({
   markdown: {
     // Coloration au build (aucun JavaScript côté visiteur) ; couleurs par variables CSS, une par thème (voir styles/site.css).
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
-    processor: unified({ rehypePlugins: [rehypeTableScroll, [rehypeBase, { base }]] }),
+    processor: unified({
+      rehypePlugins: [rehypeTableScroll, rehypeFrSpaces, [rehypeBase, { base }]],
+    }),
   },
   integrations: [
     requireTurnstileKey,

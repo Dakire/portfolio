@@ -11,8 +11,8 @@ export interface Segment {
 const NBSP = '\u00a0';
 
 /** Espace insécable avant « : ; ! ? » et à l'intérieur des guillemets : la ponctuation haute ne commence jamais une ligne. */
-export function frSpaces(text: string): string {
-  return text.replace(/ ([:;!?\u00bb])/g, `${NBSP}$1`).replace(/\u00ab /g, `\u00ab${NBSP}`);
+export function frSpaces(text: string | undefined): string {
+  return (text ?? '').replace(/ ([:;!?\u00bb])/g, `${NBSP}$1`).replace(/\u00ab /g, `\u00ab${NBSP}`);
 }
 
 const COMPOUND = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*-\p{N}[\p{L}\p{N}.]*)/u;

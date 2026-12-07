@@ -6,6 +6,8 @@ import { PROFILE } from '../data/content';
 import { getPosts, postPath } from '../lib/blog';
 import { ROUTES, SITE, type Alternates, type Lang } from '../lib/i18n';
 import { crumbs } from '../lib/crumbs';
+import { frSpaces } from '../lib/typo';
+import TitleText from '../components/TitleText.astro';
 import { breadcrumbLd } from '../lib/seo';
 import { HUB } from '../tools/hub';
 import { findTool, toolPath, toolUi, type ToolId } from '../tools/registry';
@@ -131,7 +133,7 @@ const ld = {
         {ui.seo.what.map(([name, text]) => (
           <li>
             <h3>{name}</h3>
-            <p>{text}</p>
+            <p>{frSpaces(text)}</p>
           </li>
         ))}
       </ul>
@@ -139,7 +141,7 @@ const ld = {
 
     <section aria-labelledby="how-title" class="tool-section tool-block">
       <h2 id="how-title">{ui.seo.howTitle}</h2>
-      <p>{ui.seo.how}</p>
+      <p>{frSpaces(ui.seo.how)}</p>
     </section>
 
     <section aria-labelledby="faq-title" class="tool-section tool-block">
@@ -147,8 +149,8 @@ const ld = {
       <div class="faq">
         {ui.seo.faq.map(([question, answer]) => (
           <details>
-            <summary>{question}</summary>
-            <p>{answer}</p>
+            <summary>{frSpaces(question)}</summary>
+            <p>{frSpaces(answer)}</p>
           </details>
         ))}
       </div>
@@ -157,7 +159,7 @@ const ld = {
     {privacy && (
       <section aria-labelledby="privacy-title" class="tool-section tool-block">
         <h2 id="privacy-title">{hub.privacyTitle}</h2>
-        <p>{privacy}</p>
+        <p>{frSpaces(privacy)}</p>
       </section>
     )}
 
@@ -167,7 +169,9 @@ const ld = {
         <ul>
           {related.map((p) => (
             <li>
-              <a href={postPath(lang, p.slug)}>{p.data.title}</a>
+              <a href={postPath(lang, p.slug)}>
+                <TitleText text={p.data.title} />
+              </a>
             </li>
           ))}
         </ul>

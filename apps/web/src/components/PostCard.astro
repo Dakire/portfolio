@@ -1,6 +1,7 @@
 ---
 // Entrée de blog en fiche : ticket, titre, description. Utilisée hors du blog (page Ressources) ; le blog lui-même liste
 // ses articles en lignes de registre (views/BlogIndex.astro).
+import TitleText from './TitleText.astro';
 import Tag from '@grichard/ui/components/Tag.astro';
 import { CATEGORIES, formatDate, isoDate, postPath, readingMinutes, type Post } from '../lib/blog';
 import { ticketOf } from '../lib/ticket';
@@ -18,7 +19,9 @@ const { post, minLabel } = Astro.props;
     <b>{ticketOf(post.data.date, post.data.category)}</b>
   </p>
   <h3>
-    <a href={postPath(post.lang, post.slug)}>{post.data.title}</a>
+    <a href={postPath(post.lang, post.slug)}>
+      <TitleText text={post.data.title} />
+    </a>
   </h3>
   <p class="post-card-text">{post.data.description}</p>
   <p class="meta post-meta">

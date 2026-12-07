@@ -1,4 +1,5 @@
 ---
+import TitleText from '../components/TitleText.astro';
 import { frSpaces, titleSegments } from '../lib/typo';
 import { render } from 'astro:content';
 import Button from '@grichard/ui/components/Button.astro';
@@ -307,7 +308,7 @@ const crumbs = [
             {prev ? (
               <a href={postPath(prev.lang, prev.slug)} rel="prev">
                 <span class="label">{lang === 'fr' ? 'Plus ancien' : 'Older'}</span>
-                {prev.data.title}
+                <TitleText text={prev.data.title} />
               </a>
             ) : (
               <span />
@@ -315,7 +316,7 @@ const crumbs = [
             {next ? (
               <a href={postPath(next.lang, next.slug)} rel="next">
                 <span class="label">{lang === 'fr' ? 'Plus récent' : 'Newer'}</span>
-                {next.data.title}
+                <TitleText text={next.data.title} />
               </a>
             ) : (
               <span />
@@ -345,7 +346,7 @@ const crumbs = [
               <a class="ledger-row" href={postPath(p.lang, p.slug)}>
                 <span class="ledger-meta">{ticketOf(p.data.date, p.data.category)}</span>
                 <span class="ledger-title">
-                  {p.data.title}
+                  <TitleText text={p.data.title} />
                   <span class="ledger-sub">
                     <time datetime={isoDate(p.data.date)}>{formatDate(p.data.date, p.lang)}</time>
                     {' · '}

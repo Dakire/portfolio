@@ -1,4 +1,5 @@
 ---
+import TitleText from '../components/TitleText.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { PORTFOLIO_DATA } from '../data/content';
@@ -210,11 +211,16 @@ const toolsTitle = lang === 'fr' ? 'Outils et aide-mémoire liés' : 'Related to
                       {formatDate(post.data.date, lang)}
                     </time>
                     <span>
-                      {CATEGORIES[post.data.category]?.[lang]} · {readingMinutes(post.body)} {t.min}
+                      <span class="nobreak">{CATEGORIES[post.data.category]?.[lang]}</span> ·{' '}
+                      <span class="nobreak">
+                        {readingMinutes(post.body)} {t.min}
+                      </span>
                     </span>
                   </span>
                   <span class="ledger-title post-row-body">
-                    <h3>{post.data.title}</h3>
+                    <h3>
+                      <TitleText text={post.data.title} />
+                    </h3>
                     <span class="ledger-sub">{post.data.description}</span>
                   </span>
                   <span class="ledger-arrow" aria-hidden="true">

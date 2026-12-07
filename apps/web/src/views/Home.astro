@@ -1,4 +1,5 @@
 ---
+import TitleText from '../components/TitleText.astro';
 import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import AvatarPortrait from '../components/AvatarPortrait.astro';
@@ -280,7 +281,7 @@ const labels = fr
                       </time>
                     </span>
                     <span class="ledger-title">
-                      {post.data.title}
+                      <TitleText text={post.data.title} />
                       <span class="ledger-sub">
                         {CATEGORIES[post.data.category]?.[lang]} ·{' '}
                         {ticketOf(post.data.date, post.data.category)}
