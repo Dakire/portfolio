@@ -25,7 +25,7 @@ Menu à plat À propos · Parcours · Compétences · Réalisations · Blog · O
 - **Push direct sur `main`, pas de PR, pas de préproduction** : chaque push sur `main` est livré en production automatiquement après une CI verte. Commits Conventional Commits en français, atomiques, chacun laissant le site fonctionnel (fonctionnalité inachevée masquée).
 - Avant chaque push : `pnpm verify`, qui enchaîne `pnpm format:check`, lint/typecheck/tests/e2e de ce qui est touché, `composer test|cs|stan` et `php -l` pour le PHP, contrat d'URL, rendu 1440/768/375 px au clavier dans les deux thèmes, `git diff --staged` sans secret. Échec = on corrige avant de pousser. Régression en ligne = `git revert` + push.
 - Pas de couleur en dur (tokens `packages/ui`), pas de `<style>` ni de script en ligne (CSP) ; pas d'attribut `style=""` écrit à la main.
-- Titres et chapeaux : `apps/web/src/lib/typo.ts` (« P-256 » jamais coupé, espace insécable avant « : ; ! ? ») ; fil d'Ariane via `crumbs` de `PageHero`, au-dessus du titre.
+- Titres et chapeaux : `apps/web/src/lib/typo.ts` (« P-256 » jamais coupé, espace insécable avant « : ; ! ? ») ; titres en liste via `TitleText.astro` ; corps des articles français via le plugin `lib/rehype-fr-spaces.mjs` (code et anglais exclus) ; fil d'Ariane via `crumbs` de `PageHero`, au-dessus du titre.
 - TypeScript strict ; PHP `strict_types`, PER-CS, PHPStan max, PHPUnit.
 - Aucun secret dans le dépôt public ; CSP sans `unsafe-inline` pour les scripts ; SQL préparé ; Argon2id ; CSRF ; cookies `HttpOnly`/`Secure`/`SameSite`.
 - WCAG 2.2 AA : sémantique, focus visible, contrastes dans les deux thèmes, mouvement réduit respecté, axe vert.
