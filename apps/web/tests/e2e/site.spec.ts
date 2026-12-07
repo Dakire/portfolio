@@ -57,6 +57,7 @@ const PAGES = [
   '/en/tools/seo/',
   '/outils/sitemap/',
   '/outils/verificateur-p256/',
+  '/outils/testeur-regex/',
   '/en/tools/sitemap/',
   '/mentions-legales/',
   '/confidentialite/',

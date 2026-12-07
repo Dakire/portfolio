@@ -1423,6 +1423,88 @@ legend {
   outline-offset: 3px;
 }
 
+/* ---------- Testeur de regex : aperçu surligné, explication indentée par groupe ---------- */
+.regex-preview {
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Correspondances : fond de sélection et filet violet ; l'alternance distingue deux correspondances voisines */
+.regex-hit {
+  background: var(--selection);
+  color: var(--ink);
+  border-bottom: 2px solid var(--u);
+}
+.regex-hit-alt {
+  border-bottom-style: dotted;
+}
+.regex-group {
+  display: block;
+  white-space: nowrap;
+}
+.regex-explain {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.regex-explain code {
+  display: inline-block;
+  min-width: 4ch;
+  margin-right: var(--space-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+.regex-depth-1 {
+  padding-left: var(--space-4);
+}
+.regex-depth-2 {
+  padding-left: var(--space-6);
+}
+.regex-depth-3,
+.regex-depth-4,
+.regex-depth-5 {
+  padding-left: var(--space-8);
+}
+.regex-exports {
+  display: grid;
+  gap: var(--space-2);
+}
+.regex-exports dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+.regex-exports dd {
+  margin: 0;
+  min-width: 0;
+}
+.regex-exports code,
+.regex-generated {
+  overflow-wrap: anywhere;
+}
+.regex-generated {
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.regex-samples dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.regex-samples dd {
+  margin: 0 0 var(--space-2);
+}
+
 /* ---------- Index des outils (views/ToolsHub.astro, components/ToolCards.astro) ---------- */
 .tools-top {
   padding-bottom: var(--space-6);

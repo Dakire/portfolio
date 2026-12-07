@@ -230,6 +230,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/testeur-regex/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/regex-tester/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/formateur-json/",
       "type": "text/html"
     },

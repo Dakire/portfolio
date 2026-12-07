@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Logique pure des outils en ligne (DNS, ICS, JSON, réseau, encodage, mots de passe, unités) : sans DOM, sans texte d'interface, testée.",
+  "description": "Logique pure des outils en ligne (DNS, ICS, JSON, regex, réseau, encodage, mots de passe, unités) : sans DOM, sans texte d'interface, testée.",
   "exports": {
     "./*": "./src/*.ts"
   },

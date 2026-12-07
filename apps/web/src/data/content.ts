@@ -135,7 +135,7 @@ const BASE_DATA: Record<Lang, Omit<Portfolio, keyof ProfileText>> = {
     tools: {
       title: 'Outils',
       intro:
-        "Des outils gratuits, nés de problèmes que j'ai rencontrés en support : diagnostic DNS et e-mail, audit SEO et sitemap, certificats TLS, calendriers ICS, réseau, encodage, JSON, mots de passe, conversions. Ils sont à vous, sans inscription.",
+        "Des outils gratuits, nés de problèmes que j'ai rencontrés en support : diagnostic DNS et e-mail, audit SEO et sitemap, certificats TLS, calendriers ICS, réseau, encodage, JSON, regex, mots de passe, conversions. Ils sont à vous, sans inscription.",
       all: 'Tous les outils',
     },
     nav: {
@@ -257,7 +257,7 @@ const BASE_DATA: Record<Lang, Omit<Portfolio, keyof ProfileText>> = {
     tools: {
       title: 'Tools',
       intro:
-        'Free tools, born from problems I ran into while doing support: DNS and email diagnosis, SEO and sitemap audit, TLS certificates, ICS calendars, networking, encoding, JSON, passwords, conversions. They are yours to use, no sign-up.',
+        'Free tools, born from problems I ran into while doing support: DNS and email diagnosis, SEO and sitemap audit, TLS certificates, ICS calendars, networking, encoding, JSON, regex, passwords, conversions. They are yours to use, no sign-up.',
       all: 'All tools',
     },
     nav: {

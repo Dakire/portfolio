@@ -11,6 +11,7 @@ import {
   Ruler,
   ListTree,
   QrCode,
+  Regex,
   ScanSearch,
   Scissors,
   ShieldCheck,
@@ -31,5 +32,6 @@ export const TOOL_ICONS = {
   search: ScanSearch,
   sitemap: ListTree,
   qr: QrCode,
+  regex: Regex,
   certificate: ShieldCheck,
 } as const satisfies Record<ToolIcon, unknown>;

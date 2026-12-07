@@ -37,7 +37,7 @@ export const SKILL_RELATED: Record<SkillId, Related> = {
     tools: ['dns', 'propagation', 'email-headers'],
     refs: ['powershell-m365', 'gam'],
   },
-  dev: { tools: ['json', 'encoder', 'seo', 'sitemap'], refs: ['git-claude-code'] },
+  dev: { tools: ['json', 'regex', 'encoder', 'seo', 'sitemap'], refs: ['git-claude-code'] },
   support: {
     posts: ['fin-support-windows-10-passer-a-windows-11'],
     refs: ['windows-11', 'evenements-windows', 'bios-uefi'],

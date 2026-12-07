@@ -12,6 +12,7 @@ import { JSON_TOOL } from './json/text';
 import { PASSWORD } from './password/text';
 import { PROPAGATION } from './propagation/text';
 import { QR_TOOL } from './qr/text';
+import { REGEX_TOOL } from './regex/text';
 import { SUBNET } from './subnet/text';
 import type { ToolIcon, ToolTexts } from './types';
 import { SEO_TOOL } from './seo/text';
@@ -101,6 +102,12 @@ export const TOOLS = [
     slug: { fr: 'verificateur-p256', en: 'p256-checker' },
     icon: 'certificate',
     text: TLS_TOOL,
+  },
+  {
+    id: 'regex',
+    slug: { fr: 'testeur-regex', en: 'regex-tester' },
+    icon: 'regex',
+    text: REGEX_TOOL,
   },
 ] as const satisfies readonly ToolDef[];
 

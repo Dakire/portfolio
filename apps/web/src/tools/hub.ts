@@ -76,14 +76,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'network-data',
-    tools: ['units', 'subnet', 'json', 'encoder', 'password', 'qr'],
+    tools: ['units', 'subnet', 'json', 'regex', 'encoder', 'password', 'qr'],
     fr: {
       title: 'Réseau, données et sécurité',
-      text: 'Les petits calculs et conversions du quotidien : sous-réseaux, JSON, encodages, unités, mots de passe.',
+      text: 'Les petits calculs et conversions du quotidien : sous-réseaux, JSON, expressions régulières, encodages, unités, mots de passe.',
     },
     en: {
       title: 'Networking, data and security',
-      text: 'Everyday calculations and conversions: subnets, JSON, encodings, units, passwords.',
+      text: 'Everyday calculations and conversions: subnets, JSON, regular expressions, encodings, units, passwords.',
     },
   },
 ] as const;
