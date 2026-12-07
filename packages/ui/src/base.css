@@ -211,6 +211,11 @@ hr {
   white-space: nowrap;
 }
 
+/* Segment à ne pas couper en fin de ligne (P-256 dans un titre : lib/typo.ts du site) */
+.nobreak {
+  white-space: nowrap;
+}
+
 /* Mouvement : transitions courtes, supprimées si l'utilisateur le demande (WCAG 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
   *,

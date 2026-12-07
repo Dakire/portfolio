@@ -171,6 +171,13 @@
   padding-block: var(--space-4) var(--space-6);
   border-bottom: 1px solid var(--line);
 }
+/* Rythme de l'en-tête d'article : .sev et .art-meta remettent leur marge à zéro, on la repose ici */
+.post-head.stack > * + * {
+  margin-top: var(--space-4);
+}
+.post-head.stack > .art-meta {
+  margin-top: var(--space-5);
+}
 .post-head h1 {
   max-width: 20ch;
   font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem);
@@ -215,7 +222,16 @@
   font-size: var(--text-sm);
 }
 .art-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem; /* cible >= 24 px (WCAG 2.5.8) */
   color: var(--link);
+}
+/* Étiquettes en pied d'article : lien de 24 px au moins autour de l'étiquette */
+article > footer .row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
 }
 
 /* Marqueur de gravité d'un article d'actualité : tampon avec symbole et mot, jamais la couleur seule */

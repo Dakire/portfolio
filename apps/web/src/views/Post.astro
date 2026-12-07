@@ -1,4 +1,5 @@
 ---
+import { frSpaces, titleSegments } from '../lib/typo';
 import { render } from 'astro:content';
 import Button from '@grichard/ui/components/Button.astro';
 import CtaBand from '@grichard/ui/components/CtaBand.astro';
@@ -159,14 +160,18 @@ const crumbs = [
         <p class="ticket post-ticket">
           <b>{ticket}</b>
         </p>
-        <h1>{post.data.title}</h1>
+        <h1>
+          {titleSegments(post.data.title).map((s) =>
+            s.keep ? <span class="nobreak">{s.text}</span> : s.text,
+          )}
+        </h1>
         {post.data.severity && (
           <p class={`sev sev-${post.data.severity}`}>
             <span aria-hidden="true">{SEVERITY_MARK[post.data.severity]}</span>
             {SEVERITY_LABEL[post.data.severity][lang]}
           </p>
         )}
-        <p class="lead">{post.data.summary ?? post.data.description}</p>
+        <p class="lead">{frSpaces(post.data.summary ?? post.data.description)}</p>
         <dl class="art-meta">
           <div>
             <dt class="label">{lang === 'fr' ? 'Publié' : 'Published'}</dt>

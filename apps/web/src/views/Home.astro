@@ -1,4 +1,5 @@
 ---
+import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import AvatarPortrait from '../components/AvatarPortrait.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
@@ -129,7 +130,7 @@ const labels = fr
           <span class="hm-first">{firstName}</span> <span class="hm-last">{lastName}</span>
         </h1>
         <p class="hm-role">{t.hero.role}</p>
-        <p class="hm-pitch">{t.hero.pitch}</p>
+        <p class="hm-pitch">{frSpaces(t.hero.pitch)}</p>
         <p class="hm-actions">
           <a class="btn btn-primary" href={routes.projects}>
             {t.hero.projectsBtn}

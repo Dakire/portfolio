@@ -125,11 +125,13 @@
   align-items: start;
 }
 .hm-statement p:first-child {
-  max-width: 28ch;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  /* Citation sous le titre de section : un cran en dessous du h2 pour ne pas lui faire concurrence */
+  max-width: 32ch;
+  color: var(--body);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .hm-statement .note {
   margin-top: var(--space-3);
