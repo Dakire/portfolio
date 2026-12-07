@@ -1633,9 +1633,6 @@ legend {
 .tool-page {
   padding-bottom: var(--space-section);
 }
-.tool-crumbs {
-  margin-bottom: var(--space-4);
-}
 .tool-block {
   margin-top: var(--space-section);
 }

@@ -5,6 +5,7 @@ import '../styles/tools.css';
 import { PROFILE } from '../data/content';
 import { getPosts, postPath } from '../lib/blog';
 import { ROUTES, SITE, type Alternates, type Lang } from '../lib/i18n';
+import { crumbs } from '../lib/crumbs';
 import { breadcrumbLd } from '../lib/seo';
 import { HUB } from '../tools/hub';
 import { findTool, toolPath, toolUi, type ToolId } from '../tools/registry';
@@ -94,20 +95,16 @@ const ld = {
   alternates={alternates}
   ld={ld}
 >
-  <PageHero path={`~/tools/${tool.slug[lang]}`} title={ui.h1} lead={ui.intro} />
+  <PageHero
+    path={`~/tools/${tool.slug[lang]}`}
+    title={ui.h1}
+    lead={ui.intro}
+    crumbs={crumbs(lang, [{ label: hub.breadcrumb.tools, path: ROUTES[lang].tools }], {
+      label: ui.name,
+      path,
+    })}
+  />
   <div class="container tool-page">
-    <nav aria-label={hub.breadcrumb.tools} class="crumbs tool-crumbs">
-      <ol role="list">
-        <li>
-          <a href={ROUTES[lang].home}>{hub.breadcrumb.home}</a>
-        </li>
-        <li>
-          <a href={ROUTES[lang].tools}>{hub.breadcrumb.tools}</a>
-        </li>
-        <li aria-current="page">{ui.name}</li>
-      </ol>
-    </nav>
-
     <div id="outil">
       {toolId === 'encoder' && <EncoderDecoder client:load lang={lang} />}
       {toolId === 'dns' && <DnsChecker client:load lang={lang} />}

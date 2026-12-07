@@ -647,6 +647,10 @@ html:has(.consent) {
   letter-spacing: 0;
 }
 .footer-title a {
+  /* Cible d'au moins 24 px (WCAG 2.5.8) : le titre de colonne est un lien */
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
   color: inherit;
 }
 .footer-list {
