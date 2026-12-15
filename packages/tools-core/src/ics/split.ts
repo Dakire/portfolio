@@ -1,8 +1,15 @@
 // Découpage d'un calendrier en plusieurs fichiers .ics. Un événement récurrent et ses exceptions (même UID) restent toujours
 // dans le même fichier ; chaque fichier ne contient que les fuseaux horaires dont ses événements ont besoin.
 import { baseName, buildCalendar, byteLength } from './build.js';
-import { eventDate, type IcsDate } from './dates.js';
-import { eventUid, propValue, unescapeText, type IcsComponent, type ParsedIcs } from './parse.js';
+import { eventDate, parseIcsDate, type IcsDate } from './dates.js';
+import {
+  eventUid,
+  prop,
+  propValue,
+  unescapeText,
+  type IcsComponent,
+  type ParsedIcs,
+} from './parse.js';
 
 export const SPLIT_MODES = ['count', 'size', 'year', 'month', 'single', 'calendar'] as const;
 export type SplitMode = (typeof SPLIT_MODES)[number];
@@ -29,7 +36,9 @@ export function groupByUid(events: IcsComponent[]): IcsComponent[][] {
   const groups = new Map<string, IcsComponent[]>();
   events.forEach((event, i) => {
     const uid = eventUid(event) || `__sans-uid-${i}`;
-    groups.set(uid, [...(groups.get(uid) ?? []), event]);
+    const group = groups.get(uid);
+    if (group) group.push(event);
+    else groups.set(uid, [event]);
   });
   return [...groups.values()];
 }
@@ -47,11 +56,14 @@ const slug = (s: string): string =>
 const unitSize = (unit: IcsComponent[]): number =>
   unit.reduce((sum, e) => sum + byteLength(e.lines.join('\r\n')) + 2, 0);
 
-/** Date de début de référence d'un groupe : celle de l'événement maître (sans RECURRENCE-ID), sinon la plus ancienne. */
-function unitStart(unit: IcsComponent[], timezones: IcsComponent[]): IcsDate | null {
+/**
+ * Année et mois de début d'un groupe, en heure locale de l'événement : ceux de l'événement maître (sans RECURRENCE-ID),
+ * sinon du premier. Le fuseau n'est pas résolu : seul le jour affiché compte, et la conversion en UTC coûte cher.
+ */
+function unitStart(unit: IcsComponent[]): IcsDate | null {
   const master = unit.find((e) => !propValue(e, 'RECURRENCE-ID')) ?? unit[0];
-  if (!master) return null;
-  return eventDate(master, 'DTSTART', timezones);
+  const p = master && prop(master, 'DTSTART');
+  return p ? parseIcsDate(p.value, null) : null;
 }
 
 /** `mode` : voir SPLIT_MODES ; `count` : événements par fichier ; `maxBytes` : taille maximale d'un fichier (mode « size »). */
@@ -67,10 +79,10 @@ export function splitCalendar(
   const base = baseName(filename);
   const warnings: SplitWarning[] = [];
   const timezones = parsed.timezones;
+  const parentCalendar = new Map<IcsComponent, IcsComponent>();
+  for (const c of parsed.calendars) for (const child of c.children) parentCalendar.set(child, c);
   const calendarOf = (event: IcsComponent | undefined): IcsComponent | null =>
-    parsed.calendars.find((c) => (event ? c.children.includes(event) : false)) ??
-    parsed.calendars[0] ??
-    null;
+    (event && parentCalendar.get(event)) ?? parsed.calendars[0] ?? null;
 
   const make = (groups: IcsComponent[][], name: string, label: string): SplitFile => {
     const events = groups.flat();
@@ -94,13 +106,15 @@ export function splitCalendar(
   } else if (mode === 'year' || mode === 'month') {
     const map = new Map<string, IcsComponent[][]>();
     for (const unit of units) {
-      const start = unitStart(unit, timezones);
+      const start = unitStart(unit);
       const key = !start
         ? 'sans-date'
         : mode === 'year'
           ? String(start.y)
           : `${start.y}-${pad(start.mo)}`;
-      map.set(key, [...(map.get(key) ?? []), unit]);
+      const list = map.get(key);
+      if (list) list.push(unit);
+      else map.set(key, [unit]);
     }
     buckets.push(
       ...[...map.entries()]
@@ -110,13 +124,15 @@ export function splitCalendar(
     if (map.has('sans-date'))
       warnings.push({ code: 'undated', value: map.get('sans-date')?.flat().length });
   } else if (mode === 'single') {
-    buckets.push(
-      ...units.map((unit, i) => ({
-        key: `${pad(i + 1, String(units.length).length)}-${slug(unescapeText(propValue(first(unit), 'SUMMARY'))) || 'evenement'}`,
-        label: unescapeText(propValue(first(unit), 'SUMMARY')),
+    // Boucle plutôt que push(...units.map()) : un étalement de plus de ~100 000 éléments dépasse la pile.
+    units.forEach((unit, i) => {
+      const summary = unescapeText(propValue(first(unit), 'SUMMARY'));
+      buckets.push({
+        key: `${pad(i + 1, String(units.length).length)}-${slug(summary) || 'evenement'}`,
+        label: summary,
         units: [unit],
-      })),
-    );
+      });
+    });
   } else if (mode === 'size') {
     let current: IcsComponent[][] = [];
     let size = 0;
@@ -168,17 +184,23 @@ export function splitCalendar(
 
 /** Résumé d'un fichier chargé : nombre d'événements, de séries, de fuseaux, période couverte. */
 export function summarize(parsed: ParsedIcs) {
-  const starts = parsed.events
-    .map((e) => eventDate(e, 'DTSTART', parsed.timezones)?.ms)
-    .filter((ms): ms is number => ms != null);
+  // Boucle plutôt que Math.min(...starts) : l'étalement dépasse la pile au-delà de quelques centaines de milliers d'éléments.
+  let firstMs: number | null = null;
+  let lastMs: number | null = null;
+  for (const e of parsed.events) {
+    const ms = eventDate(e, 'DTSTART', parsed.timezones)?.ms;
+    if (ms == null) continue;
+    if (firstMs == null || ms < firstMs) firstMs = ms;
+    if (lastMs == null || ms > lastMs) lastMs = ms;
+  }
   return {
     events: parsed.events.length,
     series: parsed.events.filter((e) => propValue(e, 'RRULE')).length,
     uids: groupByUid(parsed.events).length,
     timezones: parsed.timezones.length,
     calendars: parsed.calendars.length,
-    first: starts.length ? Math.min(...starts) : null,
-    last: starts.length ? Math.max(...starts) : null,
+    first: firstMs,
+    last: lastMs,
     issues: parsed.issues,
   };
 }

@@ -15,6 +15,7 @@ import { useIcsFile } from '../ics-shared/useIcsFile';
 import Button from '../ui/Button';
 import Field from '../ui/Field';
 import FileDrop from '../ui/FileDrop';
+import { useDebounced } from '../ui/hooks';
 import ScrollRegion from '../ui/ScrollRegion';
 import { downloadBlob, formatBytes } from '../ui/download';
 import { ICS_SPLIT } from './text';
@@ -43,6 +44,9 @@ export default function IcsSplit({ lang }: { lang: Lang }) {
   const [mode, setMode] = useState<SplitMode>('count');
   const [count, setCount] = useState('100');
   const [sizeKb, setSizeKb] = useState('1000');
+  // Le découpage d'un gros fichier prend quelques centaines de millisecondes : on attend la fin de la saisie.
+  const countValue = useDebounced(count, 300);
+  const sizeValue = useDebounced(sizeKb, 300);
 
   const summary = useMemo(() => (ics.parsed ? summarize(ics.parsed) : null), [ics.parsed]);
   const result = useMemo(
@@ -50,12 +54,12 @@ export default function IcsSplit({ lang }: { lang: Lang }) {
       ics.parsed && ics.file
         ? splitCalendar(ics.parsed, {
             mode,
-            count: Number(count) || 1,
-            maxBytes: Math.max(10, Number(sizeKb) || 1000) * 1024,
+            count: Number(countValue) || 1,
+            maxBytes: Math.max(10, Number(sizeValue) || 1000) * 1024,
             filename: ics.file.name,
           })
         : null,
-    [ics.parsed, ics.file, mode, count, sizeKb],
+    [ics.parsed, ics.file, mode, countValue, sizeValue],
   );
   const total = result?.files.reduce((n, f) => n + f.events, 0) ?? 0;
   const base = ics.file ? baseName(ics.file.name) : 'calendrier';

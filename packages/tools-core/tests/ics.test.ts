@@ -210,6 +210,24 @@ describe('écriture', () => {
     expect(foldLine('SUMMARY:court')).toBe('SUMMARY:court');
   });
 
+  it('compte les octets UTF-8 comme TextEncoder, sans encoder', () => {
+    const encoder = new TextEncoder();
+    for (const s of [
+      '',
+      'abc',
+      'é à ç',
+      '€ 日本',
+      '😀 ok 👍🏽',
+      'seul \ud800 x',
+      'seul \udc00 x',
+      '\ud83d',
+    ]) {
+      expect(byteLength(s)).toBe(encoder.encode(s).length);
+      for (const line of foldLine(`DESCRIPTION:${s.repeat(30)}`).split('\r\n'))
+        expect(encoder.encode(line).length).toBeLessThanOrEqual(75);
+    }
+  });
+
   it('écrit un calendrier valide avec uniquement les fuseaux utilisés', () => {
     const p = parsed(
       ics(
