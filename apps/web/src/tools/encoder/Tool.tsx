@@ -29,6 +29,7 @@ import {
 } from '@grichard/tools-core/encode/time';
 import { ArrowDownUp, Eraser } from 'lucide-preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useDebounced } from '../ui/hooks';
 import type { Lang } from '../../lib/i18n';
 import Button from '../ui/Button';
 import { Check, Radio } from '../ui/Choice';
@@ -130,8 +131,12 @@ function TextTool({ kind, ui }: { kind: TextKind; ui: Ui }) {
   const [urlMode, setUrlMode] = useState('component');
   const [plus, setPlus] = useState(false);
   const [separator, setSeparator] = useState(' ');
+  // Au-delà de quelques centaines de Ko, l'encodage et l'affichage du résultat suivent la fin de la frappe au lieu de chaque touche.
+  const deferred = useDebounced(text, 250);
+  const source = text.length > 200_000 ? deferred : text;
 
   const result = useMemo((): TextResult => {
+    const text = source;
     if (!text) return { value: '' };
     const enc = direction === 'encode';
     if (kind === 'base64') {
@@ -155,11 +160,11 @@ function TextTool({ kind, ui }: { kind: TextKind; ui: Ui }) {
       return decoded === null ? { value: '', error: c.invalid } : { value: decoded };
     }
     return { value: enc ? escapeHtml(text) : unescapeHtml(text) };
-  }, [kind, text, direction, urlSafe, padding, urlMode, plus, separator, c.invalid, ui.base64]);
+  }, [kind, source, direction, urlSafe, padding, urlMode, plus, separator, c.invalid, ui.base64]);
 
   const url = useMemo(
-    () => (kind === 'url' && direction === 'decode' && text ? parseUrl(text) : null),
-    [kind, direction, text],
+    () => (kind === 'url' && direction === 'decode' && source ? parseUrl(source) : null),
+    [kind, direction, source],
   );
   const labels: [string, string][] =
     kind === 'html'

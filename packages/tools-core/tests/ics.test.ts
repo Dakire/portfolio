@@ -382,6 +382,18 @@ describe('comparaison « source moins destination »', () => {
     compareCalendars(parsed(ics(src)), parsed(ics(dst)), options);
   const summaries = (list) => list.map((d) => d.summary).sort();
 
+  it('réutilise les mêmes fichiers analysés avec d’autres options sans résultat périmé (cache des descriptions)', () => {
+    const src = parsed(ics([E('1', 'Réunion', '20250110T090000Z', '20250110T100000Z')]));
+    const dst = parsed(ics([E('2', 'RÉUNION', '20250110T090000Z', '20250110T110000Z')]));
+    const strict = { match: 'content', ignoreCase: false, ignoreEnd: false } as const;
+    expect(compareCalendars(src, dst, strict).counts.toImport).toBe(1);
+    expect(compareCalendars(src, dst, { ...strict, ignoreCase: true }).counts.toImport).toBe(1);
+    expect(
+      compareCalendars(src, dst, { ...strict, ignoreCase: true, ignoreEnd: true }).counts.toImport,
+    ).toBe(0);
+    expect(compareCalendars(src, dst, strict).counts.toImport).toBe(1);
+  });
+
   it('ne garde de la source que ce qui manque en destination (même UID)', () => {
     const r = compare(
       [
