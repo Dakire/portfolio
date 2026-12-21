@@ -173,6 +173,7 @@
 }
 .hm-skillgrid a {
   display: grid;
+  align-content: start; /* titre et texte restent groupés en haut quand la case est plus haute que son contenu */
   gap: var(--space-1);
   height: 100%;
   padding: var(--space-5);
@@ -407,6 +408,10 @@
   .hm-skillgrid li {
     border-right: 1px solid var(--line);
   }
+  /* Nombre impair de domaines : le dernier occupe la rangée entière au lieu de laisser une case vide. */
+  .hm-skillgrid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 64rem) {
   .hm-hero {
@@ -422,6 +427,16 @@
   }
   .hm-skillgrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Trois colonnes : la dernière rangée incomplète s'étire jusqu'au bord (pas de case vide). */
+  .hm-skillgrid li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .hm-skillgrid li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .hm-skillgrid li:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
   }
   .hm-toolgroups {
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -940,6 +940,10 @@ ol.row {
  * Le menu reste à portée en lisant un article ; une fine barre orange indique l'avancée de la lecture (CSS seul, défilement
  * piloté : navigateurs qui le gèrent, hors préférence de mouvement réduit). Sous 80 rem, le bandeau garde ses deux lignes. */
 @media (min-width: 80rem) {
+  /* L'en-tête collé couvre le haut de l'écran : ancres (catégories, sommaire) et focus clavier s'arrêtent sous lui (WCAG 2.4.11). */
+  html {
+    scroll-padding-top: 6rem;
+  }
   .site-header {
     position: sticky;
     top: 0;
