@@ -4,7 +4,7 @@
 import type { Lang } from '../lib/i18n';
 import Icon from './Icon.astro';
 import { TOOLS, toolPath, toolUi } from '../tools/registry';
-import { HUB, SERVER_TOOLS, TOOL_TASKS } from '../tools/hub';
+import { TOOL_TASKS, toolMode } from '../tools/hub';
 
 interface Props {
   lang: Lang;
@@ -17,7 +17,6 @@ interface Props {
 const { lang, headingLevel = 2, limit, ids } = Astro.props;
 const tools = ids ? ids.flatMap((id) => TOOLS.filter((t) => t.id === id)) : [...TOOLS];
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
-const hub = HUB[lang];
 // Texte lu par le filtre de la page « Outils » (/js/tools-filter.js) : nom, résumé, mots-clés et besoins fréquents, sans accent ni casse.
 const norm = (s: string) =>
   s
@@ -52,9 +51,7 @@ const ref = (id: string) =>
         </Heading>
         <p class="tool-row-text">
           {ui.card}
-          <span class="tool-row-mode">
-            {SERVER_TOOLS.includes(tool.id) ? hub.server : hub.local}
-          </span>
+          <span class="tool-row-mode">{toolMode(tool.id, lang)}</span>
         </p>
         <span class="tool-row-arrow" aria-hidden="true">
           <Icon name="arrow" size={18} />

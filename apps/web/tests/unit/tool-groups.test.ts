@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SERVER_TOOLS, TOOL_GROUPS, TOOL_TASKS } from '../../src/tools/hub';
+import { RESOLVER_TOOLS, SERVER_TOOLS, TOOL_GROUPS, TOOL_TASKS } from '../../src/tools/hub';
 import { TOOLS } from '../../src/tools/registry';
 
 const ids = TOOLS.map((t) => t.id as string);
@@ -12,6 +12,6 @@ describe('catégories de la page Outils', () => {
 
   it('chaque besoin fréquent et chaque outil serveur renvoient à un outil du registre', () => {
     for (const task of TOOL_TASKS) expect(ids).toContain(task.tool);
-    for (const id of SERVER_TOOLS) expect(ids).toContain(id);
+    for (const id of [...SERVER_TOOLS, ...RESOLVER_TOOLS]) expect(ids).toContain(id);
   });
 });

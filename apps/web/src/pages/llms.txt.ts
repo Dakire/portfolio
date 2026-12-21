@@ -4,6 +4,8 @@ import { getPosts, postPath } from '../lib/blog';
 import { withBase } from '../lib/base';
 import { ROUTES, SITE, projectPath } from '../lib/i18n';
 import { REFS, refPath } from '../reference/refs';
+import { toolMode } from '../tools/hub';
+import { TOOLS, toolPath, toolUi } from '../tools/registry';
 
 const link = (label: string, path: string, note: string) =>
   `- [${label}](${SITE}${path}) : ${note}`;
@@ -51,6 +53,25 @@ export async function GET() {
     link('Accessibilité', ROUTES.fr.accessibility, 'déclaration d’accessibilité'),
     link('Flux RSS (français)', ROUTES.fr.rss, 'articles') +
       ` et [RSS feed (English)](${SITE}${ROUTES.en.rss})`,
+    '',
+    // Chaque outil avec sa fonction et l'endroit où il s'exécute : les assistants peuvent renvoyer vers l'outil exact.
+    '## Outils (français)',
+    ...TOOLS.map((t) =>
+      link(
+        toolUi(t, 'fr').name,
+        toolPath(t, 'fr'),
+        `${toolUi(t, 'fr').card} (gratuit, sans compte, ${toolMode(t.id, 'fr')})`,
+      ),
+    ),
+    '',
+    '## Tools (English)',
+    ...TOOLS.map((t) =>
+      link(
+        toolUi(t, 'en').name,
+        toolPath(t, 'en'),
+        `${toolUi(t, 'en').card} (free, no account, ${toolMode(t.id, 'en')})`,
+      ),
+    ),
     '',
     '## Réalisations (français)',
     ...PORTFOLIO_DATA.fr.projects.map((p) => link(p.title, projectPath('fr', p.slug), p.desc)),

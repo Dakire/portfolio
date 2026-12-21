@@ -26,6 +26,7 @@ export const HUB = {
     filterMany: '{n} outils',
     local: 'dans votre navigateur',
     server: 'via le serveur du site',
+    resolvers: 'depuis votre navigateur, via des résolveurs DNS publics',
   },
   en: {
     meta: {
@@ -53,6 +54,7 @@ export const HUB = {
     filterMany: '{n} tools',
     local: 'in your browser',
     server: 'through the site’s server',
+    resolvers: 'from your browser, through public DNS resolvers',
   },
 };
 
@@ -132,8 +134,19 @@ export const TOOL_GROUPS = [
   },
 ] as const;
 
-/** Outils dont le travail passe par le serveur du site (apps/api/tools.php) ; tous les autres s'exécutent entièrement dans le navigateur. */
+/** Outils dont le travail passe par le serveur du site (apps/api/tools.php). */
 export const SERVER_TOOLS: readonly string[] = ['seo', 'sitemap', 'tls'];
+
+/** Outils qui interrogent, depuis le navigateur, des résolveurs DNS publics (DNS over HTTPS : Cloudflare, Google, Quad9…). */
+export const RESOLVER_TOOLS: readonly string[] = ['dns', 'propagation'];
+
+/** Où s'exécute un outil : mention affichée sur la page « Outils » et dans llms.txt. */
+export const toolMode = (id: string, lang: 'fr' | 'en'): string =>
+  SERVER_TOOLS.includes(id)
+    ? HUB[lang].server
+    : RESOLVER_TOOLS.includes(id)
+      ? HUB[lang].resolvers
+      : HUB[lang].local;
 
 /**
  * Besoins fréquents, formulés comme le visiteur les pense (et non par technologie) : liens directs en tête de la page « Outils »
