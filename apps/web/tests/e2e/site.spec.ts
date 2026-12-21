@@ -198,7 +198,9 @@ test('changer de page garde le même document : curseur, thème et scripts suive
     'data:image/svg+xml',
   );
 
-  // Les scripts de la nouvelle page tournent une seule fois : Ctrl+K ouvre la palette, Échap la ferme.
+  // Les scripts de la nouvelle page tournent une seule fois : Ctrl+K ouvre la palette, Échap la ferme. On attend que
+  // search.js, relancé après l'échange, ait branché ses raccourcis (sous charge, la touche partait parfois avant).
+  await expect(page.locator('#search')).toHaveAttribute('data-ready', '');
   await page.keyboard.press('Control+k');
   await expect(page.locator('#search')).toHaveAttribute('open', '');
   await page.keyboard.press('Escape');
