@@ -1,5 +1,35 @@
 # PROGRESS
 
+## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
+
+### Fait (poussé sur `main`)
+
+Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
+
+- Page Outils rangée par besoin : six catégories, douze besoins fréquents, recherche instantanée, mention de l'endroit où chaque outil s'exécute.
+- Fluidité : comparateur ICS (option cochée : 430 → 105 ms sur 20 000 événements), encodeur temporisé sur les gros textes.
+- `llms.txt` : chaque outil listé (FR et EN).
+- Six articles FR/EN liés aux outils : Go et Gio, JWT, mot de passe, erreurs JSON, QR code, regex.
+- Thème : ancres et focus sous l'en-tête collé (WCAG 2.4.11), grille des compétences sans case vide.
+- Recherche : une requête sans correspondance ne remonte plus un article par une lettre isolée.
+- Sécurité : Twig 3.32.1, Symfony 7.4.27, scheb/2fa 7.18 (failles qui bloquaient le déploiement) ; gitleaks vérifié sur tout l'historique.
+
+### Reste à faire
+
+**Demandé par Guillaume**
+
+- Thème : optimiser navigation et lisibilité sur toutes les pages. À faire page par page (1440, 768 et 375 px, deux thèmes) : longueur de ligne et interlignage du corps de texte, hiérarchie des titres, fil d'Ariane qui se coupe mal sur mobile, sommaire d'article collant sur grand écran, retour en haut de page sur les pages longues, pied de page et liens « suivant / précédent » plus visibles.
+- Outil « Tester la force d'un mot de passe » : estimation locale (longueur, motifs, mots courants, suites clavier, dates), temps de cassage indicatif selon le scénario (en ligne limité ou hors ligne), conseils. Rien n'est envoyé. Option à discuter : vérifier une fuite connue par l'API Have I Been Pwned en k-anonymat (seuls les 5 premiers caractères du SHA-1 partent), désactivée par défaut et annoncée comme une requête externe. Le relier à l'article « Mot de passe solide ».
+
+**Autres pistes proposées**
+
+- Outils (dans la ligne du site : DNS, messagerie, support) :
+  - générateur d'enregistrements SPF et DMARC, guidé, avec contrôle de la limite des 10 requêtes DNS de SPF ;
+  - vérification d'une IP ou d'un domaine sur les listes noires (DNSBL) via les résolveurs publics ;
+  - comparateur de textes (diff) et convertisseur CSV ↔ JSON, en local.
+- Fluidité : formateur JSON et première comparaison ICS dans un Web Worker (270 à 450 ms de gel sur les très gros fichiers).
+- Articles : un par nouvel outil, et un guide « premier diagnostic » pour non-techniciens (mail en spam, site inaccessible, Wi-Fi) qui renvoie vers les outils.
+
 ## 24 novembre 2026 : optimisation, navigation sans rechargement, boutique et espace client
 
 ### Fait (poussé sur `main`)
