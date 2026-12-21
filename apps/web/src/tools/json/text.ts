@@ -114,7 +114,7 @@ export const JSON_TOOL = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: [],
+      relatedLinks: ['erreurs-json-courantes-corriger'],
     },
   },
   en: {
@@ -227,7 +227,7 @@ export const JSON_TOOL = {
         ],
       },
       related: 'See also',
-      relatedLinks: [],
+      relatedLinks: ['common-json-errors-how-to-fix'],
     },
   },
 };

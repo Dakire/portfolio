@@ -295,7 +295,7 @@ const fr = {
       ],
     },
     related: 'Voir aussi',
-    relatedLinks: [] as string[],
+    relatedLinks: ['regex-exemples-utiles-admin-it'],
   },
 };
 
@@ -469,7 +469,7 @@ const en: typeof fr = {
       ],
     },
     related: 'See also',
-    relatedLinks: [],
+    relatedLinks: ['regex-useful-examples-it-admins'],
   },
 };
 

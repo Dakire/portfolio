@@ -271,7 +271,7 @@ export const QR_TOOL = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: [] as string[],
+      relatedLinks: ['qr-code-wifi-vcard-formats-bonnes-pratiques'],
     },
   },
   en: {
@@ -544,7 +544,7 @@ export const QR_TOOL = {
         ],
       },
       related: 'See also',
-      relatedLinks: [] as string[],
+      relatedLinks: ['qr-code-wifi-vcard-formats-best-practices'],
     },
   },
 };

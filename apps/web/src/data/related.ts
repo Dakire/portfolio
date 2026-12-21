@@ -142,6 +142,12 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['password'],
     refs: ['active-directory', 'powershell-m365'],
   },
+  'erreurs-json-courantes-corriger': { tools: ['json', 'encoder'] },
+  'qr-code-wifi-vcard-formats-bonnes-pratiques': { tools: ['qr', 'password'] },
+  'regex-exemples-utiles-admin-it': {
+    tools: ['regex', 'subnet'],
+    refs: ['powershell-m365', 'linux-proxmox'],
+  },
 };
 
 /** Catégorie du blog -> outils et cheatsheets proposés sur sa page. */
