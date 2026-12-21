@@ -1,2 +1,7 @@
 # Clé IndexNow : publique par conception (servie à la racine du site), faux positif generic-api-key.
 b8c96bcac79f22edf9c3f7e676ef6e5889f88ba3:scripts/deploy/indexnow.mjs:generic-api-key:4
+# Même clé IndexNow publique, dans un commit antérieur (signalée par gitleaks 8.30 en local).
+7c78c2238b8beb09f513de7e7c2d535316b4771e:scripts/deploy/indexnow.mjs:generic-api-key:4
+# Valeur d'exemple à remplacer (« UNE_CHAINE_… ») dans la documentation du portail, pas un secret.
+80fc69788c2d19aefe8a0c2d10e55d1d5e4ef6bb:docs/portail.md:generic-api-key:34
+bc93eca5793babb50eccb70a1b1072b2c010bc54:docs/portail.md:generic-api-key:34

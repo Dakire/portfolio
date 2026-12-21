@@ -5,5 +5,8 @@ useDefault = true
 
 # Exceptions les plus étroites possible : une valeur précise, jamais un dossier entier.
 [allowlist]
-description = "Jeton JWT d'exemple de jwt.io (« John Doe », clé de démonstration publique) utilisé comme donnée des tests de l'outil de décodage de JWT"
-regexes = ['''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ\.[A-Za-z0-9_-]+''']
+description = "Jetons JWT d'exemple, signés avec des clés de démonstration publiques : celui de jwt.io (« John Doe », tests de l'outil de décodage) et celui de l'article « Décoder un jeton JWT » (« Camille Martin », clé demo-secret-ne-pas-reutiliser)"
+regexes = [
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ\.[A-Za-z0-9_-]+''',
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiI0MiIsIm5hbWUiOiJDYW1pbGxlIE1hcnRpbiIsInJvbGUiOiJzdXBwb3J0IiwiaWF0IjoxNzk4MTU2ODAwLCJleHAiOjE3OTgxNjA0MDB9\.s4JinHrrJ2gqoCN-3h1_51pUuyhwssNb8uPyRMifE8Q''',
+]
