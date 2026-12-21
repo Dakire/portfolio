@@ -148,7 +148,16 @@
     if (!pf) return message(dialog.dataset.error);
     const search = await pf.debouncedSearch(q, {}, 120);
     if (!search || mine !== seq) return;
-    const found = await Promise.all(search.results.slice(0, MAX).map((r) => r.data()));
+    // Sans correspondance réelle, Pagefind se rabat sur des fragments : « qjxkvwzb » surlignait la lettre isolée « Q » d'un
+    // article. On écarte un résultat dont tous les mots surlignés font un caractère alors que chaque mot cherché en fait trois ou plus.
+    const longTerms = q.split(/\s+/).every((t) => t.length >= 3);
+    const weak = (d) => {
+      const marks = [...(d.excerpt ?? '').matchAll(/<mark>(.*?)<\/mark>/g)].map((m) => m[1].trim());
+      return longTerms && marks.length > 0 && marks.every((m) => m.length <= 1);
+    };
+    const found = (await Promise.all(search.results.slice(0, MAX).map((r) => r.data()))).filter(
+      (d) => !weak(d),
+    );
     if (mine !== seq) return;
     if (!found.length) return message(dialog.dataset.none);
     const byKind = new Map();
@@ -242,4 +251,6 @@
     },
     { signal },
   );
+  // Raccourcis branchés : marqueur lu par les tests e2e (la palette de chaque page est un nouvel élément après l'échange).
+  dialog.toggleAttribute('data-ready', true);
 })();
