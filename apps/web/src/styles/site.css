@@ -340,7 +340,7 @@ html:not(.js) .subnav {
     transition: none;
   }
   .subnav-groups {
-    grid-template-columns: 1fr 0.9fr 1fr 1.45fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
   }
   .subnav-title {
@@ -1021,6 +1021,7 @@ ol.row {
     .pill-button,
     .tab,
     .tool-groups-nav a,
+    .tool-tasks-list a,
     .post-pager a
   ) {
   background-image: linear-gradient(var(--u), var(--u));
@@ -1055,6 +1056,7 @@ ol.row {
     .pill-button,
     .tab,
     .tool-groups-nav a,
+    .tool-tasks-list a,
     .post-pager a
   ):is(:hover, :focus-visible),
 :root:root .site-nav a[aria-current],

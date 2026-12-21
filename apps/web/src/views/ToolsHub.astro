@@ -5,8 +5,8 @@ import { crumbs } from '../lib/crumbs';
 import ToolCards from '../components/ToolCards.astro';
 import '../styles/tools.css';
 import { ROUTES, routeAlternates, type Lang } from '../lib/i18n';
-import { HUB, TOOL_GROUPS } from '../tools/hub';
-import { TOOLS, toolPath, toolUi } from '../tools/registry';
+import { HUB, TOOL_GROUPS, TOOL_TASKS } from '../tools/hub';
+import { TOOLS, findTool, toolPath, toolUi } from '../tools/registry';
 import { breadcrumbLd } from '../lib/seo';
 
 interface Props {
@@ -14,6 +14,10 @@ interface Props {
 }
 const { lang } = Astro.props;
 const hub = HUB[lang];
+const tasks = TOOL_TASKS.flatMap((task) => {
+  const tool = findTool(task.tool);
+  return tool ? [{ label: task[lang], href: toolPath(tool, lang) }] : [];
+});
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -42,6 +46,7 @@ const ld = {
   path={ROUTES[lang].tools}
   alternates={routeAlternates('tools')}
   ld={ld}
+  scripts={['/js/tools-filter.js']}
 >
   <PageHero
     path="~/tools"
@@ -50,6 +55,37 @@ const ld = {
     crumbs={crumbs(lang, [], { label: hub.h1, path: ROUTES[lang].tools })}
   />
   <div class="container tools-top">
+    {/* Filtre : masqué sans JavaScript (la liste complète reste lisible), révélé par /js/tools-filter.js. */}
+    <div class="field tool-filter" data-tool-filter hidden>
+      <label for="tool-filter-input">{hub.filterLabel}</label>
+      <input
+        id="tool-filter-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="tool-filter-hint"
+        data-none={hub.filterNone}
+        data-count-one={hub.filterOne}
+        data-count-many={hub.filterMany}
+      />
+      <p id="tool-filter-hint" class="tool-filter-hint">
+        {hub.filterHint}
+      </p>
+      <p class="tool-filter-status" role="status" data-tool-filter-status></p>
+    </div>
+    <section class="tool-tasks" aria-labelledby="tasks-title">
+      <div class="rubric">
+        <h2 id="tasks-title">{hub.tasksTitle}</h2>
+        <p class="rubric-meta">{hub.tasksMeta}</p>
+      </div>
+      <ul class="tool-tasks-list" role="list">
+        {tasks.map((task) => (
+          <li>
+            <a href={task.href}>{task.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
     <nav class="tool-groups-nav" aria-label={hub.groupsLabel}>
       <ul role="list">
         {TOOL_GROUPS.map((group) => (
@@ -64,7 +100,7 @@ const ld = {
     </nav>
   </div>
   {TOOL_GROUPS.map((group) => (
-    <section class="tool-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+    <section class="tool-group" id={group.id} aria-labelledby={`${group.id}-title`} data-tool-group>
       <div class="container">
         <div class="rubric">
           <h2 id={`${group.id}-title`}>{group[lang].title}</h2>

@@ -16,6 +16,16 @@ export const HUB = {
     privacyLink: 'Le détail, outil par outil',
     schemaName: 'Outils pour techniciens IT',
     groupsLabel: 'Catégories d’outils',
+    tasksTitle: 'Besoins fréquents',
+    tasksMeta: 'aller droit à l’outil',
+    filterLabel: 'Rechercher un outil',
+    filterHint: 'Un mot suffit : spam, calendrier, masque, JWT, mot de passe…',
+    filterNone:
+      'Aucun outil ne correspond. Essayez un mot plus court, ou écrivez-moi : l’outil qui vous manque existera peut-être bientôt.',
+    filterOne: '1 outil',
+    filterMany: '{n} outils',
+    local: 'dans votre navigateur',
+    server: 'via le serveur du site',
   },
   en: {
     meta: {
@@ -33,6 +43,16 @@ export const HUB = {
     privacyLink: 'The details, tool by tool',
     schemaName: 'Tools for IT technicians',
     groupsLabel: 'Tool categories',
+    tasksTitle: 'Common needs',
+    tasksMeta: 'straight to the tool',
+    filterLabel: 'Search for a tool',
+    filterHint: 'One word is enough: spam, calendar, subnet, JWT, password…',
+    filterNone:
+      'No tool matches. Try a shorter word, or write to me: the tool you need may exist soon.',
+    filterOne: '1 tool',
+    filterMany: '{n} tools',
+    local: 'in your browser',
+    server: 'through the site’s server',
   },
 };
 
@@ -75,15 +95,97 @@ export const TOOL_GROUPS = [
     },
   },
   {
-    id: 'network-data',
-    tools: ['units', 'subnet', 'json', 'regex', 'encoder', 'password', 'qr'],
+    id: 'network',
+    tools: ['subnet', 'units'],
     fr: {
-      title: 'Réseau, données et sécurité',
-      text: 'Les petits calculs et conversions du quotidien : sous-réseaux, JSON, expressions régulières, encodages, unités, mots de passe.',
+      title: 'Réseau et débits',
+      text: 'Découper un réseau en sous-réseaux, estimer un temps de téléchargement, convertir Go et Gio.',
     },
     en: {
-      title: 'Networking, data and security',
-      text: 'Everyday calculations and conversions: subnets, JSON, regular expressions, encodings, units, passwords.',
+      title: 'Networking and bandwidth',
+      text: 'Split a network into subnets, estimate a download time, convert GB and GiB.',
     },
   },
+  {
+    id: 'data',
+    tools: ['json', 'regex', 'encoder'],
+    fr: {
+      title: 'Données et code',
+      text: 'Corriger un JSON, mettre au point une expression régulière, décoder du Base64 ou un jeton JWT.',
+    },
+    en: {
+      title: 'Data and code',
+      text: 'Fix a JSON document, build a regular expression, decode Base64 or a JWT.',
+    },
+  },
+  {
+    id: 'generators',
+    tools: ['password', 'qr'],
+    fr: {
+      title: 'Générateurs',
+      text: 'Créer un mot de passe solide ou un QR code (lien, Wi-Fi, carte de visite), sans rien envoyer.',
+    },
+    en: {
+      title: 'Generators',
+      text: 'Create a strong password or a QR code (link, Wi-Fi, business card) without sending anything.',
+    },
+  },
+] as const;
+
+/** Outils dont le travail passe par le serveur du site (apps/api/tools.php) ; tous les autres s'exécutent entièrement dans le navigateur. */
+export const SERVER_TOOLS: readonly string[] = ['seo', 'sitemap', 'tls'];
+
+/**
+ * Besoins fréquents, formulés comme le visiteur les pense (et non par technologie) : liens directs en tête de la page « Outils »
+ * et mots ajoutés au filtre. Chaque entrée renvoie à un outil du registre (vérifié par tests/unit/tool-groups.test.ts).
+ */
+export const TOOL_TASKS = [
+  {
+    tool: 'email-headers',
+    fr: 'Comprendre pourquoi un e-mail arrive en spam',
+    en: 'Understand why an email lands in spam',
+  },
+  {
+    tool: 'dns',
+    fr: 'Vérifier SPF, DKIM et DMARC d’un domaine',
+    en: 'Check a domain’s SPF, DKIM and DMARC',
+  },
+  {
+    tool: 'propagation',
+    fr: 'Savoir si un changement DNS est visible partout',
+    en: 'Find out whether a DNS change is visible everywhere',
+  },
+  {
+    tool: 'ics-split',
+    fr: 'Importer un calendrier trop gros dans Outlook ou Google',
+    en: 'Import a calendar too large for Outlook or Google',
+  },
+  {
+    tool: 'ics-compare',
+    fr: 'Vérifier qu’une migration d’agenda n’a rien perdu',
+    en: 'Check that a calendar migration lost nothing',
+  },
+  {
+    tool: 'subnet',
+    fr: 'Calculer un masque ou découper un réseau',
+    en: 'Work out a mask or split a network',
+  },
+  {
+    tool: 'units',
+    fr: 'Estimer le temps de téléchargement d’un fichier',
+    en: 'Estimate how long a file takes to download',
+  },
+  { tool: 'encoder', fr: 'Décoder un jeton JWT ou du Base64', en: 'Decode a JWT or Base64' },
+  {
+    tool: 'json',
+    fr: 'Trouver l’erreur dans un fichier JSON',
+    en: 'Find the error in a JSON file',
+  },
+  { tool: 'password', fr: 'Créer un mot de passe solide', en: 'Create a strong password' },
+  {
+    tool: 'qr',
+    fr: 'Faire un QR code pour un Wi-Fi ou un lien',
+    en: 'Make a QR code for a Wi-Fi network or a link',
+  },
+  { tool: 'seo', fr: 'Vérifier le référencement d’une page', en: 'Check a page’s SEO' },
 ] as const;

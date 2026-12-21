@@ -4,6 +4,7 @@
 import type { Lang } from '../lib/i18n';
 import Icon from './Icon.astro';
 import { TOOLS, toolPath, toolUi } from '../tools/registry';
+import { HUB, SERVER_TOOLS, TOOL_TASKS } from '../tools/hub';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,22 @@ interface Props {
 const { lang, headingLevel = 2, limit, ids } = Astro.props;
 const tools = ids ? ids.flatMap((id) => TOOLS.filter((t) => t.id === id)) : [...TOOLS];
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const hub = HUB[lang];
+// Texte lu par le filtre de la page « Outils » (/js/tools-filter.js) : nom, résumé, mots-clés et besoins fréquents, sans accent ni casse.
+const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+const haystack = (id: string, ui: ReturnType<typeof toolUi>) =>
+  norm(
+    [
+      ui.name,
+      ui.card,
+      ui.keywords,
+      ...TOOL_TASKS.filter((t) => t.tool === id).map((t) => t[lang]),
+    ].join(' '),
+  );
 const ref = (id: string) =>
   `BT-${String(TOOLS.findIndex((t) => t.id === id) + 1).padStart(2, '0')}`;
 ---
@@ -24,7 +41,7 @@ const ref = (id: string) =>
   {tools.slice(0, limit).map((tool) => {
     const ui = toolUi(tool, lang);
     return (
-      <li class="tool-row">
+      <li class="tool-row" data-tool-search={haystack(tool.id, ui)}>
         <span class="tool-row-ref" aria-hidden="true">
           {ref(tool.id)}
         </span>
@@ -33,7 +50,12 @@ const ref = (id: string) =>
             {ui.name}
           </a>
         </Heading>
-        <p class="tool-row-text">{ui.card}</p>
+        <p class="tool-row-text">
+          {ui.card}
+          <span class="tool-row-mode">
+            {SERVER_TOOLS.includes(tool.id) ? hub.server : hub.local}
+          </span>
+        </p>
         <span class="tool-row-arrow" aria-hidden="true">
           <Icon name="arrow" size={18} />
         </span>
