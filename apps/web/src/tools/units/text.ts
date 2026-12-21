@@ -178,7 +178,7 @@ export const UNITS_TOOL = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: [],
+      relatedLinks: ['go-gio-disque-931-go-temps-telechargement'],
     },
   },
   en: {
@@ -359,7 +359,7 @@ export const UNITS_TOOL = {
         ],
       },
       related: 'See also',
-      relatedLinks: [],
+      relatedLinks: ['1tb-drive-shows-931gb-gb-vs-gib-download-time'],
     },
   },
 };

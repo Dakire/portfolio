@@ -97,7 +97,7 @@ export const PASSWORD = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: [],
+      relatedLinks: ['mot-de-passe-solide-longueur-entropie-nist'],
     },
   },
   en: {
@@ -197,7 +197,7 @@ export const PASSWORD = {
         ],
       },
       related: 'See also',
-      relatedLinks: [],
+      relatedLinks: ['strong-password-length-entropy-nist'],
     },
   },
 };

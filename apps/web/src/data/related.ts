@@ -136,6 +136,12 @@ export const POST_RELATED: Record<string, Related> = {
   'cyberattaque-credit-mutuel-arkea-novembre-2026': { tools: ['email-headers', 'password'] },
   'penurie-ram-ssd-prix-ia-2026': { tools: ['units'], refs: ['windows-11', 'bios-uefi'] },
   'failles-openssh-symfony-novembre-2026': { refs: ['linux-proxmox', 'reseau'] },
+  'go-gio-disque-931-go-temps-telechargement': { tools: ['units', 'subnet'] },
+  'decoder-jeton-jwt-lire-verifier': { tools: ['encoder', 'json'] },
+  'mot-de-passe-solide-longueur-entropie-nist': {
+    tools: ['password'],
+    refs: ['active-directory', 'powershell-m365'],
+  },
 };
 
 /** Catégorie du blog -> outils et cheatsheets proposés sur sa page. */

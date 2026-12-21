@@ -192,7 +192,7 @@ export const ENCODER = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: [],
+      relatedLinks: ['decoder-jeton-jwt-lire-verifier'],
     },
   },
   en: {
@@ -385,7 +385,7 @@ export const ENCODER = {
         ],
       },
       related: 'See also',
-      relatedLinks: [],
+      relatedLinks: ['decode-jwt-token-read-verify'],
     },
   },
 };
