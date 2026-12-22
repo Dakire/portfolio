@@ -33,6 +33,10 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 
 ### Reste à faire
 
+**Demandé par Guillaume**
+
+- Outil : beautifier de code pour développeurs. Un seul outil qui s'adapte au langage (détecté, modifiable à la main), en local et dans un worker. À décider au lancement : la liste des langages, et le moteur (poids chargé seulement à l'usage, par langage). Le JSON renvoie au formateur existant ou en reprend le moteur, qui n'arrondit pas les nombres.
+
 **Autres pistes proposées**
 
 - Articles : un par nouvel outil, et un guide « premier diagnostic » pour non-techniciens (mail en spam, site inaccessible, Wi-Fi) qui renvoie vers les outils.
