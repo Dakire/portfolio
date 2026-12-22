@@ -13,6 +13,7 @@ Mesuré sur 16 gabarits à 1440, 768 et 375 px.
 - Nouvel outil : testeur de mot de passe (`/outils/force-mot-de-passe/`), analyse locale, et recherche de fuites Have I Been Pwned en option désactivée par défaut (5 caractères de l'empreinte SHA-1, un clic par recherche) ; moteur dans `packages/tools-core/src/password-strength.ts`, listes de mots écrites à la main.
 - Nouvel outil : générateur SPF et DMARC (`/outils/generateur-spf-dmarc/`) ; l'enregistrement s'écrit dans le navigateur, le contrôle (10 requêtes SPF, SPF et DMARC déjà publiés, expéditeurs oubliés) interroge les résolveurs publics sur demande ; moteur dans `packages/tools-core/src/dns/mail-records.ts`, qui réutilise les analyses du DNS Lookup.
 - Nouvel outil : vérificateur de listes noires (`/outils/verificateur-liste-noire/`), adresse IP ou domaine, 13 listes interrogées par les résolveurs publics ; chaque liste doit d'abord reconnaître son entrée de test (RFC 5782), sinon elle est « sans réponse ». Spamhaus, Barracuda, SURBL et URIBL refusent ces résolveurs, exigent une inscription ou limitent l'usage : liens de vérification manuelle. Moteur dans `packages/tools-core/src/dns/blocklists.ts`.
+- Nouvel outil : comparateur de textes (`/outils/comparateur-textes/`), en local et dans un worker ; lignes puis mots, caractères invisibles affichés, encodage et fins de ligne des fichiers, correctif « diff unifié » (vérifié avec `git apply`). Moteur dans `packages/tools-core/src/diff.ts`, sans dépendance.
 
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
@@ -33,7 +34,7 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 **Autres pistes proposées**
 
 - Outils (dans la ligne du site : DNS, messagerie, support) :
-  - comparateur de textes (diff) et convertisseur CSV ↔ JSON, en local.
+  - convertisseur CSV ↔ JSON, en local.
 - Fluidité : formateur JSON et première comparaison ICS dans un Web Worker (270 à 450 ms de gel sur les très gros fichiers).
 - Articles : un par nouvel outil, et un guide « premier diagnostic » pour non-techniciens (mail en spam, site inaccessible, Wi-Fi) qui renvoie vers les outils.
 

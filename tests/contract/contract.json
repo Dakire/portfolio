@@ -240,6 +240,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/comparateur-textes/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/text-compare/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/generateur-qr-code/",
       "type": "text/html",
       "since": "web"

@@ -110,14 +110,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'data',
-    tools: ['json', 'regex', 'encoder'],
+    tools: ['text-diff', 'json', 'regex', 'encoder'],
     fr: {
       title: 'Données et code',
-      text: 'Corriger un JSON, mettre au point une expression régulière, décoder du Base64 ou un jeton JWT.',
+      text: 'Comparer deux textes, corriger un JSON, mettre au point une expression régulière, décoder du Base64 ou un jeton JWT.',
     },
     en: {
       title: 'Data and code',
-      text: 'Fix a JSON document, build a regular expression, decode Base64 or a JWT.',
+      text: 'Compare two texts, fix a JSON document, build a regular expression, decode Base64 or a JWT.',
     },
   },
   {
@@ -177,6 +177,11 @@ export const TOOL_TASKS = [
     tool: 'blocklist',
     fr: 'Savoir si une adresse IP ou un domaine est sur une liste noire',
     en: 'Find out if an IP address or domain is on a blocklist',
+  },
+  {
+    tool: 'text-diff',
+    fr: 'Voir ce qui a changé entre deux textes ou deux fichiers',
+    en: 'See what changed between two texts or files',
   },
   {
     tool: 'propagation',

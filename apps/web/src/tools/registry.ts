@@ -14,6 +14,7 @@ import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
 import { BLOCKLIST } from './blocklist/text';
 import { PROPAGATION } from './propagation/text';
+import { TEXT_DIFF } from './text-diff/text';
 import { QR_TOOL } from './qr/text';
 import { REGEX_TOOL } from './regex/text';
 import { SUBNET } from './subnet/text';
@@ -129,6 +130,12 @@ export const TOOLS = [
     slug: { fr: 'verificateur-liste-noire', en: 'blocklist-checker' },
     icon: 'shield-x',
     text: BLOCKLIST,
+  },
+  {
+    id: 'text-diff',
+    slug: { fr: 'comparateur-textes', en: 'text-compare' },
+    icon: 'file-diff',
+    text: TEXT_DIFF,
   },
 ] as const satisfies readonly ToolDef[];
 

@@ -34,6 +34,7 @@ const PAGES = [
   '/outils/force-mot-de-passe/',
   '/outils/generateur-spf-dmarc/',
   '/outils/verificateur-liste-noire/',
+  '/outils/comparateur-textes/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

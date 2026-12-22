@@ -316,7 +316,8 @@ legend {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.filedrop .file-input:focus-visible + label {
+.filedrop .file-input:focus-visible + label,
+.td-side .file-input:focus-visible + label {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -1845,4 +1846,108 @@ legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-6);
+}
+
+/* ---------- Comparateur de textes ---------- */
+.td-side {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+.td-side.is-over textarea {
+  outline: 2px dashed var(--focus);
+  outline-offset: 2px;
+}
+.td-notes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.td-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.td-notes svg {
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--pen);
+}
+.td-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+.td-table th {
+  height: 0;
+  padding: 0;
+}
+.td-table tbody:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.td-table th.td-col-sign {
+  width: 1.5rem;
+}
+.td-split th:is(:nth-child(1), :nth-child(4)),
+.td-unified th:is(:nth-child(1), :nth-child(2)) {
+  width: 3.25rem;
+}
+.td-table td {
+  padding: 0.125rem var(--space-1);
+  vertical-align: top;
+}
+.td-table .td-num {
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+.td-table .td-sign {
+  text-align: center;
+  user-select: none;
+}
+.td-table .td-text {
+  padding-right: var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.td-split td:nth-child(4) {
+  border-left: 1px solid var(--line-strong);
+}
+.td-a {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+.td-b {
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+.td-void {
+  background: var(--sunk);
+}
+.td-word {
+  border-bottom: 2px solid currentColor;
+  font-weight: 600;
+  text-decoration: none;
+}
+del.td-word {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+ins.td-word {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 26%, transparent);
+}
+.td-table .td-gap {
+  padding: 0 var(--space-3);
+  background: var(--sunk);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-sans);
 }
