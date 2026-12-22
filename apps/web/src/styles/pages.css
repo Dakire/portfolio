@@ -106,7 +106,7 @@
   max-width: 38ch;
 }
 .about-bio .prose {
-  max-width: 58ch;
+  max-width: var(--measure);
 }
 .about-id {
   display: grid;
@@ -148,7 +148,7 @@
   line-height: 1.4;
 }
 .about-interests {
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 @media (min-width: 64rem) {
   .about-grid {
@@ -326,7 +326,7 @@
 .pindex-body {
   display: grid;
   gap: var(--space-2);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 .pindex-title {
   font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
@@ -413,7 +413,7 @@
   }
   .project-aside {
     position: sticky;
-    top: var(--space-5);
+    top: var(--sticky-top);
   }
   .is-single .project-aside {
     position: static;

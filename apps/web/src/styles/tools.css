@@ -387,7 +387,7 @@ legend {
   background: var(--surface);
 }
 .faq details p {
-  max-width: 62ch;
+  max-width: var(--measure);
   padding: 0 var(--space-2) var(--space-4) calc(1.25rem + var(--space-5));
 }
 
@@ -1609,7 +1609,7 @@ legend {
   margin-bottom: var(--space-4);
 }
 .section-intro {
-  max-width: 60ch;
+  max-width: var(--measure);
   margin-bottom: var(--space-5);
   color: var(--body);
 }
@@ -1660,7 +1660,7 @@ legend {
 }
 .tool-row-text {
   grid-column: 1;
-  max-width: 62ch;
+  max-width: var(--measure);
   color: var(--muted);
   font-size: var(--text-base);
 }
@@ -1718,7 +1718,7 @@ legend {
 }
 .tool-block > p,
 .tool-block > ul {
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 .tool-what {
   display: grid;
@@ -1737,7 +1737,7 @@ legend {
   font-size: var(--text-lg);
 }
 .tool-what p {
-  max-width: 62ch;
+  max-width: var(--measure);
   color: var(--body);
   font-size: var(--text-base);
 }

@@ -143,7 +143,8 @@
   /* Mise en page : la feuille (colonne de la page) et sa marge de classeur */
   --sheet: 82rem;
   --container: 72rem;
-  --measure: 66ch;
+  --measure: 54ch; /* environ 80 caractères : le « 0 » de Geist est bien plus large que sa lettre moyenne */
+  --sticky-top: 1.5rem; /* décalage des blocs collants et des ancres ; 6rem sous l'en-tête fixe (site.css) */
   --gutter: clamp(1rem, 0.4rem + 2.8vw, 2.5rem);
   --margin: 0rem; /* marge de classeur : seulement sur grand écran (base.css) */
   --target: 2.75rem; /* cible tactile minimale : 44 px */
@@ -237,7 +238,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: var(--sticky-top);
 }
 
 body {
@@ -251,6 +252,7 @@ body {
   font-optical-sizing: auto;
   font-kerning: normal;
   font-synthesis: none; /* jamais de faux gras ni de faux italique */
+  overflow-wrap: break-word; /* une URL ou un nom de module ne déborde jamais de l'écran */
   hanging-punctuation: first;
   -webkit-font-smoothing: antialiased;
 }
@@ -332,7 +334,7 @@ kbd,
 pre,
 samp {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.9em;
   font-variant-ligatures: none; /* « != », « -> » restent lisibles tels qu'on les tape */
 }
 :not(pre) > code {
@@ -640,8 +642,8 @@ hr {
   background: transparent;
   color: var(--body);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.8;
+  font-size: var(--text-xs);
+  line-height: 1.7;
 }
 .tag-ok {
   color: var(--ok);
@@ -996,6 +998,7 @@ hr {
 /* Séparateur porté par l'élément suivant : un retour à la ligne ne laisse jamais « / » seul en fin de ligne */
 .crumbs li:not(:first-child)::before {
   content: '/';
+  content: '/' / '';
   margin-right: var(--space-2);
   color: var(--muted);
 }
@@ -1004,6 +1007,19 @@ hr {
   align-items: center;
   min-height: var(--target);
   color: var(--link);
+}
+/* Petit écran : une seule ligne, les niveaux parents. La page courante, répétée par le titre juste dessous, reste lue par les
+ * lecteurs d'écran ; elle n'est jamais tronquée. */
+@media (max-width: 47.99rem) {
+  .crumbs li:has([aria-current]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Sous-navigation d'une section : visible, sans menu déroulant ---------- */

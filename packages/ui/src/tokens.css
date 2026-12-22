@@ -77,7 +77,8 @@
   /* Mise en page : la feuille (colonne de la page) et sa marge de classeur */
   --sheet: 82rem;
   --container: 72rem;
-  --measure: 66ch;
+  --measure: 54ch; /* environ 80 caractères : le « 0 » de Geist est bien plus large que sa lettre moyenne */
+  --sticky-top: 1.5rem; /* décalage des blocs collants et des ancres ; 6rem sous l'en-tête fixe (site.css) */
   --gutter: clamp(1rem, 0.4rem + 2.8vw, 2.5rem);
   --margin: 0rem; /* marge de classeur : seulement sur grand écran (base.css) */
   --target: 2.75rem; /* cible tactile minimale : 44 px */

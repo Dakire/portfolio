@@ -10,7 +10,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: var(--sticky-top);
 }
 
 body {
@@ -24,6 +24,7 @@ body {
   font-optical-sizing: auto;
   font-kerning: normal;
   font-synthesis: none; /* jamais de faux gras ni de faux italique */
+  overflow-wrap: break-word; /* une URL ou un nom de module ne déborde jamais de l'écran */
   hanging-punctuation: first;
   -webkit-font-smoothing: antialiased;
 }
@@ -105,7 +106,7 @@ kbd,
 pre,
 samp {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.9em;
   font-variant-ligatures: none; /* « != », « -> » restent lisibles tels qu'on les tape */
 }
 :not(pre) > code {

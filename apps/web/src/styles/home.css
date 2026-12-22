@@ -152,7 +152,7 @@
 }
 .hm-facts dd {
   margin: 0;
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 
 /* ---------- Compétences : grille à filets, technologies en pastilles ---------- */
@@ -291,7 +291,7 @@
   padding-bottom: var(--space-1);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
 }
 .timeline-row {
