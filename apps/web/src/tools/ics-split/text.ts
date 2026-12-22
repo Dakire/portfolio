@@ -52,6 +52,7 @@ export const ICS_SPLIT = {
       },
       result: {
         title: 'Fichiers produits',
+        running: 'Lecture et découpage…',
         file: 'Fichier',
         eventsCol: 'Événements',
         size: 'Taille',
@@ -82,6 +83,8 @@ export const ICS_SPLIT = {
         notIcs:
           'Ce fichier ne ressemble pas à un calendrier iCalendar (BEGIN:VCALENDAR introuvable).',
         read: 'Impossible de lire ce fichier.',
+        failed:
+          'Le calcul n’a pas abouti. Rechargez la page, ou essayez avec un fichier plus petit.',
       },
       privacy: 'Votre fichier reste sur votre ordinateur : il n’est jamais envoyé.',
       seo: {
@@ -162,6 +165,7 @@ export const ICS_SPLIT = {
         uids: 'unique identifiers',
       },
       result: {
+        running: 'Reading and splitting…',
         title: 'Files produced',
         file: 'File',
         eventsCol: 'Events',
@@ -186,6 +190,7 @@ export const ICS_SPLIT = {
           `${n} anomaly(ies) tolerated in the file (unreadable lines or unclosed components).`,
       },
       errors: {
+        failed: 'The calculation did not complete. Reload the page, or try a smaller file.',
         tooBig: 'This file exceeds 50 MB: split it first with another tool.',
         notIcs: 'This file does not look like an iCalendar file (BEGIN:VCALENDAR not found).',
         read: 'This file could not be read.',

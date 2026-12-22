@@ -109,3 +109,30 @@ test('comparateur ICS : fichier refusé signalé seul, puis remplacé', async ({
   await expect(page.locator('.stat-card.is-accent .stat-number')).toHaveText('1');
   await expect(page.locator('#ics-source-error')).toHaveCount(0);
 });
+
+test('découpeur ICS : 20 000 événements, modes, fichier seul et archive', async ({ page }) => {
+  await open(page, '/outils/ics-decouper/');
+  const path = test.info().outputPath('gros.ics');
+  await writeFile(path, calendar(0, 20_000));
+  await reset(page);
+  await page.locator('#ics-file').setInputFiles(path);
+  const total = page.getByText(/événements répartis en/);
+  await expect(total).toHaveText('20000 événements répartis en 200 fichiers', { timeout: 20_000 });
+  await page.locator('#split-count').fill('5000');
+  await expect(total).toHaveText('20000 événements répartis en 4 fichiers', { timeout: 20_000 });
+  const part = await downloaded(page, 'Télécharger : gros-partie-4.ics');
+  expect(part.match(/BEGIN:VEVENT/g)).toHaveLength(5000);
+  expect(part).toContain('SUMMARY:Réunion 19999\r\n');
+
+  await page.locator('input[name=split-mode][value=month]').check({ force: true });
+  await expect(total).toHaveText('20000 événements répartis en 9 fichiers', { timeout: 20_000 });
+  const zip = await downloaded(page, 'Tout télécharger');
+  expect(zip.startsWith('PK')).toBe(true);
+  expect(zip.match(/BEGIN:VEVENT/g)).toHaveLength(20_000);
+  expect(await longest(page)).toBeLessThan(1000);
+
+  // Un fichier refusé remplace l'ancien résultat
+  await pick(page, '#ics-file', 'note.ics', Buffer.from('pas un calendrier'));
+  await expect(page.locator('#ics-file-error')).toContainText('ne ressemble pas');
+  await expect(total).toHaveCount(0);
+});

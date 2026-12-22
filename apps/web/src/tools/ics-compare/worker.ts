@@ -8,14 +8,10 @@ import {
   type Match,
 } from '@grichard/tools-core/ics/compare';
 import type { IcsDate } from '@grichard/tools-core/ics/dates';
-import { readIcs, type IcsRead } from '../ics-shared/readIcs';
+import type { Picked } from '../ics-shared/pick';
+import { createIcsReader, type IcsRead } from '../ics-shared/readIcs';
 import { serveWorker } from '../ui/serveWorker';
 
-/** `id` : numéro donné par la page à chaque fichier choisi, pour ne pas analyser deux fois le même. */
-export interface Picked {
-  id: number;
-  file: File;
-}
 export interface CompareRequest {
   source: Picked | null;
   destination: Picked | null;
@@ -50,27 +46,16 @@ export interface CompareResult {
   file: Blob | null;
 }
 
-const cache = new Map<number, Promise<IcsRead>>();
-const read = (picked: Picked | null): Promise<IcsRead> | null => {
-  if (!picked) return null;
-  let found = cache.get(picked.id);
-  if (!found) cache.set(picked.id, (found = readIcs(picked.file)));
-  return found;
-};
+const read = createIcsReader();
 
 const row = (d: EventInfo): Row => ({ summary: d.summary, start: d.start });
 const matchRow = (m: Match): Row => ({ ...row(m.source), changes: m.changes, by: m.by });
 const groupRow = (g: EventInfo[]): Row => ({ ...row(g[0] as EventInfo), copies: g.length });
-const report = (r: IcsRead | null): FileReport | null =>
-  r && { error: r.error, encoding: r.encoding };
+const report = (r: IcsRead | null | undefined): FileReport | null =>
+  r ? { error: r.error, encoding: r.encoding } : null;
 
 serveWorker(async (request: CompareRequest): Promise<CompareResult> => {
-  const keep = new Set([request.source?.id, request.destination?.id]);
-  for (const id of cache.keys()) if (!keep.has(id)) cache.delete(id);
-  const [source, destination] = await Promise.all([
-    read(request.source),
-    read(request.destination),
-  ]);
+  const [source, destination] = await read(request.source, request.destination);
   const result: CompareResult = {
     source: report(source),
     destination: report(destination),

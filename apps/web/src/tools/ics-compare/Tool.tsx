@@ -10,9 +10,9 @@ import {
   LoaderCircle,
 } from 'lucide-preact';
 import type { ComponentChildren } from 'preact';
-import { useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
-import { MAX_BYTES } from '../ics-shared/readIcs';
+import { NO_FILE, pickFile, slotProps, type Slot } from '../ics-shared/pick';
 import Button from '../ui/Button';
 import { Check } from '../ui/Choice';
 import FileDrop from '../ui/FileDrop';
@@ -20,15 +20,11 @@ import ScrollRegion from '../ui/ScrollRegion';
 import { downloadBlob } from '../ui/download';
 import { useWorkerJob } from '../ui/useWorkerJob';
 import { ICS_COMPARE } from './text';
-import type { CompareRequest, CompareResult, Picked, Row } from './worker';
+import type { CompareRequest, CompareResult, Row } from './worker';
 
 type Ui = (typeof ICS_COMPARE)['fr']['ui'];
 
 const ROWS_STEP = 100;
-
-/** Fichier choisi d'un côté ; `tooBig` : refusé avant toute lecture. */
-type Slot = { picked: Picked | null; tooBig: boolean };
-const NO_FILE: Slot = { picked: null, tooBig: false };
 
 interface Column {
   key: string;
@@ -109,7 +105,6 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
   const fields: Record<string, string> = r.fields;
   const [source, setSource] = useState(NO_FILE);
   const [destination, setDestination] = useState(NO_FILE);
-  const nextId = useRef(0);
   const [options, setOptions] = useState<CompareOptions>({
     match: 'both',
     ignoreCase: true,
@@ -123,13 +118,6 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
     <K extends keyof CompareOptions>(key: K) =>
     (value: CompareOptions[K]) =>
       setOptions((o) => ({ ...o, [key]: value }));
-
-  const pick = (set: (slot: Slot) => void) => (file: File) =>
-    set(
-      file.size > MAX_BYTES
-        ? { picked: null, tooBig: true }
-        : { picked: { id: ++nextId.current, file }, tooBig: false },
-    );
 
   const job = useMemo(
     (): CompareRequest | null =>
@@ -151,15 +139,8 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
   const sourceReport = reportOf('source', source);
   const destinationReport = reportOf('destination', destination);
   const comparison = sourceReport && destinationReport ? done?.result.comparison : null;
-  const fileProps = (slot: Slot, report: typeof sourceReport) => {
-    const code = slot.tooBig ? 'tooBig' : report?.error;
-    return {
-      file: code ? null : (slot.picked?.file ?? null),
-      error: code ? errors[code] : undefined,
-    };
-  };
-  const sourceProps = fileProps(source, sourceReport);
-  const destinationProps = fileProps(destination, destinationReport);
+  const sourceProps = slotProps(source, sourceReport?.error, errors);
+  const destinationProps = slotProps(destination, destinationReport?.error, errors);
 
   const title = (d: Row) => d.summary || r.untitled;
   const when = (d: Row) => formatEventDate(d.start, locale);
@@ -222,7 +203,7 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             change={f.change}
             accept=".ics,.ical,text/calendar"
             {...sourceProps}
-            onFile={pick(setSource)}
+            onFile={(file) => setSource(pickFile(file))}
           />
           <Button
             variant="ghost"
@@ -244,7 +225,7 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             change={f.change}
             accept=".ics,.ical,text/calendar"
             {...destinationProps}
-            onFile={pick(setDestination)}
+            onFile={(file) => setDestination(pickFile(file))}
           />
         </div>
         {(failed || buildFailed) && (
