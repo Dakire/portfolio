@@ -110,6 +110,14 @@ export default function PasswordStrength({
   const [related, setRelated] = useState('');
   const [visible, setVisible] = useState(false);
 
+  // Reprend ce qui a été tapé avant le chargement du script (connexion lente)
+  useEffect(() => {
+    const typed = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | null)?.value ?? '';
+    setPassword((current) => current || typed('ps-password'));
+    setRelated((current) => current || typed('ps-related'));
+  }, []);
+
   const report = useMemo(() => analysePassword(password, related), [password, related]);
   const level = strengthOf(report.bits);
   const verdict = password

@@ -132,3 +132,19 @@ test('une panne du service n’est jamais présentée comme une absence de fuite
   await expect(page.locator('#outil')).toContainText('The search did not complete');
   await expect(page.locator('#outil')).not.toContainText('Not found in the leaks');
 });
+
+test('tient compte de ce qui est tapé avant le chargement du script', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/outils/force-mot-de-passe/', { waitUntil: 'commit' });
+  await page.getByLabel('Mot de passe à tester').fill('password');
+  await expect(page.locator('astro-island[ssr]').first()).toBeAttached();
+  await expect(page.locator('.ps-parts')).toHaveCount(0);
+  release();
+  await expect(page.locator('.ps-parts')).toBeVisible();
+  await expect(page.getByLabel('Mot de passe à tester')).toHaveValue('password');
+});
