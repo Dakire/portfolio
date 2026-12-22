@@ -144,6 +144,5 @@ test('gros fichier : 40 000 lignes sans figer la page', async ({ page }) => {
   expect(all).toHaveLength(40_000);
   const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
   test.info().annotations.push({ type: 'longtask', description: `${longest} ms` });
-  console.log(`plus longue tâche : ${longest} ms`);
   expect(longest).toBeLessThan(2000);
 });

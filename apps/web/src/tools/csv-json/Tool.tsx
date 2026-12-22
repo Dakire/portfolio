@@ -7,7 +7,7 @@ import {
   type Warning,
 } from '@grichard/tools-core/csv';
 import { CircleCheck, Download, Eraser, FileText, Info } from 'lucide-preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
 import { frSpaces } from '../../lib/typo';
 import { JSON_TOOL } from '../json/text';
@@ -17,67 +17,13 @@ import CopyButton from '../ui/CopyButton';
 import { downloadBlob } from '../ui/download';
 import { SelectField } from '../ui/Field';
 import ScrollRegion from '../ui/ScrollRegion';
+import ResultArea from '../ui/ResultArea';
 import TextSource, { EMPTY_SOURCE, type Source } from '../ui/TextSource';
+import { useWorkerJob } from '../ui/useWorkerJob';
 import { CSV_JSON } from './text';
-import type { ConvertRequest, ConvertResponse } from './worker';
+import type { ConvertRequest } from './worker';
 
 type Ui = (typeof CSV_JSON)['fr']['ui'];
-type Job = Omit<ConvertRequest, 'id'>;
-type State = { result: Conversion | null; running: boolean; timeout: boolean };
-
-/** Au-delà, le navigateur met des secondes à mettre en page la zone de texte : seul le début est affiché. */
-const SHOWN_CHARS = 100_000;
-const TIMEOUT_MS = 15_000;
-const IDLE: State = { result: null, running: false, timeout: false };
-
-/** Convertit dans un worker, un peu après la frappe ; seul le dernier calcul demandé compte, avec un délai de garde. */
-function useConversion(job: Job): State {
-  const [state, setState] = useState<State>(IDLE);
-  const worker = useRef<Worker | null>(null);
-  const seq = useRef(0);
-  useEffect(() => () => worker.current?.terminate(), []);
-  useEffect(() => {
-    const id = ++seq.current;
-    if (!job.text.trim()) {
-      setState(IDLE);
-      return;
-    }
-    let guard: ReturnType<typeof setTimeout> | undefined;
-    const stop = () => {
-      worker.current?.terminate();
-      worker.current = null;
-    };
-    setState((s) => ({ ...s, running: true, timeout: false }));
-    const delay = setTimeout(() => {
-      worker.current ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-      guard = setTimeout(() => {
-        stop();
-        setState({ result: null, running: false, timeout: true });
-      }, TIMEOUT_MS);
-      worker.current.onmessage = ({ data }: MessageEvent<ConvertResponse>) => {
-        if (data.id !== seq.current) return;
-        clearTimeout(guard);
-        guard = undefined;
-        setState({ result: data.result, running: false, timeout: false });
-      };
-      worker.current.postMessage({ id, ...job } satisfies ConvertRequest);
-    }, 200);
-    return () => {
-      clearTimeout(delay);
-      if (guard === undefined) return;
-      clearTimeout(guard);
-      stop(); // un calcul est en cours pour un texte qui a changé
-    };
-  }, [job]);
-  return state;
-}
-
-/** Début du résultat, coupé en fin de ligne si possible. */
-function head(output: string): string {
-  if (output.length <= SHOWN_CHARS) return output;
-  const end = output.lastIndexOf('\n', SHOWN_CHARS);
-  return output.slice(0, end > 0 ? end : SHOWN_CHARS);
-}
 
 function warningText(w: Warning, ui: Ui, direction: Direction): string {
   const t = ui.warnings;
@@ -135,7 +81,7 @@ export default function CsvJsonTool({ lang }: { lang: Lang }) {
 
   const direction = chosen ?? guessDirection(source.text);
   const job = useMemo(
-    (): Job => ({
+    (): ConvertRequest => ({
       text: source.text,
       direction,
       csv: {
@@ -169,10 +115,14 @@ export default function CsvJsonTool({ lang }: { lang: Lang }) {
       f,
     ],
   );
-  const { result, running, timeout } = useConversion(job);
+  const conversion = useWorkerJob<ConvertRequest, Conversion>(
+    () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    source.text.trim() ? job : null,
+    { sameText: (a, b) => a.text === b.text },
+  );
+  const { running, failed } = conversion;
+  const result = conversion.done?.result ?? null;
   const done = result?.ok ? result : null;
-  const shown = useMemo(() => (done ? head(done.output) : ''), [done]);
-  const cut = done !== null && shown.length < done.output.length;
   const names: Record<string, string> = f.delimiters;
 
   const download = () => {
@@ -211,7 +161,7 @@ export default function CsvJsonTool({ lang }: { lang: Lang }) {
           placeholder={f.placeholder}
           openLabel={f.open}
           errors={ui.errors}
-          error={frSpaces(timeout ? ui.errors.timeout : errorText(result, ui, lang)) || undefined}
+          error={frSpaces(failed ? ui.errors.timeout : errorText(result, ui, lang)) || undefined}
           rows={10}
           accept=".csv,.tsv,.txt,.json,text/csv,application/json,text/plain"
           value={source}
@@ -345,19 +295,7 @@ export default function CsvJsonTool({ lang }: { lang: Lang }) {
                   <CopyButton text={done.output} label={r.copy} copiedLabel={r.copied} />
                 </div>
               </div>
-              <textarea
-                id="cj-output"
-                readOnly
-                rows={12}
-                value={shown}
-                class="mono"
-                aria-describedby={cut ? 'cj-cut' : undefined}
-              />
-              {cut && (
-                <p id="cj-cut" class="tool-note">
-                  {frSpaces(r.cut)}
-                </p>
-              )}
+              <ResultArea id="cj-output" value={done.output} cutNote={frSpaces(r.cut)} />
             </div>
             {done.preview.length > 0 && (
               <div class="stack cj-result">

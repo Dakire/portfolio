@@ -29,73 +29,15 @@ import { Check, Radio } from '../ui/Choice';
 import { cx } from '../ui/cx';
 import { downloadBlob } from '../ui/download';
 import TextSource, { EMPTY_SOURCE as EMPTY, type Source } from '../ui/TextSource';
+import { useWorkerJob } from '../ui/useWorkerJob';
 import { TEXT_DIFF } from './text';
-import type { DiffRequest, DiffResponse } from './worker';
+import type { DiffRequest } from './worker';
 
 type Ui = (typeof TEXT_DIFF)['fr']['ui'];
 type SideId = 'a' | 'b';
 type View = 'split' | 'unified';
 
-const TIMEOUT_MS = 15_000;
 const PAGE_ROWS = 600; // lignes affichées d'un coup : au-delà, un bouton affiche la suite
-
-type Outcome =
-  | { status: 'idle' }
-  | { status: 'timeout' }
-  | { status: 'done'; id: number; diff: TextDiff; options: DiffOptions };
-
-/** Compare dans un worker, un peu après la frappe ; seul le dernier calcul demandé compte, avec un délai de garde. */
-function useDiff(
-  a: string,
-  b: string,
-  ignoreCase: boolean,
-  ignoreSpaces: boolean,
-): { outcome: Outcome; running: boolean } {
-  const [outcome, setOutcome] = useState<Outcome>({ status: 'idle' });
-  const [running, setRunning] = useState(false);
-  const worker = useRef<Worker | null>(null);
-  const seq = useRef(0);
-
-  useEffect(() => () => worker.current?.terminate(), []);
-  useEffect(() => {
-    const id = ++seq.current;
-    if (!a || !b) {
-      setOutcome({ status: 'idle' });
-      setRunning(false);
-      return;
-    }
-    let guard: ReturnType<typeof setTimeout> | undefined;
-    setRunning(true);
-    const stop = () => {
-      worker.current?.terminate();
-      worker.current = null;
-    };
-    const delay = setTimeout(() => {
-      worker.current ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-      guard = setTimeout(() => {
-        stop();
-        setRunning(false);
-        setOutcome({ status: 'timeout' });
-      }, TIMEOUT_MS);
-      const options = { ignoreCase, ignoreSpaces };
-      worker.current.onmessage = ({ data }: MessageEvent<DiffResponse>) => {
-        if (data.id !== seq.current) return;
-        clearTimeout(guard);
-        guard = undefined;
-        setRunning(false);
-        setOutcome({ status: 'done', id, diff: data.diff, options });
-      };
-      worker.current.postMessage({ id, a, b, options } satisfies DiffRequest);
-    }, 250);
-    return () => {
-      clearTimeout(delay);
-      if (guard === undefined) return;
-      clearTimeout(guard);
-      stop(); // un calcul est en cours pour un texte qui a changé : inutile de l'attendre
-    };
-  }, [a, b, ignoreCase, ignoreSpaces]);
-  return { outcome, running };
-}
 
 // --- Lignes du résultat ---
 
@@ -361,15 +303,23 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
   const [view, setView] = useState<View>('split');
   const [copied, setCopied] = useState(false);
   const refA = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
-  const { outcome, running } = useDiff(a.text, b.text, ignoreCase, ignoreSpaces);
+  const job = useMemo(
+    (): DiffRequest | null =>
+      a.text && b.text ? { a: a.text, b: b.text, options: { ignoreCase, ignoreSpaces } } : null,
+    [a.text, b.text, ignoreCase, ignoreSpaces],
+  );
+  const { done, running, failed } = useWorkerJob<DiffRequest, TextDiff>(
+    () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    job,
+    { sameText: (x, y) => x.a === y.a && x.b === y.b },
+  );
 
   // Sur un petit écran, une seule colonne
   useEffect(() => {
     if (!window.matchMedia('(min-width: 64rem)').matches) setView('unified');
   }, []);
 
-  const done = outcome.status === 'done' ? outcome : null;
-  const diff = done?.diff ?? null;
+  const diff = done?.result ?? null;
   const count = diff ? diff.changed + diff.added + diff.removed : 0;
   const notes: string[] = [];
   if (diff) {
@@ -486,7 +436,7 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
           )}
           <span>{copied ? r.copied : diff ? summary : running ? r.running : r.empty}</span>
         </p>
-        {outcome.status === 'timeout' && (
+        {failed && (
           <p role="alert" class="alert-box">
             {ui.errors.timeout}
           </p>
@@ -503,8 +453,8 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
         {done && count > 0 && (
           <Fragment key={done.id}>
             <DiffTable
-              diff={done.diff}
-              options={done.options}
+              diff={done.result}
+              options={done.job.options}
               ui={ui}
               view={view}
               toolbar={
