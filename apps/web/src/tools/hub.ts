@@ -110,14 +110,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'data',
-    tools: ['text-diff', 'json', 'regex', 'encoder'],
+    tools: ['text-diff', 'csv-json', 'json', 'regex', 'encoder'],
     fr: {
       title: 'Données et code',
-      text: 'Comparer deux textes, corriger un JSON, mettre au point une expression régulière, décoder du Base64 ou un jeton JWT.',
+      text: 'Comparer deux textes, convertir un CSV en JSON, corriger un JSON, mettre au point une expression régulière, décoder du Base64 ou un jeton JWT.',
     },
     en: {
       title: 'Data and code',
-      text: 'Compare two texts, fix a JSON document, build a regular expression, decode Base64 or a JWT.',
+      text: 'Compare two texts, convert CSV to JSON, fix a JSON document, build a regular expression, decode Base64 or a JWT.',
     },
   },
   {
@@ -182,6 +182,11 @@ export const TOOL_TASKS = [
     tool: 'text-diff',
     fr: 'Voir ce qui a changé entre deux textes ou deux fichiers',
     en: 'See what changed between two texts or files',
+  },
+  {
+    tool: 'csv-json',
+    fr: 'Convertir un export Excel (CSV) en JSON, ou l’inverse',
+    en: 'Convert an Excel export (CSV) to JSON, or back',
   },
   {
     tool: 'propagation',

@@ -13,6 +13,7 @@ import { HUB } from '../tools/hub';
 import { findTool, toolPath, toolUi, type ToolId } from '../tools/registry';
 import EncoderDecoder from '../tools/encoder/Tool';
 import DnsChecker from '../tools/dns/Tool';
+import CsvJsonTool from '../tools/csv-json/Tool';
 import TextDiffTool from '../tools/text-diff/Tool';
 import BlocklistChecker from '../tools/blocklist/Tool';
 import EmailHeaders from '../tools/email-headers/Tool';
@@ -134,6 +135,7 @@ const ld = {
       {toolId === 'mail-records' && (
         <MailRecords client:load lang={lang} dnsPath={toolPath(findTool('dns')!, lang)} />
       )}
+      {toolId === 'csv-json' && <CsvJsonTool client:load lang={lang} />}
       {toolId === 'text-diff' && <TextDiffTool client:load lang={lang} />}
       {toolId === 'blocklist' && (
         <BlocklistChecker

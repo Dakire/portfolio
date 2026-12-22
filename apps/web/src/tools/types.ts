@@ -35,6 +35,7 @@ export type ToolIcon =
   | 'mail-check'
   | 'shield-x'
   | 'file-diff'
+  | 'table'
   | 'calculator'
   | 'binary'
   | 'key'

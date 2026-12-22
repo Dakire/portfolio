@@ -35,6 +35,7 @@ const PAGES = [
   '/outils/generateur-spf-dmarc/',
   '/outils/verificateur-liste-noire/',
   '/outils/comparateur-textes/',
+  '/outils/convertisseur-csv-json/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

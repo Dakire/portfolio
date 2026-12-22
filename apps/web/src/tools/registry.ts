@@ -14,6 +14,7 @@ import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
 import { BLOCKLIST } from './blocklist/text';
 import { PROPAGATION } from './propagation/text';
+import { CSV_JSON } from './csv-json/text';
 import { TEXT_DIFF } from './text-diff/text';
 import { QR_TOOL } from './qr/text';
 import { REGEX_TOOL } from './regex/text';
@@ -136,6 +137,12 @@ export const TOOLS = [
     slug: { fr: 'comparateur-textes', en: 'text-compare' },
     icon: 'file-diff',
     text: TEXT_DIFF,
+  },
+  {
+    id: 'csv-json',
+    slug: { fr: 'convertisseur-csv-json', en: 'csv-json-converter' },
+    icon: 'table',
+    text: CSV_JSON,
   },
 ] as const satisfies readonly ToolDef[];
 

@@ -144,7 +144,7 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['password', 'password-strength'],
     refs: ['active-directory', 'powershell-m365'],
   },
-  'erreurs-json-courantes-corriger': { tools: ['json', 'encoder'] },
+  'erreurs-json-courantes-corriger': { tools: ['json', 'csv-json', 'encoder'] },
   'qr-code-wifi-vcard-formats-bonnes-pratiques': { tools: ['qr', 'password'] },
   'regex-exemples-utiles-admin-it': {
     tools: ['regex', 'subnet'],
