@@ -1,4 +1,3 @@
-import { byteLength, parseJson, serialize, type JsonParseResult } from '@grichard/tools-core/json';
 import { CircleAlert, CircleCheck, Download, Eraser, FileJson } from 'lucide-preact';
 import { useMemo, useRef, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
@@ -7,13 +6,13 @@ import { Radio } from '../ui/Choice';
 import CopyButton from '../ui/CopyButton';
 import Field from '../ui/Field';
 import { downloadBlob } from '../ui/download';
-import { useDebounced } from '../ui/hooks';
+import ResultArea from '../ui/ResultArea';
+import { useWorkerJob } from '../ui/useWorkerJob';
 import { JSON_TOOL } from './text';
+import type { FormatRequest, FormatResult } from './worker';
 
 const INDENTS = { '2': 2, '4': 4, tab: '\t', min: 0 } as const;
 type IndentKey = keyof typeof INDENTS;
-
-type Failure = Extract<JsonParseResult, { ok: false }>;
 
 /** Validation et mise en forme de JSON dans le navigateur : rien n'est envoyé. */
 export default function JsonFormatter({ lang }: { lang: Lang }) {
@@ -24,15 +23,19 @@ export default function JsonFormatter({ lang }: { lang: Lang }) {
   const [sortKeys, setSortKeys] = useState(false);
   const areaRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
 
-  // Un document de plusieurs mégaoctets ne doit pas ralentir la frappe : l'analyse suit avec un léger retard
-  const source = useDebounced(text);
-  const parsed = useMemo(() => (source.trim() ? parseJson(source) : null), [source]);
-  const output = useMemo(
-    () => (parsed?.ok ? serialize(parsed.node, { indent: INDENTS[indent], sortKeys }) : ''),
-    [parsed, indent, sortKeys],
+  const job = useMemo(
+    (): FormatRequest | null => (text.trim() ? { text, indent: INDENTS[indent], sortKeys } : null),
+    [text, indent, sortKeys],
   );
+  const { done, running, failed } = useWorkerJob<FormatRequest, FormatResult>(
+    () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    job,
+    { sameText: (a, b) => a.text === b.text },
+  );
+  const parsed = done?.result ?? null;
+  const output = parsed?.ok ? parsed.output : '';
 
-  const error: Failure | null = parsed && !parsed.ok ? parsed : null;
+  const error = parsed && !parsed.ok ? parsed : null;
   const errors: Record<string, string | ((value: string) => string)> = ui.errors;
   const hints: Record<string, string> = ui.hints;
   const entry = error ? errors[error.code] : undefined;
@@ -43,15 +46,17 @@ export default function JsonFormatter({ lang }: { lang: Lang }) {
       ]
         .filter(Boolean)
         .join(' ')
-    : undefined;
+    : failed
+      ? ui.status.failed
+      : undefined;
 
   const goToError = () => {
     const el = areaRef.current;
     if (!el || !error) return;
-    const bom = source.charCodeAt(0) === 0xfeff ? 1 : 0; // la position est calculée sans le BOM
-    const at = Math.min(error.position + bom, source.length);
+    const bom = text.charCodeAt(0) === 0xfeff ? 1 : 0; // la position est calculée sans le BOM
+    const at = Math.min(error.position + bom, text.length);
     el.focus();
-    el.setSelectionRange(at, Math.min(at + 1, source.length));
+    el.setSelectionRange(at, Math.min(at + 1, text.length));
     const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 20;
     el.scrollTop = Math.max(0, (error.line - 1) * lineHeight - el.clientHeight / 2);
   };
@@ -84,7 +89,9 @@ export default function JsonFormatter({ lang }: { lang: Lang }) {
 
         <div class="row-actions">
           <p role="status" class="status-line">
-            {!parsed && <span class="tool-note">{ui.status.empty}</span>}
+            {!parsed && !failed && (
+              <span class="tool-note">{running ? ui.status.running : ui.status.empty}</span>
+            )}
             {stats && (
               <>
                 <CircleCheck size={20} class="tone-ok" aria-hidden="true" />
@@ -163,18 +170,18 @@ export default function JsonFormatter({ lang }: { lang: Lang }) {
               )}
             </div>
           </div>
-          <textarea id="json-output" readOnly rows={12} value={output} class="mono" />
+          <ResultArea id="json-output" value={output} cutNote={f.cut} />
         </div>
 
-        {stats && (
+        {parsed?.ok && stats && (
           <>
             <ul class="stat-list" role="list">
               <li>
                 {ui.stats.size} :{' '}
                 <strong>
                   {ui.stats.saved(
-                    byteLength(source).toLocaleString(lang),
-                    byteLength(output).toLocaleString(lang),
+                    parsed.bytes.before.toLocaleString(lang),
+                    parsed.bytes.after.toLocaleString(lang),
                   )}
                 </strong>
               </li>

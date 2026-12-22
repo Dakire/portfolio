@@ -8,6 +8,9 @@ const MAX_DEPTH = 512; // au-delà, la récursion risquerait de saturer la pile
 
 const WS = new Set([' ', '\t', '\n', '\r']);
 const ESCAPES = new Set(['"', '\\', '/', 'b', 'f', 'n', 'r', 't']);
+// Chaîne sans échappement ni caractère de contrôle : l'immense majorité, lue d'un bloc
+// oxlint-disable-next-line no-control-regex
+const PLAIN_STRING = /"[^"\\\u0000-\u001f]*"/y;
 const NUMBER = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
 
 /** Arbre syntaxique : les nombres et les chaînes gardent leur écriture d'origine (`raw`). */
@@ -82,6 +85,11 @@ function parse(text: string): JsonNode {
 
   const string = (): string => {
     const start = i;
+    PLAIN_STRING.lastIndex = i;
+    if (PLAIN_STRING.test(text)) {
+      i = PLAIN_STRING.lastIndex;
+      return text.slice(start, i);
+    }
     i++; // guillemet ouvrant
     while (i < text.length) {
       const c = text.charAt(i);
@@ -199,7 +207,8 @@ function parse(text: string): JsonNode {
 }
 
 /** Valeur lisible de la clé (guillemets et échappements retirés), pour trier et détecter les doublons. */
-const keyText = (raw: string): string => JSON.parse(raw) as string;
+const keyText = (raw: string): string =>
+  raw.includes('\\') ? (JSON.parse(raw) as string) : raw.slice(1, -1);
 
 function stats(node: JsonNode): JsonStats {
   const out: JsonStats = { depth: 0, keys: 0, items: 0, duplicates: [] };

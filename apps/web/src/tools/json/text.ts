@@ -27,11 +27,15 @@ export const JSON_TOOL = {
         clear: 'Effacer',
         download: 'Télécharger',
         goto: "Aller à l'erreur",
+        cut: 'Seul le début est affiché, pour garder la page fluide. «\u00a0Copier\u00a0» et «\u00a0Télécharger\u00a0» donnent le résultat complet.',
         sampleText:
           '{"nom":"Exemple","actif":true,"version":2.1,"etiquettes":["réseau","dns"],"contact":{"mail":"contact@exemple.fr","telephone":null}}',
       },
       status: {
         empty: 'Collez du JSON pour commencer.',
+        running: 'Analyse…',
+        failed:
+          'L’analyse n’a pas abouti. Rechargez la page, ou essayez avec un document plus petit.',
         valid: 'JSON valide',
         invalid: 'JSON invalide',
         position: (line: number, column: number) => `ligne ${line}, colonne ${column}`,
@@ -143,11 +147,14 @@ export const JSON_TOOL = {
         clear: 'Clear',
         download: 'Download',
         goto: 'Go to the error',
+        cut: 'Only the beginning is shown, to keep the page smooth. “Copy” and “Download” give the full result.',
         sampleText:
           '{"name":"Example","active":true,"version":2.1,"tags":["network","dns"],"contact":{"mail":"contact@example.com","phone":null}}',
       },
       status: {
         empty: 'Paste some JSON to start.',
+        running: 'Analyzing…',
+        failed: 'The analysis did not complete. Reload the page, or try a smaller document.',
         valid: 'Valid JSON',
         invalid: 'Invalid JSON',
         position: (line: number, column: number) => `line ${line}, column ${column}`,
