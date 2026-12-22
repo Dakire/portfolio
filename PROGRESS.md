@@ -1,5 +1,16 @@
 # PROGRESS
 
+## 22 décembre 2026 : lisibilité et navigation sur toutes les pages
+
+Mesuré sur 16 gabarits à 1440, 768 et 375 px.
+
+- Lignes de texte ramenées à environ 80 caractères (jusqu'à 170 avant) ; texte des articles à 18 px, titres d'article moins lourds, plus de texte sous 13 px hors en-tête et schémas.
+- Cheatsheet PowerShell M365 : la page ne déborde plus en largeur sur mobile.
+- Fil d'Ariane sur une seule ligne sur mobile ; sommaire d'article sous l'en-tête fixe (il passait dessous), partie en cours marquée.
+- « Haut de page » : flottant sur les pages longues, dans le pied de page sinon.
+- Blog : accès par mois, liste plus dense sur mobile (23,4 → 16,7 écrans) ; articles voisins plus visibles ; « autres réalisations » différentes sur chaque page.
+- Pied de page sur fond distinct, deux colonnes sur téléphone.
+
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
 ### Fait (poussé sur `main`)
@@ -18,7 +29,6 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 
 **Demandé par Guillaume**
 
-- Thème : optimiser navigation et lisibilité sur toutes les pages. À faire page par page (1440, 768 et 375 px, deux thèmes) : longueur de ligne et interlignage du corps de texte, hiérarchie des titres, fil d'Ariane qui se coupe mal sur mobile, sommaire d'article collant sur grand écran, retour en haut de page sur les pages longues, pied de page et liens « suivant / précédent » plus visibles.
 - Outil « Tester la force d'un mot de passe » : estimation locale (longueur, motifs, mots courants, suites clavier, dates), temps de cassage indicatif selon le scénario (en ligne limité ou hors ligne), conseils. Rien n'est envoyé. Option à discuter : vérifier une fuite connue par l'API Have I Been Pwned en k-anonymat (seuls les 5 premiers caractères du SHA-1 partent), désactivée par défaut et annoncée comme une requête externe. Le relier à l'article « Mot de passe solide ».
 
 **Autres pistes proposées**
