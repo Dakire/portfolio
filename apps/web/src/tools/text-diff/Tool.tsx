@@ -1,16 +1,12 @@
 import {
   blocksOf,
-  decodeText,
   diffWords,
-  eolOf,
   hasInvisible,
   revealInvisible,
   toPatch,
   type DiffBlock,
   type DiffOptions,
   type DiffRow,
-  type Encoding,
-  type Eol,
   type Segment,
   type TextDiff,
 } from '@grichard/tools-core/diff';
@@ -23,7 +19,6 @@ import {
   Download,
   Eraser,
   FileText,
-  FolderOpen,
   Info,
 } from 'lucide-preact';
 import { Fragment, type ComponentChildren } from 'preact';
@@ -33,27 +28,16 @@ import Button from '../ui/Button';
 import { Check, Radio } from '../ui/Choice';
 import { cx } from '../ui/cx';
 import { downloadBlob } from '../ui/download';
-import Field from '../ui/Field';
+import TextSource, { EMPTY_SOURCE as EMPTY, type Source } from '../ui/TextSource';
 import { TEXT_DIFF } from './text';
 import type { DiffRequest, DiffResponse } from './worker';
 
 type Ui = (typeof TEXT_DIFF)['fr']['ui'];
 type SideId = 'a' | 'b';
 type View = 'split' | 'unified';
-type FileError = 'size' | 'binary' | 'read';
 
-const MAX_BYTES = 5 * 1024 * 1024;
 const TIMEOUT_MS = 15_000;
 const PAGE_ROWS = 600; // lignes affichées d'un coup : au-delà, un bouton affiche la suite
-
-interface Side {
-  /** Toujours en fins de ligne Unix, comme la zone de texte ; celles du fichier sont gardées dans `file`. */
-  text: string;
-  file: { name: string; eol: Eol; encoding: Encoding } | null;
-  error: FileError | null;
-}
-const EMPTY: Side = { text: '', file: null, error: null };
-const toLf = (text: string): string => text.replace(/\r\n?/g, '\n');
 
 type Outcome =
   | { status: 'idle' }
@@ -365,118 +349,23 @@ function DiffTable({
   );
 }
 
-// --- Saisie ---
-
-function SideInput({
-  id,
-  ui,
-  side,
-  rows,
-  ready,
-  onChange,
-  fieldRef,
-}: {
-  id: SideId;
-  ui: Ui;
-  side: Side;
-  rows: number;
-  /** Faux au premier rendu : la zone n'est pas encore pilotée, sinon l'hydratation effacerait ce qui y est déjà collé. */
-  ready: boolean;
-  onChange: (side: Side) => void;
-  fieldRef: { current: (HTMLInputElement & HTMLTextAreaElement) | null };
-}) {
-  const f = ui.form;
-  const [over, setOver] = useState(false);
-  const open = async (file: File | undefined) => {
-    if (!file) return;
-    const refuse = (error: FileError) => onChange({ ...side, error });
-    if (file.size > MAX_BYTES) return refuse('size');
-    try {
-      const decoded = decodeText(new Uint8Array(await file.arrayBuffer()));
-      if (!decoded) return refuse('binary');
-      onChange({
-        text: toLf(decoded.text),
-        file: { name: file.name, eol: eolOf(decoded.text), encoding: decoded.encoding },
-        error: null,
-      });
-    } catch {
-      refuse('read');
-    }
-  };
-  return (
-    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div
-      class={cx('td-side', over && 'is-over')}
-      onDragOver={(e) => {
-        if (!e.dataTransfer?.types.includes('Files')) return; // un glisser de texte reste géré par la zone
-        e.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(e) => {
-        setOver(false);
-        if (!e.dataTransfer?.files.length) return;
-        e.preventDefault();
-        void open(e.dataTransfer.files[0]);
-      }}
-    >
-      <Field
-        as="textarea"
-        id={`td-${id}`}
-        fieldRef={fieldRef}
-        label={f[id]}
-        rows={rows}
-        class="mono"
-        {...(ready && { value: side.text })}
-        onInput={(e) => onChange({ ...EMPTY, text: e.currentTarget.value })}
-        placeholder={id === 'a' ? f.placeholderA : f.placeholderB}
-        autoComplete="off"
-        autoCapitalize="none"
-        spellcheck={false}
-        error={side.error ? ui.errors[side.error] : undefined}
-      />
-      <div class="row-actions">
-        <input
-          id={`td-file-${id}`}
-          type="file"
-          class="visually-hidden file-input"
-          onChange={(e) => {
-            void open(e.currentTarget.files?.[0]);
-            e.currentTarget.value = '';
-          }}
-        />
-        <label for={`td-file-${id}`} class="btn">
-          <FolderOpen size={18} aria-hidden="true" /> {f.open}
-          <span class="visually-hidden"> {f.openFor[id]}</span>
-        </label>
-        {side.file && <span class="tool-note breakall">{side.file.name}</span>}
-      </div>
-    </div>
-  );
-}
-
 /** Comparateur de textes : deux zones (ou fichiers), les différences suivent la saisie. Rien ne quitte le navigateur. */
 export default function TextDiffTool({ lang }: { lang: Lang }) {
   const ui = TEXT_DIFF[lang].ui;
   const f = ui.form;
   const r = ui.results;
-  const [a, setA] = useState<Side>(EMPTY);
-  const [b, setB] = useState<Side>(EMPTY);
+  const [a, setA] = useState<Source>(EMPTY);
+  const [b, setB] = useState<Source>(EMPTY);
   const [ignoreCase, setIgnoreCase] = useState(false);
   const [ignoreSpaces, setIgnoreSpaces] = useState(false);
   const [view, setView] = useState<View>('split');
   const [copied, setCopied] = useState(false);
-  const [ready, setReady] = useState(false);
   const refA = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
-  const refB = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const { outcome, running } = useDiff(a.text, b.text, ignoreCase, ignoreSpaces);
 
-  // Ce qui a été collé avant le chargement du script est repris ; sur un petit écran, une seule colonne
+  // Sur un petit écran, une seule colonne
   useEffect(() => {
-    if (refA.current?.value) setA({ ...EMPTY, text: refA.current.value });
-    if (refB.current?.value) setB({ ...EMPTY, text: refB.current.value });
     if (!window.matchMedia('(min-width: 64rem)').matches) setView('unified');
-    setReady(true);
   }, []);
 
   const done = outcome.status === 'done' ? outcome : null;
@@ -527,24 +416,22 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
     <div class="stack">
       <div class="tool">
         <div class="split-2">
-          <SideInput
-            id="a"
-            ui={ui}
-            side={a}
-            rows={rows}
-            ready={ready}
-            onChange={setA}
-            fieldRef={refA}
-          />
-          <SideInput
-            id="b"
-            ui={ui}
-            side={b}
-            rows={rows}
-            ready={ready}
-            onChange={setB}
-            fieldRef={refB}
-          />
+          {(['a', 'b'] as const).map((id) => (
+            <TextSource
+              key={id}
+              id={`td-${id}`}
+              fileId={`td-file-${id}`}
+              label={f[id]}
+              placeholder={id === 'a' ? f.placeholderA : f.placeholderB}
+              openLabel={f.open}
+              openFor={f.openFor[id]}
+              errors={ui.errors}
+              rows={rows}
+              value={id === 'a' ? a : b}
+              onChange={id === 'a' ? setA : setB}
+              {...(id === 'a' && { fieldRef: refA })}
+            />
+          ))}
         </div>
         <div class="row-actions">
           <Check checked={ignoreCase} onChange={setIgnoreCase}>
@@ -605,7 +492,7 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
           </p>
         )}
         {notes.length > 0 && (
-          <ul class="td-notes" role="list">
+          <ul class="note-list" role="list">
             {notes.map((note) => (
               <li key={note}>
                 <Info size={18} aria-hidden="true" /> <span>{note}</span>

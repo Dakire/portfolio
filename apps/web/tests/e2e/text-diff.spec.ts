@@ -36,7 +36,7 @@ test('exemple : mots modifiés, ligne ajoutée, espace insécable montrée, rien
   await expect(table.locator('del').first()).toHaveText('80');
   await expect(table.locator('ins').first()).toHaveText('443');
   await expect(table).toContainText('[U+00A0]');
-  await expect(page.locator('.td-notes')).toContainText('Une ligne semble identique à l’œil');
+  await expect(page.locator('.note-list')).toContainText('Une ligne semble identique à l’œil');
   for (const view of ['Côte à côte', 'L’un sous l’autre']) {
     await page.getByLabel(view).check({ force: true });
     for (const scheme of ['light', 'dark'] as const) {
@@ -84,7 +84,7 @@ test('fichiers : encodage et fins de ligne, binaire refusé, correctif télécha
     buffer: Buffer.from('été\nport 80\n'),
   });
   await expect(status(page)).toContainText('mais un détail change');
-  const notes = page.locator('.td-notes');
+  const notes = page.locator('.note-list');
   await expect(notes).toContainText('Fins de ligne différentes : Windows (CRLF), puis Unix (LF).');
   await expect(notes).toContainText('Encodages différents : Windows-1252, puis UTF-8.');
 

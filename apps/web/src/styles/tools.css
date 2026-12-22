@@ -317,12 +317,16 @@ legend {
   white-space: nowrap;
 }
 .filedrop .file-input:focus-visible + label,
-.td-side .file-input:focus-visible + label {
+.text-source .file-input:focus-visible + label {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 /* ---------- Tableaux d'outils ---------- */
+/* Tableau plus large que l'écran : il défile dans son cadre, jamais la page */
+.table-scroll {
+  overflow-x: auto;
+}
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -1849,29 +1853,29 @@ legend {
 }
 
 /* ---------- Comparateur de textes ---------- */
-.td-side {
+.text-source {
   display: grid;
   gap: var(--space-3);
   align-content: start;
   min-width: 0;
 }
-.td-side.is-over textarea {
+.text-source.is-over textarea {
   outline: 2px dashed var(--focus);
   outline-offset: 2px;
 }
-.td-notes {
+.note-list {
   display: grid;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.td-notes li {
+.note-list li {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
 }
-.td-notes svg {
+.note-list svg {
   flex: none;
   margin-top: 0.25rem;
   color: var(--pen);
