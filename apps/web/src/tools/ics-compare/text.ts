@@ -95,12 +95,15 @@ export const ICS_COMPARE = {
         more: (n: number) => `Afficher ${n} de plus`,
         empty: 'Aucun.',
         untitled: '(sans titre)',
+        running: 'Lecture et comparaison…',
       },
       errors: {
         tooBig: 'Ce fichier dépasse 50 Mo.',
         notIcs:
           'Ce fichier ne ressemble pas à un calendrier iCalendar (BEGIN:VCALENDAR introuvable).',
         read: 'Impossible de lire ce fichier.',
+        failed:
+          'Le calcul n’a pas abouti. Rechargez la page, ou essayez avec des fichiers plus petits.',
       },
       privacy: 'Vos fichiers restent sur votre ordinateur : ils ne sont jamais envoyés.',
       seo: {
@@ -230,11 +233,13 @@ export const ICS_COMPARE = {
         more: (n: number) => `Show ${n} more`,
         empty: 'None.',
         untitled: '(untitled)',
+        running: 'Reading and comparing…',
       },
       errors: {
         tooBig: 'This file exceeds 50 MB.',
         notIcs: 'This file does not look like an iCalendar file (BEGIN:VCALENDAR not found).',
         read: 'This file could not be read.',
+        failed: 'The calculation did not complete. Reload the page, or try smaller files.',
       },
       privacy: 'Your files stay on your computer: they are never uploaded.',
       seo: {

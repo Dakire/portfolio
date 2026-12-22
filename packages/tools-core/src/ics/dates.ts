@@ -187,19 +187,28 @@ export function eventEndMs(event: IcsComponent, timezones: IcsComponent[] = []):
   return start.kind === 'date' ? start.ms + 86_400_000 : start.ms;
 }
 
+// Créer un formateur coûte bien plus que s'en servir : un par langue et par genre de date
+const displayFormats = new Map<string, Intl.DateTimeFormat>();
+function formatter(locale: string, withTime: boolean): Intl.DateTimeFormat {
+  const key = `${locale}|${withTime}`;
+  let found = displayFormats.get(key);
+  if (!found) {
+    found = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'medium',
+      ...(withTime && { timeStyle: 'short' }),
+      timeZone: 'UTC',
+    });
+    displayFormats.set(key, found);
+  }
+  return found;
+}
+
 /** Texte de date lisible pour un tableau (« 15 janv. 2025, 09:30 » ; « 15 janv. 2025 » pour un jour entier). */
 export function formatEventDate(date: IcsDate | null, locale = 'fr-FR'): string {
   if (!date) return '';
-  if (date.kind === 'date')
-    return new Date(date.ms ?? 0).toLocaleDateString(locale, {
-      dateStyle: 'medium',
-      timeZone: 'UTC',
-    });
-  const display = new Date(Date.UTC(date.y, date.mo - 1, date.d, date.h, date.mi, date.s));
-  const text = display.toLocaleString(locale, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  });
+  if (date.kind === 'date') return formatter(locale, false).format(date.ms ?? 0);
+  const text = formatter(locale, true).format(
+    Date.UTC(date.y, date.mo - 1, date.d, date.h, date.mi, date.s),
+  );
   return date.kind === 'utc' ? `${text} UTC` : text;
 }

@@ -1,11 +1,5 @@
-import { baseName, buildCalendar } from '@grichard/tools-core/ics/build';
-import {
-  compareCalendars,
-  MATCH_MODES,
-  type CompareOptions,
-  type EventInfo,
-  type Match,
-} from '@grichard/tools-core/ics/compare';
+import { baseName } from '@grichard/tools-core/ics/build';
+import { MATCH_MODES, type CompareOptions } from '@grichard/tools-core/ics/compare';
 import { formatEventDate } from '@grichard/tools-core/ics/dates';
 import {
   ArrowLeftRight,
@@ -16,28 +10,34 @@ import {
   LoaderCircle,
 } from 'lucide-preact';
 import type { ComponentChildren } from 'preact';
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
-import { useIcsFile } from '../ics-shared/useIcsFile';
+import { MAX_BYTES } from '../ics-shared/readIcs';
 import Button from '../ui/Button';
 import { Check } from '../ui/Choice';
 import FileDrop from '../ui/FileDrop';
 import ScrollRegion from '../ui/ScrollRegion';
 import { downloadBlob } from '../ui/download';
+import { useWorkerJob } from '../ui/useWorkerJob';
 import { ICS_COMPARE } from './text';
+import type { CompareRequest, CompareResult, Picked, Row } from './worker';
 
 type Ui = (typeof ICS_COMPARE)['fr']['ui'];
 
 const ROWS_STEP = 100;
 
-interface Column<T> {
+/** Fichier choisi d'un côté ; `tooBig` : refusé avant toute lecture. */
+type Slot = { picked: Picked | null; tooBig: boolean };
+const NO_FILE: Slot = { picked: null, tooBig: false };
+
+interface Column {
   key: string;
   label: string;
-  render: (item: T) => ComponentChildren;
+  render: (item: Row) => ComponentChildren;
 }
 
 /** Liste repliable d'événements : tableau limité à 100 lignes, « afficher la suite » par paquets. */
-function EventList<T>({
+function EventList({
   title,
   items,
   columns,
@@ -45,8 +45,8 @@ function EventList<T>({
   open = false,
 }: {
   title: string;
-  items: T[];
-  columns: Column<T>[];
+  items: Row[];
+  columns: Column[];
   ui: Ui;
   open?: boolean;
 }) {
@@ -107,8 +107,9 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
   const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
   const errors: Record<string, string> = ui.errors;
   const fields: Record<string, string> = r.fields;
-  const source = useIcsFile();
-  const destination = useIcsFile();
+  const [source, setSource] = useState(NO_FILE);
+  const [destination, setDestination] = useState(NO_FILE);
+  const nextId = useRef(0);
   const [options, setOptions] = useState<CompareOptions>({
     match: 'both',
     ignoreCase: true,
@@ -123,52 +124,69 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
     (value: CompareOptions[K]) =>
       setOptions((o) => ({ ...o, [key]: value }));
 
-  const comparison = useMemo(
-    () =>
-      source.parsed && destination.parsed
-        ? compareCalendars(source.parsed, destination.parsed, options)
-        : null,
-    [source.parsed, destination.parsed, options],
-  );
+  const pick = (set: (slot: Slot) => void) => (file: File) =>
+    set(
+      file.size > MAX_BYTES
+        ? { picked: null, tooBig: true }
+        : { picked: { id: ++nextId.current, file }, tooBig: false },
+    );
 
-  const title = (d: EventInfo) => d.summary || r.untitled;
-  const when = (d: EventInfo) => formatEventDate(d.start, locale);
-  const baseCols: Column<EventInfo>[] = [
-    { key: 'title', label: r.cols.title, render: (d) => title(d) },
-    { key: 'start', label: r.cols.start, render: (d) => when(d) },
+  const job = useMemo(
+    (): CompareRequest | null =>
+      source.picked || destination.picked
+        ? { source: source.picked, destination: destination.picked, options }
+        : null,
+    [source.picked, destination.picked, options],
+  );
+  const { done, running, failed, call } = useWorkerJob<CompareRequest, CompareResult>(
+    () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    job,
+    { delayMs: 0, timeoutMs: 60_000, keepAlive: true },
+  );
+  const [buildFailed, setBuildFailed] = useState(false);
+
+  // Pendant un nouveau calcul, un résultat reste affiché si seules les options ont changé, jamais s'il vient d'autres fichiers
+  const reportOf = (side: 'source' | 'destination', slot: Slot) =>
+    done && slot.picked && done.job[side]?.id === slot.picked.id ? done.result[side] : null;
+  const sourceReport = reportOf('source', source);
+  const destinationReport = reportOf('destination', destination);
+  const comparison = sourceReport && destinationReport ? done?.result.comparison : null;
+  const fileProps = (slot: Slot, report: typeof sourceReport) => {
+    const code = slot.tooBig ? 'tooBig' : report?.error;
+    return {
+      file: code ? null : (slot.picked?.file ?? null),
+      error: code ? errors[code] : undefined,
+    };
+  };
+  const sourceProps = fileProps(source, sourceReport);
+  const destinationProps = fileProps(destination, destinationReport);
+
+  const title = (d: Row) => d.summary || r.untitled;
+  const when = (d: Row) => formatEventDate(d.start, locale);
+  const baseCols: Column[] = [
+    { key: 'title', label: r.cols.title, render: title },
+    { key: 'start', label: r.cols.start, render: when },
   ];
-  const matchCols = (last: Column<Match>): Column<Match>[] => [
-    { key: 'title', label: r.cols.title, render: (m) => title(m.source) },
-    { key: 'start', label: r.cols.start, render: (m) => when(m.source) },
-    last,
-  ];
-  const groupCols: Column<EventInfo[]>[] = [
-    { key: 'title', label: r.cols.title, render: (g) => (g[0] ? title(g[0]) : '') },
-    { key: 'start', label: r.cols.start, render: (g) => (g[0] ? when(g[0]) : '') },
-    { key: 'copies', label: r.cols.copies, render: (g) => String(g.length) },
+  const groupCols: Column[] = [
+    ...baseCols,
+    { key: 'copies', label: r.cols.copies, render: (d) => String(d.copies) },
   ];
 
   const swap = () => {
-    const a = source.file;
-    const b = destination.file;
-    if (a && b) {
-      void source.load(b);
-      void destination.load(a);
-    }
+    setSource(destination);
+    setDestination(source);
   };
 
-  const downloadMissing = () => {
-    if (!comparison || !source.parsed || !source.file || !destination.file) return;
-    const text = buildCalendar({
-      calendar: source.parsed.calendars[0] ?? null,
-      events: comparison.toImport.map((d) => d.event),
-      timezones: source.parsed.timezones,
-    });
-    downloadBlob(
-      `${baseName(source.file.name)}-moins-${baseName(destination.file.name)}.ics`,
-      text,
-      'text/calendar;charset=utf-8',
-    );
+  const downloadMissing = async () => {
+    if (!job?.source || !job.destination) return;
+    const name = `${baseName(job.source.file.name)}-moins-${baseName(job.destination.file.name)}.ics`;
+    setBuildFailed(false);
+    try {
+      const { file } = await call({ ...job, build: true });
+      if (file) downloadBlob(name, file, 'text/calendar;charset=utf-8');
+    } catch {
+      setBuildFailed(true);
+    }
   };
   const copyList = async () => {
     if (!comparison) return;
@@ -203,9 +221,8 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             choose={f.choose}
             change={f.change}
             accept=".ics,.ical,text/calendar"
-            file={source.file}
-            error={source.error ? errors[source.error] : undefined}
-            onFile={source.load}
+            {...sourceProps}
+            onFile={pick(setSource)}
           />
           <Button
             variant="ghost"
@@ -214,7 +231,7 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             aria-label={f.swap}
             title={f.swap}
             class="compare-swap"
-            disabled={!source.file || !destination.file}
+            disabled={!sourceProps.file || !destinationProps.file}
           >
             <ArrowLeftRight size={20} aria-hidden="true" />
           </Button>
@@ -226,14 +243,18 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             choose={f.choose}
             change={f.change}
             accept=".ics,.ical,text/calendar"
-            file={destination.file}
-            error={destination.error ? errors[destination.error] : undefined}
-            onFile={destination.load}
+            {...destinationProps}
+            onFile={pick(setDestination)}
           />
         </div>
-        {(source.loading || destination.loading) && (
+        {(failed || buildFailed) && (
+          <p class="tone-danger" role="alert">
+            {ui.errors.failed}
+          </p>
+        )}
+        {running && !comparison && (
           <p class="status-line" role="status">
-            <LoaderCircle size={18} class="spin" aria-hidden="true" /> …
+            <LoaderCircle size={18} class="spin" aria-hidden="true" /> {r.running}
           </p>
         )}
 
@@ -313,13 +334,14 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
                 {r.removedDuplicates(comparison.removedDuplicates)}
               </p>
             )}
-            {comparison.orphanExceptions.length > 0 && (
+            {comparison.orphans > 0 && (
               <p class="icon-line tone-warn">
-                <CircleAlert size={18} aria-hidden="true" />{' '}
-                {r.orphans(comparison.orphanExceptions.length)}
+                <CircleAlert size={18} aria-hidden="true" /> {r.orphans(comparison.orphans)}
               </p>
             )}
-            {(source.encoding || destination.encoding) && <p class="tone-warn">{ui.errors.read}</p>}
+            {(sourceReport?.encoding || destinationReport?.encoding) && (
+              <p class="tone-warn">{ui.errors.read}</p>
+            )}
           </div>
 
           <div class="stack">
@@ -333,11 +355,14 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             <EventList
               title={r.lists.modified}
               items={comparison.modified}
-              columns={matchCols({
-                key: 'changes',
-                label: r.cols.changes,
-                render: (m) => m.changes.map((k) => fields[k] ?? k).join(', '),
-              })}
+              columns={[
+                ...baseCols,
+                {
+                  key: 'changes',
+                  label: r.cols.changes,
+                  render: (m) => m.changes?.map((k) => fields[k] ?? k).join(', '),
+                },
+              ]}
               ui={ui}
               open={comparison.modified.length > 0}
             />
@@ -350,7 +375,10 @@ export default function IcsCompare({ lang }: { lang: Lang }) {
             <EventList
               title={r.lists.matched}
               items={comparison.matched}
-              columns={matchCols({ key: 'how', label: r.cols.how, render: (m) => r.by[m.by] })}
+              columns={[
+                ...baseCols,
+                { key: 'how', label: r.cols.how, render: (m) => m.by && r.by[m.by] },
+              ]}
               ui={ui}
             />
             <EventList

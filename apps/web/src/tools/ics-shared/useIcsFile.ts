@@ -1,25 +1,14 @@
-import { parseIcs, type ParsedIcs } from '@grichard/tools-core/ics/parse';
 import { useCallback, useState } from 'preact/hooks';
+import { MAX_BYTES, readIcs, type IcsRead } from './readIcs';
 
-export const MAX_BYTES = 50 * 1024 * 1024;
-
-export type IcsError = 'tooBig' | 'notIcs' | 'read';
-
-interface State {
+interface State extends IcsRead {
   file: File | null;
-  parsed: ParsedIcs | null;
-  error: IcsError | null;
   loading: boolean;
-  /** Le texte contient des caractères de remplacement : le fichier n'est probablement pas en UTF-8. */
-  encoding: boolean;
 }
 
 const EMPTY: State = { file: null, parsed: null, error: null, loading: false, encoding: false };
 
-/**
- * Lecture d'un fichier .ics choisi par l'utilisateur, entièrement dans le navigateur.
- * `error` vaut 'tooBig' | 'notIcs' | 'read' (clé de ui.errors).
- */
+/** Lecture d'un fichier .ics choisi par l'utilisateur, entièrement dans le navigateur. */
 export function useIcsFile() {
   const [state, setState] = useState<State>(EMPTY);
 
@@ -29,25 +18,10 @@ export function useIcsFile() {
       return;
     }
     setState({ ...EMPTY, file, loading: true });
-    try {
-      const text = await file.text();
-      if (!/BEGIN:VCALENDAR/i.test(text) && !/BEGIN:VEVENT/i.test(text)) {
-        setState({ ...EMPTY, error: 'notIcs' });
-        return;
-      }
-      await new Promise((resolve) => setTimeout(resolve)); // laisse le navigateur afficher « chargement » avant l'analyse
-      setState({
-        file,
-        parsed: parseIcs(text),
-        error: null,
-        loading: false,
-        encoding: text.includes('�'),
-      });
-    } catch {
-      setState({ ...EMPTY, error: 'read' });
-    }
+    await new Promise((resolve) => setTimeout(resolve)); // laisse le navigateur afficher « chargement » avant l'analyse
+    const read = await readIcs(file);
+    setState({ ...read, file: read.error ? null : file, loading: false });
   }, []);
 
-  const clear = useCallback(() => setState(EMPTY), []);
-  return { ...state, load, clear };
+  return { ...state, load };
 }
