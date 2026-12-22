@@ -11,6 +11,9 @@ overrides:
   # svgo (Astro) et node-html-parser (preset Preact) demandent css-what 6 ou 7, touchées par trois avis « moderate » corrigés en 8.1.0
   # (build seulement). À retirer quand les deux reprendront css-select 7.
   css-what: '>=8.1.0 <9'
+  # css-select (svgo, node-html-parser) demande domutils 3, touchée par un avis « high » (GHSA-42h4-gpjh-8xhf) et quatre « moderate »
+  # corrigés en 4.1.0 (build seulement). À retirer en même temps que la ligne css-what.
+  domutils: '>=4.1.0 <5'
 
 # Les scripts d'installation des dépendances ne s'exécutent que pour les paquets listés ici (sécurité de la chaîne d'approvisionnement).
 onlyBuiltDependencies:
