@@ -188,6 +188,20 @@ const toolsTitle = lang === 'fr' ? 'Outils et aide-mémoire liés' : 'Related to
           ))}
         </ul>
       </nav>
+      {months.length > 2 && (
+        <nav class="section-nav" aria-labelledby="blog-months-title">
+          <h2 id="blog-months-title" class="label">
+            {lang === 'fr' ? 'Aller à un mois' : 'Jump to a month'}
+          </h2>
+          <ul role="list">
+            {months.map((month) => (
+              <li>
+                <a href={`#m-${month.key}`}>{month.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </section>
   </div>
 

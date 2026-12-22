@@ -2,6 +2,7 @@
 import TitleText from '../components/TitleText.astro';
 import { frSpaces, titleSegments } from '../lib/typo';
 import { render } from 'astro:content';
+import Breadcrumb from '@grichard/ui/components/Breadcrumb.astro';
 import Button from '@grichard/ui/components/Button.astro';
 import CtaBand from '@grichard/ui/components/CtaBand.astro';
 import Tag from '@grichard/ui/components/Tag.astro';
@@ -128,16 +129,13 @@ const crumbs = [
   ))}
   <meta data-pagefind-meta="date[content]" content={isoDate(post.data.date)} />
   <div class="container section post">
-    <nav aria-label={ui.breadcrumb} class="meta breadcrumb">
-      <ol class="row" role="list">
-        {crumbs.slice(0, 2).map((c) => (
-          <li>
-            <a href={c.path}>{c.name}</a>
-          </li>
-        ))}
-        <li aria-current="page">{post.data.title}</li>
-      </ol>
-    </nav>
+    <Breadcrumb
+      label={ui.breadcrumb}
+      items={crumbs.map((c, i) => ({
+        label: c.name,
+        href: i < crumbs.length - 1 ? c.path : undefined,
+      }))}
+    />
 
     <div
       class="read-progress"
@@ -307,7 +305,7 @@ const crumbs = [
           >
             {prev ? (
               <a href={postPath(prev.lang, prev.slug)} rel="prev">
-                <span class="label">{lang === 'fr' ? 'Plus ancien' : 'Older'}</span>
+                <span class="label pager-dir">{lang === 'fr' ? 'Plus ancien' : 'Older'}</span>
                 <TitleText text={prev.data.title} />
               </a>
             ) : (
@@ -315,7 +313,7 @@ const crumbs = [
             )}
             {next ? (
               <a href={postPath(next.lang, next.slug)} rel="next">
-                <span class="label">{lang === 'fr' ? 'Plus récent' : 'Newer'}</span>
+                <span class="label pager-dir">{lang === 'fr' ? 'Plus récent' : 'Newer'}</span>
                 <TitleText text={next.data.title} />
               </a>
             ) : (

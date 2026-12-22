@@ -618,8 +618,54 @@ html:has(.consent) {
 /* ---------- Pied de page : colophon, quatre colonnes, réglages de lecture ---------- */
 .site-footer {
   margin-top: var(--space-section);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+/* Retour en haut : lien ordinaire du pied de page. Sur une page longue, /js/nav.js le pose dans le coin de l'écran tant que le
+ * pied n'est pas visible (data-float) ; sa place reste réservée, rien ne bouge. */
+.to-top-slot {
+  display: flex;
+  justify-content: flex-end;
+  min-height: var(--target);
+}
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+.to-top .ic {
+  flex: none;
+  transform: rotate(-90deg);
+}
+.to-top[data-float] {
+  position: fixed;
+  right: max(var(--space-4), (100vw - var(--sheet)) / 2 + var(--space-4));
+  bottom: var(--space-4);
+  z-index: var(--z-header);
+  justify-content: center;
+  width: var(--target);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--raised);
+}
+.to-top[data-float]:hover {
+  border-color: var(--ink);
+}
+.to-top[data-float] span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Le bandeau de cookies occupe déjà le bas de l'écran */
+html:has(.consent) .to-top[data-float] {
+  visibility: hidden;
 }
 .footer-cols {
   display: grid;
@@ -644,10 +690,10 @@ html:has(.consent) {
   align-items: center;
   min-height: 1.5rem;
   margin-bottom: var(--space-2);
-  color: var(--muted);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: 600;
   letter-spacing: 0;
 }
 .footer-title a {
@@ -728,9 +774,30 @@ html:has(.consent) {
   text-underline-offset: 0.22em;
   cursor: pointer;
 }
+/* Téléphone : profil et ressources côte à côte, le pied tient en un écran */
+@media (max-width: 47.99rem) {
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand,
+  .footer-cols > nav:last-child {
+    grid-column: 1 / -1;
+  }
+}
 @media (min-width: 48rem) {
   .footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .footer-cols {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: auto;
   }
 }
 
@@ -861,6 +928,7 @@ ol.row {
 }
 .points li {
   position: relative;
+  max-width: calc(var(--measure) + 1.4rem);
   padding-left: 1.4rem;
 }
 .points li::before {
@@ -941,8 +1009,8 @@ ol.row {
  * piloté : navigateurs qui le gèrent, hors préférence de mouvement réduit). Sous 80 rem, le bandeau garde ses deux lignes. */
 @media (min-width: 80rem) {
   /* L'en-tête collé couvre le haut de l'écran : ancres (catégories, sommaire) et focus clavier s'arrêtent sous lui (WCAG 2.4.11). */
-  html {
-    scroll-padding-top: 6rem;
+  :root {
+    --sticky-top: 6rem;
   }
   .site-header {
     position: sticky;

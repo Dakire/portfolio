@@ -30,6 +30,28 @@
     update();
   }
 
+  // Sommaire : la partie en cours de lecture est marquée (aria-current, stylé dans blog.css).
+  const parts = [...document.querySelectorAll('.toc a[href^="#"]')]
+    .map((a) => ({ a, target: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+    .filter((part) => part.target);
+  if (parts.length) {
+    let current;
+    const mark = () => {
+      const line = innerHeight * 0.35;
+      const found = parts.findLast((part) => part.target.getBoundingClientRect().top <= line);
+      if (found === current) return;
+      current?.a.removeAttribute('aria-current');
+      found?.a.setAttribute('aria-current', 'true');
+      current = found;
+      // Sommaire plus haut que l'écran : la ligne marquée y reste visible, sans faire défiler la page.
+      const box = found?.a.closest('.toc');
+      if (box && box.scrollHeight > box.clientHeight)
+        box.scrollTop = found.a.offsetTop - box.clientHeight / 2;
+    };
+    addEventListener('scroll', mark, { passive: true, signal });
+    mark();
+  }
+
   const timers = new WeakMap();
   const flash = (button, text, original) => {
     button.textContent = text;

@@ -6,6 +6,7 @@ import { ROUTES, UI, type Lang } from '../lib/i18n';
 import { resourceLinks } from '../lib/sections';
 import CursorSwitch from '@grichard/ui/components/CursorSwitch.astro';
 import ThemeSwitch from '@grichard/ui/components/ThemeSwitch.astro';
+import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 
 interface Props {
@@ -25,6 +26,12 @@ const resources = resourceLinks(lang).filter((link) => link.key !== 'resources')
 
 <footer class="site-footer">
   <div class="container">
+    <p class="to-top-slot">
+      <a href="#contenu" class="to-top" data-to-top>
+        <span>{ui.toTop}</span>
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
     <div class="footer-cols">
       <div class="footer-brand stack">
         <p class="footer-name">{PROFILE.name}</p>

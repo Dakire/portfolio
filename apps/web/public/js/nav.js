@@ -12,6 +12,20 @@
   const { signal } = scope;
   document.addEventListener('astro:before-swap', () => scope.abort(), { once: true, signal });
 
+  // Retour en haut : flottant après deux écrans de défilement, tant que le pied de page (où il a sa place) n'est pas visible.
+  // S'il a le focus, il reste en place : le masquer ferait perdre sa position à qui navigue au clavier.
+  const top = document.querySelector('[data-to-top]');
+  if (top) {
+    const slot = top.parentElement;
+    const place = () => {
+      const float = scrollY > innerHeight * 2 && slot.getBoundingClientRect().top > innerHeight;
+      if (float || document.activeElement !== top) top.toggleAttribute('data-float', float);
+    };
+    addEventListener('scroll', place, { passive: true, signal });
+    addEventListener('resize', place, { signal });
+    place();
+  }
+
   const set = (open, { focusButton = false } = {}) => {
     button.setAttribute('aria-expanded', String(open));
     menu.toggleAttribute('data-open', open);
