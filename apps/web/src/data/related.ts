@@ -104,7 +104,9 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['dns', 'propagation'],
     refs: ['reseau'],
   },
-  'delivrabilite-diagnostiquer-mails-spam-rejetes': { tools: ['email-headers', 'dns'] },
+  'delivrabilite-diagnostiquer-mails-spam-rejetes': {
+    tools: ['email-headers', 'blocklist', 'dns'],
+  },
   'migration-messagerie-google-workspace-microsoft-365': {
     tools: ['dns', 'propagation'],
     refs: ['powershell-m365', 'gam'],

@@ -59,7 +59,7 @@ dig +short MX example.com
 
 Si le message est correctement authentifié mais refusé ou classé en spam, on regarde la **réputation** :
 
-- L'adresse IP d'envoi est-elle sur une liste de blocage ? Plusieurs outils en ligne interrogent les principales listes en une fois.
+- L'adresse IP d'envoi est-elle sur une liste de blocage ? Le [vérificateur de listes noires](/outils/verificateur-liste-noire/) en interroge plusieurs en une fois et renvoie vers la page de Spamhaus, à consulter à part.
 - Pour un serveur que vous gérez : l'IP doit avoir un **reverse DNS (PTR)** cohérent, qui correspond au nom annoncé par le serveur lors de la connexion SMTP (HELO/EHLO).
 - Pour Gmail, **Google Postmaster Tools** donne la réputation du domaine et de l'IP, le taux de spam et l'état de l'authentification (réservé aux domaines vérifiés qui envoient un volume suffisant).
 - Pour Microsoft, le programme SNDS et le portail de délistage permettent de suivre une IP.

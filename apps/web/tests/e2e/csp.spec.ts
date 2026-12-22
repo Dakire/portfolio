@@ -33,6 +33,7 @@ const PAGES = [
   '/outils/generateur-mot-de-passe/',
   '/outils/force-mot-de-passe/',
   '/outils/generateur-spf-dmarc/',
+  '/outils/verificateur-liste-noire/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

@@ -33,6 +33,7 @@ export type ToolIcon =
   | 'diff'
   | 'mail'
   | 'mail-check'
+  | 'shield-x'
   | 'calculator'
   | 'binary'
   | 'key'

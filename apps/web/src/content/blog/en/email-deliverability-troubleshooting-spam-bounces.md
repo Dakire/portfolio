@@ -60,7 +60,7 @@ Look for: two SPF records, an SPF beyond 10 DNS lookups, a non-existent DKIM sel
 
 If the message is correctly authenticated but still refused or classified as spam, look at **reputation**:
 
-- Is the sending IP address on a blocklist? Several online tools query the main lists at once.
+- Is the sending IP address on a blocklist? The [blocklist checker](/en/tools/blocklist-checker/) queries several at once and links to the Spamhaus page, to be checked separately.
 - For a server you manage: the IP must have a consistent **reverse DNS (PTR)** that matches the name announced by the server during the SMTP connection (HELO/EHLO).
 - For Gmail, **Google Postmaster Tools** shows domain and IP reputation, spam rate and authentication status (only for verified domains sending enough volume).
 - For Microsoft, the SNDS program and the delisting portal let you monitor an IP.

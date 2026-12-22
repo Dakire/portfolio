@@ -12,6 +12,7 @@ import { JSON_TOOL } from './json/text';
 import { MAIL_RECORDS } from './mail-records/text';
 import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
+import { BLOCKLIST } from './blocklist/text';
 import { PROPAGATION } from './propagation/text';
 import { QR_TOOL } from './qr/text';
 import { REGEX_TOOL } from './regex/text';
@@ -122,6 +123,12 @@ export const TOOLS = [
     slug: { fr: 'generateur-spf-dmarc', en: 'spf-dmarc-generator' },
     icon: 'mail-check',
     text: MAIL_RECORDS,
+  },
+  {
+    id: 'blocklist',
+    slug: { fr: 'verificateur-liste-noire', en: 'blocklist-checker' },
+    icon: 'shield-x',
+    text: BLOCKLIST,
   },
 ] as const satisfies readonly ToolDef[];
 

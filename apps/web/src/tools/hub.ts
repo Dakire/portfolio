@@ -62,14 +62,14 @@ export const HUB = {
 export const TOOL_GROUPS = [
   {
     id: 'dns-email',
-    tools: ['dns', 'propagation', 'email-headers', 'mail-records'],
+    tools: ['dns', 'propagation', 'email-headers', 'mail-records', 'blocklist'],
     fr: {
       title: 'DNS et messagerie',
-      text: 'Lire une zone, suivre une modification, écrire SPF et DMARC, comprendre pourquoi un e-mail arrive en spam.',
+      text: 'Lire une zone, suivre une modification, écrire SPF et DMARC, chercher une adresse sur les listes noires, comprendre pourquoi un e-mail arrive en spam.',
     },
     en: {
       title: 'DNS and email',
-      text: 'Read a zone, follow a change, write SPF and DMARC, understand why an email lands in spam.',
+      text: 'Read a zone, follow a change, write SPF and DMARC, look up an address on blocklists, understand why an email lands in spam.',
     },
   },
   {
@@ -138,7 +138,12 @@ export const TOOL_GROUPS = [
 export const SERVER_TOOLS: readonly string[] = ['seo', 'sitemap', 'tls'];
 
 /** Outils qui interrogent, depuis le navigateur, des résolveurs DNS publics (DNS over HTTPS : Cloudflare, Google, Quad9…). */
-export const RESOLVER_TOOLS: readonly string[] = ['dns', 'propagation', 'mail-records'];
+export const RESOLVER_TOOLS: readonly string[] = [
+  'dns',
+  'propagation',
+  'mail-records',
+  'blocklist',
+];
 
 /** Où s'exécute un outil : mention affichée sur la page « Outils » et dans llms.txt. */
 export const toolMode = (id: string, lang: 'fr' | 'en'): string =>
@@ -167,6 +172,11 @@ export const TOOL_TASKS = [
     tool: 'mail-records',
     fr: 'Créer les enregistrements SPF et DMARC d’un domaine',
     en: 'Create a domain’s SPF and DMARC records',
+  },
+  {
+    tool: 'blocklist',
+    fr: 'Savoir si une adresse IP ou un domaine est sur une liste noire',
+    en: 'Find out if an IP address or domain is on a blocklist',
   },
   {
     tool: 'propagation',

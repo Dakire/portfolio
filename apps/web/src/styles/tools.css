@@ -416,6 +416,9 @@ legend {
   min-height: var(--target);
   font-weight: 600;
 }
+.status-line svg {
+  flex: none;
+}
 .field-head {
   display: flex;
   align-items: center;
@@ -1803,4 +1806,43 @@ legend {
 }
 .mr-costs dt {
   overflow-wrap: anywhere;
+}
+
+/* ---------- Listes noires ---------- */
+.bl-targets,
+.bl-manual ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bl-target {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+}
+.bl-name {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+.bl-listing {
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  border-left: 2px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}
+.bl-link svg {
+  flex: none;
+}
+.bl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target);
+}
+.bl-manual {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.bl-manual ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
 }
