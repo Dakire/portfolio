@@ -1,11 +1,13 @@
 import { crackSeconds, strengthOf } from '@grichard/tools-core/password';
 import { analysePassword, ATTACKS, type AdviceCode } from '@grichard/tools-core/password-strength';
+import { pwnedCount } from '@grichard/tools-core/pwned';
 import { Eye, EyeOff } from 'lucide-preact';
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
 import { formatDuration } from '../password/duration';
 import { PASSWORD } from '../password/text';
 import Button from '../ui/Button';
+import { Check } from '../ui/Choice';
 import Field from '../ui/Field';
 import Finding from '../ui/Finding';
 import { useDebounced } from '../ui/hooks';
@@ -19,7 +21,80 @@ const EXAMPLES: Record<Lang, string[]> = {
 const SEVERE: AdviceCode[] = ['common', 'tooShort'];
 const ATTACK_KEYS = ['throttled', 'slowHash', 'fastHash'] as const;
 
-/** Testeur de mot de passe : tout le calcul est local, la saisie n'est ni envoyée ni enregistrée. */
+type LeakState = 'idle' | 'checking' | 'error' | number;
+const LEAK_TIMEOUT_MS = 10_000;
+
+/** Recherche dans les fuites connues : rien ne part sans la case cochée, puis un clic, pour chaque mot de passe. */
+function LeakCheck({ lang, password }: { lang: Lang; password: string }) {
+  const { leak: l, status } = PASSWORD_STRENGTH[lang].ui;
+  const [allowed, setAllowed] = useState(false);
+  const [state, setState] = useState<LeakState>('idle');
+  const pending = useRef<AbortController | null>(null);
+
+  // Un résultat ne vaut que pour le mot de passe recherché : toute modification l'efface et coupe la recherche en cours
+  useEffect(() => {
+    setState('idle');
+    return () => pending.current?.abort();
+  }, [password, allowed]);
+
+  const search = async () => {
+    const controller = new AbortController();
+    pending.current = controller;
+    const timer = setTimeout(() => {
+      controller.abort();
+      setState('error');
+    }, LEAK_TIMEOUT_MS);
+    setState('checking');
+    try {
+      const count = await pwnedCount(password, { signal: controller.signal });
+      if (!controller.signal.aborted) setState(count);
+    } catch {
+      if (!controller.signal.aborted) setState('error');
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const result =
+    state === 'error'
+      ? { severity: 'warn' as const, ...l.error }
+      : typeof state === 'number'
+        ? state > 0
+          ? { severity: 'error' as const, ...l.found(state) }
+          : { severity: 'ok' as const, ...l.absent }
+        : undefined;
+
+  return (
+    <>
+      <h3>{l.title}</h3>
+      <Check checked={allowed} onChange={setAllowed}>
+        {l.option}
+      </Check>
+      <p class="tool-note">{l.explain}</p>
+      {allowed && (
+        <div class="row-actions">
+          <Button onClick={search} loading={state === 'checking'}>
+            {state === 'checking' ? l.checking : l.check}
+          </Button>
+        </div>
+      )}
+      <div role="status">
+        {result && (
+          <ul class="findings" role="list">
+            <Finding
+              finding={{ code: 'leak', severity: result.severity, params: {} }}
+              describe={() => ({ title: result.title, detail: result.detail, fix: '' })}
+              statusLabels={status}
+              fixLabel=""
+            />
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Testeur de mot de passe : l'analyse est locale, la saisie n'est ni envoyée ni enregistrée. */
 export default function PasswordStrength({
   lang,
   generatorPath,
@@ -168,12 +243,14 @@ export default function PasswordStrength({
                   {s.disguised && ` (${r.disguised})`}
                 </span>
                 <span class="tool-note">
-                  {Math.round(s.bits)} {r.bits}
+                  {Math.round(s.bits)} {r.bits(Math.round(s.bits))}
                 </span>
               </li>
             ))}
           </ol>
           <p class="tool-note">{r.limit}</p>
+
+          <LeakCheck lang={lang} password={password} />
           {!strongEnough && (
             <p>
               <a href={generatorPath}>{r.generator}</a>

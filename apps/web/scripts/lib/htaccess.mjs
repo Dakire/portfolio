@@ -15,6 +15,9 @@ export const DOH_ORIGINS = [
   'https://dns.alidns.com',
 ];
 
+/** Fuites de mots de passe connues (testeur de mot de passe, sur demande du visiteur) : même origine que tools-core/pwned. */
+export const PWNED_ORIGIN = 'https://api.pwnedpasswords.com';
+
 /**
  * Redirections permanentes (301) d'anciennes URL publiques : { de, vers } en chemins sans le préfixe de base, avec « / » final.
  * « de » désigne un dossier et tout ce qu'il contient (« /reference/gam/ » -> « /cheatsheets/gam/ »). Toute URL publique renommée s'ajoute ici,
@@ -58,7 +61,7 @@ export function buildCsp({ script = [], style = [] } = {}) {
     'style-src': ["'self'", ...quoted(style)],
     // Attributs style="" : produits par la coloration syntaxique (Shiki) ; aucun script ne peut s'en servir (voir ADR 0005).
     'style-src-attr': ["'unsafe-inline'"],
-    'connect-src': ["'self'", ...DOH_ORIGINS, ...GA_CONNECT, TURNSTILE],
+    'connect-src': ["'self'", ...DOH_ORIGINS, PWNED_ORIGIN, ...GA_CONNECT, TURNSTILE],
     'frame-src': [TURNSTILE],
     'img-src': [
       "'self'",

@@ -10,7 +10,7 @@ Mesuré sur 16 gabarits à 1440, 768 et 375 px.
 - « Haut de page » : flottant sur les pages longues, dans le pied de page sinon.
 - Blog : accès par mois, liste plus dense sur mobile (23,4 → 16,7 écrans) ; articles voisins plus visibles ; « autres réalisations » différentes sur chaque page.
 - Pied de page sur fond distinct, deux colonnes sur téléphone.
-- Nouvel outil : testeur de mot de passe (`/outils/force-mot-de-passe/`), entièrement local ; moteur dans `packages/tools-core/src/password-strength.ts`, listes de mots écrites à la main.
+- Nouvel outil : testeur de mot de passe (`/outils/force-mot-de-passe/`), analyse locale, et recherche de fuites Have I Been Pwned en option désactivée par défaut (5 caractères de l'empreinte SHA-1, un clic par recherche) ; moteur dans `packages/tools-core/src/password-strength.ts`, listes de mots écrites à la main.
 
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
@@ -27,10 +27,6 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 - Sécurité : Twig 3.32.1, Symfony 7.4.27, scheb/2fa 7.18 (failles qui bloquaient le déploiement) ; gitleaks vérifié sur tout l'historique.
 
 ### Reste à faire
-
-**Demandé par Guillaume**
-
-- Testeur de mot de passe : décider s'il faut proposer, en option désactivée par défaut, la recherche dans les fuites connues (API Have I Been Pwned, k-anonymat : seuls les 5 premiers caractères du SHA-1 partent). Aujourd'hui l'outil n'envoie rien.
 
 **Autres pistes proposées**
 

@@ -31,6 +31,7 @@ const PAGES = [
   '/outils/calculateur-reseau/',
   '/outils/encodeur-decodeur/',
   '/outils/generateur-mot-de-passe/',
+  '/outils/force-mot-de-passe/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

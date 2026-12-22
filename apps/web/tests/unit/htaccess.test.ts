@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PROPAGATION_RESOLVERS } from '@grichard/tools-core/dns/propagation';
 import { ENDPOINTS } from '@grichard/tools-core/dns/resolver';
+import { PWNED_ORIGIN } from '@grichard/tools-core/pwned';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error module JavaScript sans déclaration de types (script de build)
 import { REDIRECTS, buildCsp, buildHtaccess } from '../../scripts/lib/htaccess.mjs';
@@ -16,6 +17,7 @@ describe('Content-Security-Policy', () => {
     const connect = directive(csp, 'connect-src');
     for (const { url } of [...PROPAGATION_RESOLVERS, ...ENDPOINTS])
       expect(connect, url).toContain(new URL(url).origin);
+    expect(connect).toContain(PWNED_ORIGIN);
   });
 
   it("n'autorise aucun script en ligne : seulement des empreintes", () => {

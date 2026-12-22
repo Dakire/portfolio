@@ -8,19 +8,19 @@ export const PASSWORD_STRENGTH = {
   fr: {
     ui: {
       meta: {
-        title: 'Tester la force d’un mot de passe, sans rien envoyer',
+        title: 'Tester la force d’un mot de passe dans votre navigateur',
         description:
           'Votre mot de passe est-il solide ? Mots courants, suites clavier, dates et substitutions repérés dans votre navigateur, avec le temps de cassage estimé.',
         appDescription:
-          'Testeur gratuit de mots de passe : estimation locale de la force, motifs prévisibles repérés, conseils. Aucune donnée n’est envoyée.',
+          'Testeur gratuit de mots de passe : estimation locale de la force, motifs prévisibles repérés, conseils et, en option, recherche dans les fuites connues.',
       },
       name: 'Testeur de mot de passe',
-      card: 'Savoir si un mot de passe résiste, et ce qui le rend facile à deviner. Rien n’est envoyé.',
+      card: 'Savoir si un mot de passe résiste, et ce qui le rend facile à deviner.',
       keywords:
-        'mot de passe password force robustesse solide tester verifier securite entropie casser pirater temps bruteforce',
+        'mot de passe password force robustesse solide tester verifier securite fuite pwned entropie casser pirater temps bruteforce',
       h1: 'Tester la force d’un mot de passe',
       intro:
-        'Tapez un mot de passe : l’outil repère ce qu’un attaquant essaierait en premier et estime le temps nécessaire pour le trouver. Tout se passe dans votre navigateur, rien n’est envoyé ni enregistré.',
+        'Tapez un mot de passe : l’outil repère ce qu’un attaquant essaierait en premier et estime le temps nécessaire pour le trouver. L’analyse se fait dans votre navigateur : le mot de passe n’est ni envoyé ni enregistré.',
       form: {
         password: 'Mot de passe à tester',
         hint: 'Dans le doute, testez un mot de passe construit de la même façon que le vôtre.',
@@ -42,7 +42,7 @@ export const PASSWORD_STRENGTH = {
           strong: 'Excellente',
         },
         summary: (length: number, bits: number) =>
-          `${length} caractère${length > 1 ? 's' : ''}, environ ${bits} bits d’entropie`,
+          `${length} caractère${length > 1 ? 's' : ''}, environ ${bits} bit${bits > 1 ? 's' : ''} d’entropie`,
         timesTitle: 'Temps moyen pour le trouver',
         times: {
           throttled: 'Page de connexion qui limite les essais',
@@ -55,7 +55,7 @@ export const PASSWORD_STRENGTH = {
         partsTitle: 'Comment il se découpe',
         position: (start: number, end: number) =>
           end - start === 1 ? `Caractère ${end}` : `Caractères ${start + 1} à ${end}`,
-        bits: 'bits',
+        bits: (n: number) => (n > 1 ? 'bits' : 'bit'),
         kinds: {
           common: 'mot de passe très courant',
           word: 'mot ordinaire',
@@ -71,8 +71,30 @@ export const PASSWORD_STRENGTH = {
         } satisfies Kinds,
         disguised: 'déguisé',
         limit:
-          'Cette estimation ne dit pas si le mot de passe a déjà fuité, et les listes de mots utilisées ici sont courtes : un mot rare ou une citation connue peut être surestimé.',
+          'Les listes de mots utilisées ici sont courtes : un mot rare ou une citation connue peut être surestimé.',
         generator: 'Créer un mot de passe solide',
+      },
+      leak: {
+        title: 'A-t-il déjà fuité ?',
+        option: 'Autoriser la recherche dans les fuites connues (Have I Been Pwned)',
+        explain:
+          'Désactivée par défaut, car elle interroge un service externe. Le mot de passe ne part pas : seuls les 5 premiers caractères de son empreinte SHA-1 sont envoyés à api.pwnedpasswords.com, qui voit aussi votre adresse IP. La comparaison se fait dans votre navigateur.',
+        check: 'Chercher dans les fuites',
+        checking: 'Recherche…',
+        found: (n: number) => ({
+          title: `Présent dans les fuites connues (${n.toLocaleString('fr-FR')} fois)`,
+          detail:
+            'Ne l’utilisez plus, quelle que soit sa robustesse, et changez-le partout où il sert : les attaquants ont déjà cette liste.',
+        }),
+        absent: {
+          title: 'Absent des fuites connues de ce service',
+          detail: 'C’est bon signe, pas une garantie : toutes les fuites ne sont pas publiques.',
+        },
+        error: {
+          title: 'La recherche n’a pas abouti',
+          detail:
+            'Le service n’a pas répondu ou a été bloqué (réseau, extension). On ne peut rien en conclure ; réessayez plus tard.',
+        },
       },
       status: { ok: 'Bien', warn: 'À améliorer', error: 'À changer', info: 'À savoir' },
       advice: {
@@ -146,7 +168,7 @@ export const PASSWORD_STRENGTH = {
         faq: [
           [
             'Puis-je taper mon vrai mot de passe ici ?',
-            'Le calcul se fait dans votre navigateur : rien n’est envoyé, enregistré ni placé dans l’adresse de la page. Par principe, ne tapez malgré tout un mot de passe en service que là où il sert : un mot de passe construit de la même façon donnera le même résultat.',
+            'Le calcul se fait dans votre navigateur : le mot de passe n’est ni envoyé, ni enregistré, ni placé dans l’adresse de la page. Par principe, ne tapez malgré tout un mot de passe en service que là où il sert : un mot de passe construit de la même façon donnera le même résultat.',
           ],
           [
             'Pourquoi « Printemps2026! » est-il jugé faible ?',
@@ -158,11 +180,11 @@ export const PASSWORD_STRENGTH = {
           ],
           [
             'L’outil vérifie-t-il si mon mot de passe a fuité ?',
-            'Non : il faudrait interroger un service externe, et cet outil n’envoie rien.',
+            'Seulement si vous le demandez : cochez l’option sous le résultat, puis lancez la recherche. L’outil envoie alors à Have I Been Pwned les 5 premiers caractères de l’empreinte SHA-1, reçoit toutes les empreintes qui commencent ainsi et compare dans votre navigateur. Le service ne peut pas savoir quel mot de passe vous testez.',
           ],
         ],
         privacy:
-          'Le mot de passe et les mots liés à vous restent dans la page : ils ne sont ni envoyés, ni enregistrés, et disparaissent dès que vous la quittez.',
+          'Le mot de passe et les mots liés à vous restent dans la page : ils ne sont ni envoyés, ni enregistrés, et disparaissent dès que vous la quittez. Si vous activez la recherche dans les fuites, 5 caractères de l’empreinte SHA-1 du mot de passe et votre adresse IP parviennent à Have I Been Pwned (api.pwnedpasswords.com).',
       },
       related: 'Voir aussi',
       relatedLinks: [
@@ -174,18 +196,19 @@ export const PASSWORD_STRENGTH = {
   en: {
     ui: {
       meta: {
-        title: 'Password strength tester: nothing leaves your browser',
+        title: 'Password strength tester that runs in your browser',
         description:
           'Is your password strong? Common words, keyboard runs, dates and substitutions spotted in your browser, with an estimated time to crack it.',
         appDescription:
-          'Free password strength tester: local estimate, predictable patterns spotted, advice. No data is sent.',
+          'Free password strength tester: local estimate, predictable patterns spotted, advice and an optional search of known leaks.',
       },
       name: 'Password strength tester',
-      card: 'Find out whether a password holds up, and what makes it easy to guess. Nothing is sent.',
-      keywords: 'password strength test check strong secure entropy crack time brute force hacked',
+      card: 'Find out whether a password holds up, and what makes it easy to guess.',
+      keywords:
+        'password strength test check strong secure entropy crack time brute force hacked leak pwned',
       h1: 'Test a password’s strength',
       intro:
-        'Type a password: the tool spots what an attacker would try first and estimates how long finding it would take. Everything happens in your browser, nothing is sent or stored.',
+        'Type a password: the tool spots what an attacker would try first and estimates how long finding it would take. The analysis runs in your browser: the password is neither sent nor stored.',
       form: {
         password: 'Password to test',
         hint: 'If in doubt, test a password built the same way as yours.',
@@ -207,7 +230,7 @@ export const PASSWORD_STRENGTH = {
           strong: 'Excellent',
         },
         summary: (length: number, bits: number) =>
-          `${length} character${length === 1 ? '' : 's'}, about ${bits} bits of entropy`,
+          `${length} character${length === 1 ? '' : 's'}, about ${bits} bit${bits === 1 ? '' : 's'} of entropy`,
         timesTitle: 'Average time to find it',
         times: {
           throttled: 'Login page that limits attempts',
@@ -220,7 +243,7 @@ export const PASSWORD_STRENGTH = {
         partsTitle: 'How it breaks down',
         position: (start: number, end: number) =>
           end - start === 1 ? `Character ${end}` : `Characters ${start + 1} to ${end}`,
-        bits: 'bits',
+        bits: (n: number) => (n === 1 ? 'bit' : 'bits'),
         kinds: {
           common: 'very common password',
           word: 'ordinary word',
@@ -236,8 +259,30 @@ export const PASSWORD_STRENGTH = {
         } satisfies Kinds,
         disguised: 'disguised',
         limit:
-          'This estimate does not tell whether the password has already leaked, and the word lists used here are short: a rare word or a well-known quote may be overrated.',
+          'The word lists used here are short: a rare word or a well-known quote may be overrated.',
         generator: 'Create a strong password',
+      },
+      leak: {
+        title: 'Has it already leaked?',
+        option: 'Allow a search of known leaks (Have I Been Pwned)',
+        explain:
+          'Off by default, because it queries an external service. The password does not leave: only the first 5 characters of its SHA-1 hash are sent to api.pwnedpasswords.com, which also sees your IP address. The comparison happens in your browser.',
+        check: 'Search known leaks',
+        checking: 'Searching…',
+        found: (n: number) => ({
+          title: `Found in known leaks (${n.toLocaleString('en-GB')} time${n === 1 ? '' : 's'})`,
+          detail:
+            'Stop using it, however strong it looks, and change it everywhere it is used: attackers already have this list.',
+        }),
+        absent: {
+          title: 'Not found in the leaks this service knows',
+          detail: 'A good sign, not a guarantee: not every leak is public.',
+        },
+        error: {
+          title: 'The search did not complete',
+          detail:
+            'The service did not answer or was blocked (network, extension). Nothing can be concluded; try again later.',
+        },
       },
       status: { ok: 'Good', warn: 'To improve', error: 'To change', info: 'Good to know' },
       advice: {
@@ -311,7 +356,7 @@ export const PASSWORD_STRENGTH = {
         faq: [
           [
             'Can I type my real password here?',
-            'The calculation runs in your browser: nothing is sent, stored or put in the page address. As a matter of principle, still type a password in use only where it is used: one built the same way will give the same result.',
+            'The calculation runs in your browser: the password is not sent, stored or put in the page address. As a matter of principle, still type a password in use only where it is used: one built the same way will give the same result.',
           ],
           [
             'Why is “Summer2026!” rated weak?',
@@ -323,11 +368,11 @@ export const PASSWORD_STRENGTH = {
           ],
           [
             'Does the tool check whether my password has leaked?',
-            'No: that would mean querying an external service, and this tool sends nothing.',
+            'Only if you ask: tick the option below the result, then start the search. The tool then sends Have I Been Pwned the first 5 characters of the SHA-1 hash, receives every hash starting that way and compares in your browser. The service cannot tell which password you are testing.',
           ],
         ],
         privacy:
-          'The password and the words linked to you stay in the page: they are neither sent nor stored, and disappear as soon as you leave it.',
+          'The password and the words linked to you stay in the page: they are neither sent nor stored, and disappear as soon as you leave it. If you turn on the leak search, 5 characters of the password’s SHA-1 hash and your IP address reach Have I Been Pwned (api.pwnedpasswords.com).',
       },
       related: 'See also',
       relatedLinks: [
