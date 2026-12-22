@@ -10,6 +10,7 @@ Mesuré sur 16 gabarits à 1440, 768 et 375 px.
 - « Haut de page » : flottant sur les pages longues, dans le pied de page sinon.
 - Blog : accès par mois, liste plus dense sur mobile (23,4 → 16,7 écrans) ; articles voisins plus visibles ; « autres réalisations » différentes sur chaque page.
 - Pied de page sur fond distinct, deux colonnes sur téléphone.
+- Nouvel outil : testeur de mot de passe (`/outils/force-mot-de-passe/`), entièrement local ; moteur dans `packages/tools-core/src/password-strength.ts`, listes de mots écrites à la main.
 
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
@@ -29,7 +30,7 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 
 **Demandé par Guillaume**
 
-- Outil « Tester la force d'un mot de passe » : estimation locale (longueur, motifs, mots courants, suites clavier, dates), temps de cassage indicatif selon le scénario (en ligne limité ou hors ligne), conseils. Rien n'est envoyé. Option à discuter : vérifier une fuite connue par l'API Have I Been Pwned en k-anonymat (seuls les 5 premiers caractères du SHA-1 partent), désactivée par défaut et annoncée comme une requête externe. Le relier à l'article « Mot de passe solide ».
+- Testeur de mot de passe : décider s'il faut proposer, en option désactivée par défaut, la recherche dans les fuites connues (API Have I Been Pwned, k-anonymat : seuls les 5 premiers caractères du SHA-1 partent). Aujourd'hui l'outil n'envoie rien.
 
 **Autres pistes proposées**
 

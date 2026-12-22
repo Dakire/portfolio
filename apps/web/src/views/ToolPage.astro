@@ -17,6 +17,7 @@ import EmailHeaders from '../tools/email-headers/Tool';
 import IcsCompare from '../tools/ics-compare/Tool';
 import IcsSplit from '../tools/ics-split/Tool';
 import JsonFormatter from '../tools/json/Tool';
+import PasswordStrength from '../tools/password-strength/Tool';
 import PasswordGenerator from '../tools/password/Tool';
 import PropagationChecker from '../tools/propagation/Tool';
 import QrGenerator from '../tools/qr/Tool';
@@ -40,6 +41,7 @@ const ui = toolUi(tool, lang);
 const PRIVACY_NOTE = [
   'email-headers',
   'password',
+  'password-strength',
   'encoder',
   'ics-split',
   'ics-compare',
@@ -119,6 +121,13 @@ const ld = {
       {toolId === 'subnet' && <SubnetCalculator client:load lang={lang} />}
       {toolId === 'json' && <JsonFormatter client:load lang={lang} />}
       {toolId === 'password' && <PasswordGenerator client:load lang={lang} />}
+      {toolId === 'password-strength' && (
+        <PasswordStrength
+          client:load
+          lang={lang}
+          generatorPath={toolPath(findTool('password')!, lang)}
+        />
+      )}
       {toolId === 'units' && <UnitConverter client:load lang={lang} />}
       {toolId === 'seo' && <SeoTool client:load lang={lang} />}
       {toolId === 'sitemap' && <SitemapTool client:load lang={lang} />}

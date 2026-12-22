@@ -45,7 +45,7 @@ For a **randomly generated** password, entropy = length × log₂(alphabet size)
 | 6 words drawn from a 7,776-word list          | 7,776    | 77.5 bits  |
 | 7 words from the same list                    | 7,776    | 90.5 bits  |
 
-Each bit doubles the number of guesses needed. The calculation only holds when chance does the choosing: a password invented by a person (`Camille1987!`) has far less real entropy than its length suggests, because it follows known patterns. That is why a generator relies on the system's cryptographic randomness (`crypto.getRandomValues` in a browser), not on imagination.
+Each bit doubles the number of guesses needed. The calculation only holds when chance does the choosing: a password invented by a person (`Camille1987!`) has far less real entropy than its length suggests, because it follows known patterns. The [password strength tester](/en/tools/password-strength/) shows these patterns without sending anything. That is why a generator relies on the system's cryptographic randomness (`crypto.getRandomValues` in a browser), not on imagination.
 
 The 13-bit PIN is only acceptable because the device locks after a few attempts: the entropy you need depends on how many guesses an attacker can make.
 

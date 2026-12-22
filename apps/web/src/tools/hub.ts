@@ -122,14 +122,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'generators',
-    tools: ['password', 'qr'],
+    tools: ['password', 'password-strength', 'qr'],
     fr: {
-      title: 'Générateurs',
-      text: 'Créer un mot de passe solide ou un QR code (lien, Wi-Fi, carte de visite), sans rien envoyer.',
+      title: 'Mots de passe et QR codes',
+      text: 'Créer un mot de passe solide, tester le vôtre, ou faire un QR code (lien, Wi-Fi, carte de visite), sans rien envoyer.',
     },
     en: {
-      title: 'Generators',
-      text: 'Create a strong password or a QR code (link, Wi-Fi, business card) without sending anything.',
+      title: 'Passwords and QR codes',
+      text: 'Create a strong password, test your own, or make a QR code (link, Wi-Fi, business card) without sending anything.',
     },
   },
 ] as const;

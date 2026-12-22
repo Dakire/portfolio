@@ -35,6 +35,7 @@ export type ToolIcon =
   | 'calculator'
   | 'binary'
   | 'key'
+  | 'gauge'
   | 'braces'
   | 'ruler'
   | 'globe'

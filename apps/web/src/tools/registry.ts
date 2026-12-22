@@ -10,6 +10,7 @@ import { ICS_COMPARE } from './ics-compare/text';
 import { ICS_SPLIT } from './ics-split/text';
 import { JSON_TOOL } from './json/text';
 import { PASSWORD } from './password/text';
+import { PASSWORD_STRENGTH } from './password-strength/text';
 import { PROPAGATION } from './propagation/text';
 import { QR_TOOL } from './qr/text';
 import { REGEX_TOOL } from './regex/text';
@@ -108,6 +109,12 @@ export const TOOLS = [
     slug: { fr: 'testeur-regex', en: 'regex-tester' },
     icon: 'regex',
     text: REGEX_TOOL,
+  },
+  {
+    id: 'password-strength',
+    slug: { fr: 'force-mot-de-passe', en: 'password-strength' },
+    icon: 'gauge',
+    text: PASSWORD_STRENGTH,
   },
 ] as const satisfies readonly ToolDef[];
 

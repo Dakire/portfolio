@@ -44,7 +44,7 @@ Pour un mot de passe **tiré au hasard**, l'entropie vaut : longueur × log₂(t
 | 6 mots tirés d'une liste de 7 776                          | 7 776    | 77,5 bits  |
 | 7 mots tirés de la même liste                              | 7 776    | 90,5 bits  |
 
-Chaque bit double le nombre d'essais nécessaires. Ce calcul ne vaut que si le hasard choisit : un mot de passe inventé par une personne (`Camille1987!`) a une entropie réelle bien plus faible que sa longueur ne le laisse croire, parce qu'il suit des schémas connus. C'est pour cela qu'un générateur s'appuie sur l'aléa cryptographique du système (`crypto.getRandomValues` dans un navigateur), et non sur l'imagination.
+Chaque bit double le nombre d'essais nécessaires. Ce calcul ne vaut que si le hasard choisit : un mot de passe inventé par une personne (`Camille1987!`) a une entropie réelle bien plus faible que sa longueur ne le laisse croire, parce qu'il suit des schémas connus. Le [testeur de mot de passe](/outils/force-mot-de-passe/) montre ces schémas, sans rien envoyer. C'est pour cela qu'un générateur s'appuie sur l'aléa cryptographique du système (`crypto.getRandomValues` dans un navigateur), et non sur l'imagination.
 
 Le code PIN à 13 bits n'est acceptable que parce que l'appareil bloque après quelques essais : l'entropie nécessaire dépend du nombre de tentatives qu'un attaquant peut faire.
 

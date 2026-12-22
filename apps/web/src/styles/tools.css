@@ -241,6 +241,7 @@ legend {
 }
 .finding {
   display: flex;
+  align-items: flex-start;
   gap: var(--space-3);
 }
 .finding-icon {
@@ -1750,4 +1751,39 @@ legend {
 .tool-block > .faq,
 .tool-block > .tool-what {
   max-width: 56rem;
+}
+
+/* ---------- Testeur de mot de passe : morceaux reconnus ---------- */
+.ps-example {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.ps-parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--stroke) solid var(--ink);
+}
+.ps-parts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line-strong);
+}
+.ps-parts li > :first-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (min-width: 40rem) {
+  .ps-parts li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .ps-parts li > :first-child {
+    grid-column: auto;
+  }
 }

@@ -139,7 +139,7 @@ export const POST_RELATED: Record<string, Related> = {
   'go-gio-disque-931-go-temps-telechargement': { tools: ['units', 'subnet'] },
   'decoder-jeton-jwt-lire-verifier': { tools: ['encoder', 'json'] },
   'mot-de-passe-solide-longueur-entropie-nist': {
-    tools: ['password'],
+    tools: ['password', 'password-strength'],
     refs: ['active-directory', 'powershell-m365'],
   },
   'erreurs-json-courantes-corriger': { tools: ['json', 'encoder'] },
