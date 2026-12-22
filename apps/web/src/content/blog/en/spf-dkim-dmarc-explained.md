@@ -43,6 +43,8 @@ Three rules to remember:
 2. **At most 10 DNS lookups** (`include`, `a`, `mx`, `redirect`, `exists`, `ptr`). Beyond that, SPF fails with a "permerror". `ip4:` and `ip6:` do not count. Stacking services (newsletter, CRM, ticketing, Microsoft, Google) quickly blows through the limit.
 3. SPF checks the domain of the **envelope address** (Return-Path), not the one shown in "From". It also breaks on automatic forwarding, because the forwarding server is not in your list. That is why DKIM is essential.
 
+To write the record without mistakes, the [SPF and DMARC generator](/en/tools/spf-dmarc-generator/) counts these lookups in the real DNS and compares the result with the SPF already published.
+
 ## DKIM: a signed message
 
 When sending, the server signs some headers and the message body with a **private key**. The receiver fetches the **public key** from DNS, at `<selector>._domainkey.<domain>`, and verifies the signature.

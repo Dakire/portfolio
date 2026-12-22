@@ -26,10 +26,14 @@ export function Radio({ name, value, current, onChange, children }: RadioProps) 
 
 /** Case à cocher étiquetée (cible de 44 px). */
 export function Check({
+  name,
+  value,
   checked,
   onChange,
   children,
 }: {
+  name?: string;
+  value?: string;
   checked: boolean;
   onChange: (value: boolean) => void;
   children: ComponentChildren;
@@ -38,6 +42,8 @@ export function Check({
     <label class="check">
       <input
         type="checkbox"
+        name={name}
+        value={value}
         checked={checked}
         onChange={(e) => onChange(e.currentTarget.checked)}
       />

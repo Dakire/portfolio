@@ -99,7 +99,7 @@ export const REF_RELATED: Record<string, Related> = {
 
 /** Article (slug français) -> outils et cheatsheets à proposer en fin d'article (le sens inverse de `tools` et `refs` ci-dessus). */
 export const POST_RELATED: Record<string, Related> = {
-  'spf-dkim-dmarc-expliques': { tools: ['dns', 'email-headers'] },
+  'spf-dkim-dmarc-expliques': { tools: ['mail-records', 'dns', 'email-headers'] },
   'diagnostic-dns-dig-nslookup-propagation-ttl': {
     tools: ['dns', 'propagation'],
     refs: ['reseau'],

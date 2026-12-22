@@ -220,6 +220,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/generateur-spf-dmarc/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/spf-dmarc-generator/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/generateur-qr-code/",
       "type": "text/html",
       "since": "web"

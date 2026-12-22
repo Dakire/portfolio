@@ -9,6 +9,7 @@ import { ENCODER } from './encoder/text';
 import { ICS_COMPARE } from './ics-compare/text';
 import { ICS_SPLIT } from './ics-split/text';
 import { JSON_TOOL } from './json/text';
+import { MAIL_RECORDS } from './mail-records/text';
 import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
 import { PROPAGATION } from './propagation/text';
@@ -115,6 +116,12 @@ export const TOOLS = [
     slug: { fr: 'force-mot-de-passe', en: 'password-strength' },
     icon: 'gauge',
     text: PASSWORD_STRENGTH,
+  },
+  {
+    id: 'mail-records',
+    slug: { fr: 'generateur-spf-dmarc', en: 'spf-dmarc-generator' },
+    icon: 'mail-check',
+    text: MAIL_RECORDS,
   },
 ] as const satisfies readonly ToolDef[];
 

@@ -32,6 +32,7 @@ export type ToolIcon =
   | 'scissors'
   | 'diff'
   | 'mail'
+  | 'mail-check'
   | 'calculator'
   | 'binary'
   | 'key'

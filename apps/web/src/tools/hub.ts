@@ -62,14 +62,14 @@ export const HUB = {
 export const TOOL_GROUPS = [
   {
     id: 'dns-email',
-    tools: ['dns', 'propagation', 'email-headers'],
+    tools: ['dns', 'propagation', 'email-headers', 'mail-records'],
     fr: {
       title: 'DNS et messagerie',
-      text: 'Lire une zone, suivre une modification, comprendre pourquoi un e-mail arrive en spam.',
+      text: 'Lire une zone, suivre une modification, écrire SPF et DMARC, comprendre pourquoi un e-mail arrive en spam.',
     },
     en: {
       title: 'DNS and email',
-      text: 'Read a zone, follow a change, understand why an email lands in spam.',
+      text: 'Read a zone, follow a change, write SPF and DMARC, understand why an email lands in spam.',
     },
   },
   {
@@ -138,7 +138,7 @@ export const TOOL_GROUPS = [
 export const SERVER_TOOLS: readonly string[] = ['seo', 'sitemap', 'tls'];
 
 /** Outils qui interrogent, depuis le navigateur, des résolveurs DNS publics (DNS over HTTPS : Cloudflare, Google, Quad9…). */
-export const RESOLVER_TOOLS: readonly string[] = ['dns', 'propagation'];
+export const RESOLVER_TOOLS: readonly string[] = ['dns', 'propagation', 'mail-records'];
 
 /** Où s'exécute un outil : mention affichée sur la page « Outils » et dans llms.txt. */
 export const toolMode = (id: string, lang: 'fr' | 'en'): string =>
@@ -162,6 +162,11 @@ export const TOOL_TASKS = [
     tool: 'dns',
     fr: 'Vérifier SPF, DKIM et DMARC d’un domaine',
     en: 'Check a domain’s SPF, DKIM and DMARC',
+  },
+  {
+    tool: 'mail-records',
+    fr: 'Créer les enregistrements SPF et DMARC d’un domaine',
+    en: 'Create a domain’s SPF and DMARC records',
   },
   {
     tool: 'propagation',

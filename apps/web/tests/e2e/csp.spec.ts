@@ -32,6 +32,7 @@ const PAGES = [
   '/outils/encodeur-decodeur/',
   '/outils/generateur-mot-de-passe/',
   '/outils/force-mot-de-passe/',
+  '/outils/generateur-spf-dmarc/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

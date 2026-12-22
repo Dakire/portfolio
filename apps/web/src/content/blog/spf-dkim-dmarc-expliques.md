@@ -42,6 +42,8 @@ Trois règles à retenir :
 2. **Maximum 10 résolutions DNS** (`include`, `a`, `mx`, `redirect`, `exists`, `ptr`). Au-delà, SPF échoue avec une erreur « permerror ». Les `ip4:` et `ip6:` ne comptent pas. Empiler les services (newsletter, CRM, ticketing, Microsoft, Google) fait vite exploser la limite.
 3. SPF vérifie le domaine de l'**adresse d'enveloppe** (Return-Path), pas celui affiché dans « From ». Il casse aussi lors d'un transfert automatique, car le serveur qui retransmet n'est pas dans votre liste. C'est pourquoi DKIM est indispensable.
 
+Pour écrire l'enregistrement sans erreur, le [générateur SPF et DMARC](/outils/generateur-spf-dmarc/) compte ces requêtes dans le DNS réel et le compare au SPF déjà publié.
+
 ## DKIM : un message signé
 
 À l'envoi, le serveur signe certains en-têtes et le corps du message avec une **clé privée**. Le destinataire récupère la **clé publique** dans le DNS, à l'adresse `<sélecteur>._domainkey.<domaine>`, et vérifie la signature.

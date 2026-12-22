@@ -17,6 +17,7 @@ import EmailHeaders from '../tools/email-headers/Tool';
 import IcsCompare from '../tools/ics-compare/Tool';
 import IcsSplit from '../tools/ics-split/Tool';
 import JsonFormatter from '../tools/json/Tool';
+import MailRecords from '../tools/mail-records/Tool';
 import PasswordStrength from '../tools/password-strength/Tool';
 import PasswordGenerator from '../tools/password/Tool';
 import PropagationChecker from '../tools/propagation/Tool';
@@ -127,6 +128,9 @@ const ld = {
           lang={lang}
           generatorPath={toolPath(findTool('password')!, lang)}
         />
+      )}
+      {toolId === 'mail-records' && (
+        <MailRecords client:load lang={lang} dnsPath={toolPath(findTool('dns')!, lang)} />
       )}
       {toolId === 'units' && <UnitConverter client:load lang={lang} />}
       {toolId === 'seo' && <SeoTool client:load lang={lang} />}
