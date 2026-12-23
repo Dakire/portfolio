@@ -144,6 +144,18 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['password', 'password-strength'],
     refs: ['active-directory', 'powershell-m365'],
   },
+  'spf-trop-de-recherches-dns-limite-10': { tools: ['mail-records', 'dns', 'email-headers'] },
+  'sortir-liste-noire-ip-domaine-dnsbl': { tools: ['blocklist', 'mail-records', 'email-headers'] },
+  'comparer-deux-fichiers-differences-caracteres-invisibles': {
+    tools: ['text-diff', 'json'],
+    refs: ['git-claude-code'],
+  },
+  'ouvrir-csv-excel-accents-colonnes-zeros': { tools: ['csv-json', 'json'] },
+  'mot-de-passe-compromis-verifier-fuite': { tools: ['password-strength', 'password'] },
+  'premier-diagnostic-internet-mail-wifi': {
+    tools: ['dns', 'propagation', 'email-headers'],
+    refs: ['windows-11'],
+  },
   'erreurs-json-courantes-corriger': { tools: ['json', 'csv-json', 'encoder'] },
   'qr-code-wifi-vcard-formats-bonnes-pratiques': { tools: ['qr', 'password'] },
   'regex-exemples-utiles-admin-it': {

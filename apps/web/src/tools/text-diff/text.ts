@@ -148,7 +148,11 @@ export const TEXT_DIFF = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: ['erreurs-json-courantes-corriger', 'regex-exemples-utiles-admin-it'],
+      relatedLinks: [
+        'comparer-deux-fichiers-differences-caracteres-invisibles',
+        'erreurs-json-courantes-corriger',
+        'regex-exemples-utiles-admin-it',
+      ],
     },
   },
   en: {
@@ -296,7 +300,11 @@ export const TEXT_DIFF = {
         ],
       },
       related: 'See also',
-      relatedLinks: ['common-json-errors-how-to-fix', 'regex-useful-examples-it-admins'],
+      relatedLinks: [
+        'compare-two-files-differences-invisible-characters',
+        'common-json-errors-how-to-fix',
+        'regex-useful-examples-it-admins',
+      ],
     },
   },
 };

@@ -199,7 +199,11 @@ export const MAIL_RECORDS = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: ['spf-dkim-dmarc-expliques', 'delivrabilite-diagnostiquer-mails-spam-rejetes'],
+      relatedLinks: [
+        'spf-trop-de-recherches-dns-limite-10',
+        'spf-dkim-dmarc-expliques',
+        'delivrabilite-diagnostiquer-mails-spam-rejetes',
+      ],
     },
   },
   en: {
@@ -398,6 +402,7 @@ export const MAIL_RECORDS = {
       },
       related: 'See also',
       relatedLinks: [
+        'spf-too-many-dns-lookups-limit-10',
         'spf-dkim-dmarc-explained',
         'email-deliverability-troubleshooting-spam-bounces',
       ],

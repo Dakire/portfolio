@@ -16,6 +16,7 @@ Mesuré sur 16 gabarits à 1440, 768 et 375 px.
 - Nouvel outil : comparateur de textes (`/outils/comparateur-textes/`), en local et dans un worker ; lignes puis mots, caractères invisibles affichés, encodage et fins de ligne des fichiers, correctif « diff unifié » (vérifié avec `git apply`). Moteur dans `packages/tools-core/src/diff.ts`, sans dépendance.
 - Nouvel outil : convertisseur CSV ↔ JSON (`/outils/convertisseur-csv-json/`), en local et dans un worker ; séparateur détecté, codes et grands nombres jamais abîmés (zéro de tête, « + », plus de 15 chiffres), colonnes `a.b` pour les objets imbriqués, export pour Excel en français, avertissements sur les pièges. Moteur dans `packages/tools-core/src/csv.ts`, sans dépendance. Le champ « texte ou fichier » est partagé avec le comparateur (`tools/ui/TextSource.tsx`).
 - Fluidité : formateur JSON, comparateur et découpeur ICS calculés dans un worker. Blocage le plus long mesuré, affichage compris : JSON de 3,7 Mo, 5,6 s à la saisie et 7,5 s à chaque réglage, contre 0,6 s et 0,1 s ; 39 000 événements ICS, 1,9 s contre moins de 0,1 s ; découpage de 20 000 événements, 0,25 à 0,5 s par action contre rien de mesurable. Mécanisme commun aux cinq outils : `tools/ui/useWorkerJob.ts` et `ResultArea.tsx` (au-delà de 100 000 caractères, seul le début est affiché ; copie et téléchargement complets).
+- Six articles FR/EN liés aux nouveaux outils : limite des 10 recherches SPF, sortie de liste noire, comparaison de fichiers, CSV dans Excel, mot de passe dans une fuite, et un premier diagnostic pour non-techniciens (internet, mail, Wi-Fi).
 
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
@@ -36,10 +37,6 @@ Détail, mesures et pistes : [docs/audit-2026-12.md](docs/audit-2026-12.md).
 **Demandé par Guillaume**
 
 - Outil : beautifier de code pour développeurs. Un seul outil qui s'adapte au langage (détecté, modifiable à la main), en local et dans un worker. À décider au lancement : la liste des langages, et le moteur (poids chargé seulement à l'usage, par langage). Le JSON renvoie au formateur existant ou en reprend le moteur, qui n'arrondit pas les nombres.
-
-**Autres pistes proposées**
-
-- Articles : un par nouvel outil, et un guide « premier diagnostic » pour non-techniciens (mail en spam, site inaccessible, Wi-Fi) qui renvoie vers les outils.
 
 ## 24 novembre 2026 : optimisation, navigation sans rechargement, boutique et espace client
 

@@ -133,7 +133,11 @@ export const BLOCKLIST = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: ['delivrabilite-diagnostiquer-mails-spam-rejetes', 'spf-dkim-dmarc-expliques'],
+      relatedLinks: [
+        'sortir-liste-noire-ip-domaine-dnsbl',
+        'delivrabilite-diagnostiquer-mails-spam-rejetes',
+        'spf-dkim-dmarc-expliques',
+      ],
     },
   },
   en: {
@@ -268,6 +272,7 @@ export const BLOCKLIST = {
       },
       related: 'See also',
       relatedLinks: [
+        'remove-ip-domain-from-email-blocklist',
         'email-deliverability-troubleshooting-spam-bounces',
         'spf-dkim-dmarc-explained',
       ],

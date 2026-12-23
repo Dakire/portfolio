@@ -148,7 +148,7 @@ export const CSV_JSON = {
         ],
       },
       related: 'Voir aussi',
-      relatedLinks: ['erreurs-json-courantes-corriger'],
+      relatedLinks: ['ouvrir-csv-excel-accents-colonnes-zeros', 'erreurs-json-courantes-corriger'],
     },
   },
   en: {
@@ -294,7 +294,10 @@ export const CSV_JSON = {
         ],
       },
       related: 'See also',
-      relatedLinks: ['common-json-errors-how-to-fix'],
+      relatedLinks: [
+        'open-csv-excel-accents-columns-leading-zeros',
+        'common-json-errors-how-to-fix',
+      ],
     },
   },
 };

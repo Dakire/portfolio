@@ -188,6 +188,7 @@ export const PASSWORD_STRENGTH = {
       },
       related: 'Voir aussi',
       relatedLinks: [
+        'mot-de-passe-compromis-verifier-fuite',
         'mot-de-passe-solide-longueur-entropie-nist',
         'securiser-microsoft-365-google-workspace-reglages-de-base',
       ],
@@ -376,6 +377,7 @@ export const PASSWORD_STRENGTH = {
       },
       related: 'See also',
       relatedLinks: [
+        'check-password-leaked-data-breach',
         'strong-password-length-entropy-nist',
         'secure-microsoft-365-google-workspace-baseline-settings',
       ],
