@@ -51,6 +51,8 @@ test('exemple CSV : codes gardés, options, aperçu, rien n’est envoyé', asyn
   await page.getByLabel('Lire « 12,5 » comme un nombre').check();
   await page.getByLabel('Imbriquer les colonnes').check();
   await expect(page.locator('.note-list')).toHaveCount(0);
+  // Deux réglages changés de suite : attendre le second calcul
+  await expect(output(page)).toHaveValue(/"contact": \{/);
   expect(((await json(page)) as unknown[])[0]).toEqual({
     nom: 'Anne',
     code_postal: '01000',
