@@ -183,6 +183,7 @@ export const BEAUTIFIER = {
       },
       related: 'Voir aussi',
       relatedLinks: [
+        'remettre-code-en-forme-minifie-indentation',
         'erreurs-json-courantes-corriger',
         'comparer-deux-fichiers-differences-caracteres-invisibles',
       ],
@@ -334,6 +335,7 @@ export const BEAUTIFIER = {
       },
       related: 'See also',
       relatedLinks: [
+        'format-code-minified-indentation',
         'common-json-errors-how-to-fix',
         'compare-two-files-differences-invisible-characters',
       ],

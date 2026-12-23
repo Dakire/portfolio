@@ -156,6 +156,10 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['dns', 'propagation', 'email-headers'],
     refs: ['windows-11'],
   },
+  'remettre-code-en-forme-minifie-indentation': {
+    tools: ['beautifier', 'text-diff', 'json'],
+    refs: ['git-claude-code', 'powershell-m365'],
+  },
   'erreurs-json-courantes-corriger': { tools: ['json', 'beautifier', 'csv-json', 'encoder'] },
   'qr-code-wifi-vcard-formats-bonnes-pratiques': { tools: ['qr', 'password'] },
   'regex-exemples-utiles-admin-it': {

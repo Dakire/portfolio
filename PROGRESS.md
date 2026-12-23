@@ -18,6 +18,7 @@ Mesuré sur 16 gabarits à 1440, 768 et 375 px.
 - Fluidité : formateur JSON, comparateur et découpeur ICS calculés dans un worker. Blocage le plus long mesuré, affichage compris : JSON de 3,7 Mo, 5,6 s à la saisie et 7,5 s à chaque réglage, contre 0,6 s et 0,1 s ; 39 000 événements ICS, 1,9 s contre moins de 0,1 s ; découpage de 20 000 événements, 0,25 à 0,5 s par action contre rien de mesurable. Mécanisme commun aux cinq outils : `tools/ui/useWorkerJob.ts` et `ResultArea.tsx` (au-delà de 100 000 caractères, seul le début est affiché ; copie et téléchargement complets).
 - Six articles FR/EN liés aux nouveaux outils : limite des 10 recherches SPF, sortie de liste noire, comparaison de fichiers, CSV dans Excel, mot de passe dans une fuite, et un premier diagnostic pour non-techniciens (internet, mail, Wi-Fi).
 - Nouvel outil : beautifier de code (`/outils/beautifier-code/`), en local et dans un worker ; HTML, CSS, SCSS, Less, JavaScript, TypeScript, PHP, Python, PowerShell, JSON, YAML, Markdown, SQL et XML, langage détecté, erreurs situées. Prettier, Ruff, pwsh-formatter et sql-formatter, un moteur chargé par langage au premier usage ([ADR 0018](docs/adr/0018-beautifier-moteurs-par-langage.md)) ; détection et XML dans `packages/tools-core` (`code-language.ts`, `xml.ts`), sans dépendance.
+- Article FR/EN lié au beautifier : lire un code minifié ou mal indenté, et trois bugs que la mise en forme fait apparaître (exemples passés dans l'outil).
 
 ## 21 décembre 2026 : page Outils, fluidité, SEO/GEO, articles et thème
 
