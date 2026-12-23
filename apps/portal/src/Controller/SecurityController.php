@@ -21,13 +21,15 @@ final class SecurityController extends AbstractController
         }
 
         $error = $authenticationUtils->getLastAuthenticationError();
+        // Signalé seulement après un mot de passe correct (Security\UserChecker) : adresse non confirmée, compte désactivé
+        $status = $error instanceof CustomUserMessageAccountStatusException ? $error->getMessageKey() : null;
 
         return $this->render('security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
             // Un seul message pour « inconnu » et « mauvais mot de passe » : ne pas révéler quels comptes existent.
             'error' => null !== $error,
-            // Adresse non confirmée : signalé seulement après un mot de passe correct (Security\UserChecker)
-            'unverified' => $error instanceof CustomUserMessageAccountStatusException && UserChecker::UNVERIFIED === $error->getMessageKey(),
+            'unverified' => UserChecker::UNVERIFIED === $status,
+            'disabled' => UserChecker::DISABLED === $status,
         ], new Response(status: null !== $error ? Response::HTTP_UNAUTHORIZED : Response::HTTP_OK));
     }
 

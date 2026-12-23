@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\Persistence\ManagerRegistry;
 use Grichard\Portal\Entity\User;
+use Grichard\Portal\Entity\UserToken;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
@@ -39,8 +40,21 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->findOneBy(['email' => strtolower(trim($email))]);
     }
 
+    /** @return list<User> les plus récents d'abord */
+    public function page(int $page, int $size): array
+    {
+        return $this->findBy([], ['createdAt' => 'DESC', 'id' => 'DESC'], $size, ($page - 1) * $size);
+    }
+
+    /** Administrateurs qui peuvent se connecter : il doit toujours en rester un. */
+    public function countActiveAdmins(): int
+    {
+        return \count(array_filter($this->findAll(), static fn(User $u): bool => $u->isAdmin() && !$u->isDisabled()));
+    }
+
     /**
-     * Ménage opportuniste (aucune tâche planifiée sur l'hébergement) : comptes jamais vérifiés après 7 jours.
+     * Ménage opportuniste (aucune tâche planifiée sur l'hébergement) : comptes jamais vérifiés après 7 jours, sauf s'ils ont un
+     * lien encore valable (invitation renvoyée) ou s'ils sont désactivés (les effacer lèverait la désactivation).
      *
      * @return int nombre de comptes supprimés
      */
@@ -48,8 +62,10 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         $limit = new \DateTimeImmutable('-7 days');
         $stale = $this->createQueryBuilder('u')
-            ->where('u.verifiedAt IS NULL AND u.createdAt < :limit')
+            ->where('u.verifiedAt IS NULL AND u.disabledAt IS NULL AND u.createdAt < :limit')
+            ->andWhere(\sprintf('NOT EXISTS (SELECT t.id FROM %s t WHERE t.user = u AND t.expiresAt > :now)', UserToken::class))
             ->setParameter('limit', $limit)
+            ->setParameter('now', new \DateTimeImmutable())
             ->getQuery()
             ->getResult();
         $em = $this->getEntityManager();

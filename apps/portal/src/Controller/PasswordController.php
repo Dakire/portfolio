@@ -22,7 +22,10 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-/** Mot de passe oublié : lien valable une heure, à usage unique ; même réponse que l'adresse soit connue ou non. */
+/**
+ * Choix du mot de passe par un lien à usage unique : mot de passe oublié (une heure ; même réponse que l'adresse soit connue ou
+ * non) et invitation envoyée par un administrateur (7 jours).
+ */
 final class PasswordController extends AbstractController
 {
     #[Route('/mot-de-passe-oublie', name: 'app_forgot_password', methods: ['GET', 'POST'])]
@@ -43,7 +46,7 @@ final class PasswordController extends AbstractController
             }
             $email = strtolower(trim((string) $request->request->get('email')));
             $user = $users->findByEmail($email);
-            if (null !== $user && $accountMailLimiter->create(hash('sha256', $email))->consume()->isAccepted()) {
+            if (null !== $user && !$user->isDisabled() && $accountMailLimiter->create(hash('sha256', $email))->consume()->isAccepted()) {
                 $raw = $tokens->issue($user, UserToken::RESET);
                 $mailer->passwordReset($user, $this->generateUrl('app_reset_password', ['token' => $raw], UrlGeneratorInterface::ABSOLUTE_URL));
             }
@@ -54,9 +57,11 @@ final class PasswordController extends AbstractController
         return $this->render('account/forgot.html.twig');
     }
 
-    #[Route('/reinitialiser/{token}', name: 'app_reset_password', requirements: ['token' => '[A-Za-z0-9_-]{20,100}'], methods: ['GET', 'POST'])]
+    #[Route('/reinitialiser/{token}', name: 'app_reset_password', requirements: ['token' => '[A-Za-z0-9_-]{20,100}'], defaults: ['purpose' => UserToken::RESET], methods: ['GET', 'POST'])]
+    #[Route('/invitation/{token}', name: 'app_invitation', requirements: ['token' => '[A-Za-z0-9_-]{20,100}'], defaults: ['purpose' => UserToken::INVITE], methods: ['GET', 'POST'])]
     public function reset(
         string $token,
+        string $purpose,
         Request $request,
         TokenService $tokens,
         UserTokenRepository $userTokens,
@@ -67,9 +72,10 @@ final class PasswordController extends AbstractController
         #[Autowire(service: 'monolog.logger.portal')]
         LoggerInterface $logger,
     ): Response {
-        $user = $tokens->peek($token, UserToken::RESET);
-        if (null === $user) {
-            return $this->render('account/reset.html.twig', ['valid' => false, 'error' => null, 'min_length' => PasswordPolicy::MIN_LENGTH], new Response(status: Response::HTTP_GONE));
+        $invited = UserToken::INVITE === $purpose;
+        $user = $tokens->peek($token, $purpose);
+        if (null === $user || $user->isDisabled()) {
+            return $this->render('account/reset.html.twig', ['valid' => false, 'invited' => $invited, 'error' => null, 'min_length' => PasswordPolicy::MIN_LENGTH], new Response(status: Response::HTTP_GONE));
         }
         $error = null;
         if ($request->isMethod('POST')) {
@@ -78,15 +84,17 @@ final class PasswordController extends AbstractController
             }
             $password = (string) $request->request->get('password');
             $error = PasswordPolicy::check($password, (string) $request->request->get('password_confirm'));
-            if (null === $error && null !== ($user = $tokens->consume($token, UserToken::RESET))) {
+            if (null === $error && null !== ($user = $tokens->consume($token, $purpose))) {
                 $user->setPassword($hasher->hashPassword($user, $password));
                 $user->markVerified(); // le lien prouve l'accès à la boîte
-                $userTokens->deleteFor($user, UserToken::RESET);
+                $userTokens->deleteAllFor($user);
                 $entityManager->flush();
                 $licences->attachPending($user);
-                $mailer->passwordChanged($user);
-                $logger->info('mot de passe réinitialisé', ['user' => $user->getId()]);
-                $this->addFlash('success', 'Mot de passe modifié. Vous pouvez vous connecter.');
+                if (!$invited) {
+                    $mailer->passwordChanged($user);
+                }
+                $logger->info($invited ? 'invitation acceptée' : 'mot de passe réinitialisé', ['user' => $user->getId()]);
+                $this->addFlash('success', $invited ? 'Compte activé. Vous pouvez vous connecter.' : 'Mot de passe modifié. Vous pouvez vous connecter.');
 
                 return $this->redirectToRoute('app_login');
             }
@@ -94,6 +102,7 @@ final class PasswordController extends AbstractController
 
         return $this->render('account/reset.html.twig', [
             'valid' => true,
+            'invited' => $invited,
             'error' => $error,
             'min_length' => PasswordPolicy::MIN_LENGTH,
         ], new Response(status: null !== $error ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));

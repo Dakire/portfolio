@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+{% block title %}Utilisateurs (administration){% endblock %}
+{% macro action(route, prefix, user, label, class) %}
+  <form method="post" action="{{ path(route, {id: user.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token(prefix ~ user.id) }}">
+    <button type="submit" class="btn {{ class }}">{{ label }} <span class="visually-hidden">{{ user.email }}</span></button>
+  </form>
+{% endmacro %}
+{% block body %}
+  <div class="portal-head">
+    <p class="rule-label">administration</p>
+    <h1>Utilisateurs</h1>
+  </div>
+
+  <section class="stack" aria-labelledby="inviter">
+    <div class="rubric"><h2 id="inviter">Créer un compte</h2></div>
+    <p class="portal-lede">La personne reçoit un lien valable 7 jours pour choisir son mot de passe. Un compte jamais activé est ensuite effacé.</p>
+    {% if error %}
+      <div class="alert alert-danger" role="alert"><p class="alert-title">Création refusée</p><p>{{ error }}</p></div>
+    {% endif %}
+    <form method="post" action="{{ path('app_admin_users') }}" class="portal-form portal-narrow">
+      <div class="field">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" value="{{ email }}" maxlength="180" autocomplete="off" required>
+      </div>
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_user_create') }}">
+      <button type="submit" class="btn btn-primary">Envoyer l'invitation</button>
+    </form>
+  </section>
+
+  <section class="stack" aria-labelledby="liste">
+    <div class="rubric">
+      <h2 id="liste">Comptes</h2>
+      <p class="rubric-meta">{{ total }}</p>
+    </div>
+    <p class="portal-lede">Désactiver un compte ferme ses sessions et bloque la connexion, sans rien effacer. Ses licences restent valables : révoquez-les à part si besoin.</p>
+    <div class="table-wrap" role="region" aria-label="Tableau des comptes" tabindex="0">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Adresse</th><th scope="col">Rôle</th><th scope="col">État</th><th scope="col">Créé le</th><th scope="col">Dernière connexion</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td>{{ user.email }}</td>
+              <td>{{ user.admin ? 'administrateur' : 'client' }}</td>
+              <td>{{ user.disabled ? 'désactivé' : (user.verified ? 'actif' : 'en attente') }}</td>
+              <td>{{ user.createdAt|date('d/m/Y') }}</td>
+              <td>{{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y') : 'jamais' }}</td>
+              <td>
+                {% if user == app.user %}
+                  votre compte
+                {% elseif user.disabled %}
+                  {{ _self.action('app_admin_user_enable', 'admin_user_enable_', user, 'Réactiver', '') }}
+                {% else %}
+                  <div class="portal-row-actions">
+                    {% if not user.verified %}{{ _self.action('app_admin_user_invite', 'admin_user_invite_', user, 'Renvoyer l\'invitation', '') }}{% endif %}
+                    {{ _self.action('app_admin_user_disable', 'admin_user_disable_', user, 'Désactiver', 'btn-danger') }}
+                  </div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if pages > 1 %}
+      <nav class="portal-actions" aria-label="Pages de la liste">
+        {% if page > 1 %}<a class="btn" href="{{ path('app_admin_users', {page: page - 1}) }}">Plus récents</a>{% endif %}
+        <p>Page {{ page }} sur {{ pages }}</p>
+        {% if page < pages %}<a class="btn" href="{{ path('app_admin_users', {page: page + 1}) }}">Plus anciens</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock %}

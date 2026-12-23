@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Grichard\Portal\Repository\UserTokenRepository;
 
 /**
- * Jeton à usage unique envoyé par e-mail (vérification de l'adresse, réinitialisation du mot de passe). Seule l'empreinte
+ * Jeton à usage unique envoyé par e-mail (vérification de l'adresse, réinitialisation du mot de passe, invitation). Seule l'empreinte
  * SHA-256 du jeton est stockée : une copie de la base ne permet pas de s'en servir.
  */
 #[ORM\Entity(repositoryClass: UserTokenRepository::class)]
@@ -19,6 +19,7 @@ class UserToken
 {
     public const VERIFY = 'verify';
     public const RESET = 'reset';
+    public const INVITE = 'invite';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

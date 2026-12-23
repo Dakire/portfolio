@@ -134,7 +134,7 @@ final class RegistrationController extends AbstractController
             }
             $email = strtolower(trim((string) $request->request->get('email')));
             $user = $users->findByEmail($email);
-            if (null !== $user && !$user->isVerified() && $accountMailLimiter->create(hash('sha256', $email))->consume()->isAccepted()) {
+            if (null !== $user && !$user->isVerified() && !$user->isDisabled() && $accountMailLimiter->create(hash('sha256', $email))->consume()->isAccepted()) {
                 $this->sendVerification($user);
             }
 

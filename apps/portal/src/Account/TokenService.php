@@ -17,6 +17,7 @@ final readonly class TokenService
 {
     public const VERIFY_TTL = 'PT48H';
     public const RESET_TTL = 'PT1H';
+    public const INVITE_TTL = 'P7D';
 
     public function __construct(
         private EntityManagerInterface $entityManager,
@@ -32,7 +33,11 @@ final readonly class TokenService
         if ('' === $raw) {
             throw new \LogicException('Jeton vide.'); // impossible : 32 octets donnent 43 caractères
         }
-        $ttl = UserToken::VERIFY === $purpose ? self::VERIFY_TTL : self::RESET_TTL;
+        $ttl = match ($purpose) {
+            UserToken::VERIFY => self::VERIFY_TTL,
+            UserToken::INVITE => self::INVITE_TTL,
+            default => self::RESET_TTL,
+        };
         $this->entityManager->persist(new UserToken($user, $purpose, self::hash($raw), new \DateTimeImmutable()->add(new \DateInterval($ttl))));
         $this->entityManager->flush();
 

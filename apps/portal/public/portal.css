@@ -169,6 +169,18 @@
   align-items: flex-end;
   gap: var(--space-5);
 }
+/* Les textes réservés aux lecteurs d'écran (en position absolue) défilent avec le tableau au lieu d'élargir la page */
+.table-wrap {
+  position: relative;
+}
+/* Boutons d'une ligne de tableau */
+.portal-row-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.portal-row-actions .btn {
+  white-space: nowrap;
+}
 .portal-inline {
   grid-template-columns: minmax(12rem, 16rem) auto;
   align-items: end;

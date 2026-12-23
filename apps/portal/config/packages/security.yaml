@@ -40,7 +40,7 @@ security:
     - { path: ^/login$, roles: PUBLIC_ACCESS }
     - { path: ^/setup$, roles: PUBLIC_ACCESS }
     - {
-        path: ^/(inscription|verifier|mot-de-passe-oublie|reinitialiser)(/|$),
+        path: ^/(inscription|verifier|mot-de-passe-oublie|reinitialiser|invitation)(/|$),
         roles: PUBLIC_ACCESS,
       }
     - { path: ^/logout$, roles: PUBLIC_ACCESS }

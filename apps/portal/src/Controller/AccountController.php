@@ -191,7 +191,7 @@ final class AccountController extends AbstractController
                 $error = 'Mot de passe incorrect.';
             } elseif (!$request->request->getBoolean('confirm')) {
                 $error = 'Cochez la case pour confirmer la suppression.';
-            } elseif (\in_array('ROLE_ADMIN', $user->getRoles(), true) && 1 === \count(array_filter($users->findAll(), static fn(User $u): bool => \in_array('ROLE_ADMIN', $u->getRoles(), true)))) {
+            } elseif ($user->isAdmin() && 1 === $users->countActiveAdmins()) {
                 $error = 'Le dernier administrateur ne peut pas supprimer son compte.';
             } else {
                 $id = $user->getId();

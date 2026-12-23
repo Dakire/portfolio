@@ -11,6 +11,11 @@
         <p class="alert-title">Adresse à confirmer</p>
         <p>Confirmez d'abord votre adresse e-mail avec le lien reçu à l'inscription. <a href="{{ path('app_verify_resend') }}">Recevoir un nouveau lien</a></p>
       </div>
+    {% elseif disabled %}
+      <div class="alert alert-danger" role="alert">
+        <p class="alert-title">Compte désactivé</p>
+        <p>Ce compte a été désactivé. Pour en connaître la raison, <a href="/contact/">écrivez-moi</a>.</p>
+      </div>
     {% elseif error %}
       <div class="alert alert-danger" role="alert">
         <p class="alert-title">Connexion refusée</p>

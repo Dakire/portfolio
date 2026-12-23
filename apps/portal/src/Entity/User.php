@@ -37,6 +37,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $verifiedAt = null;
 
+    /** Compte désactivé par un administrateur : connexion refusée et sessions ouvertes coupées (Security\DisabledUserListener). */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $disabledAt = null;
+
     /** Secret TOTP (base32) ; null : double authentification désactivée. */
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $totpSecret = null;
@@ -120,6 +124,26 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public function markVerified(): void
     {
         $this->verifiedAt ??= new \DateTimeImmutable();
+    }
+
+    public function isDisabled(): bool
+    {
+        return null !== $this->disabledAt;
+    }
+
+    public function disable(): void
+    {
+        $this->disabledAt ??= new \DateTimeImmutable();
+    }
+
+    public function enable(): void
+    {
+        $this->disabledAt = null;
+    }
+
+    public function isAdmin(): bool
+    {
+        return \in_array('ROLE_ADMIN', $this->roles, true);
     }
 
     // ---- Double authentification (scheb/2fa) ----

@@ -43,6 +43,12 @@ final readonly class AccountMailer
         $this->send($user, 'Réinitialiser votre mot de passe', 'email/reset.txt.twig', ['link' => $link]);
     }
 
+    /** Compte créé par un administrateur : le destinataire choisit lui-même son mot de passe. */
+    public function invitation(User $user, string $link): void
+    {
+        $this->send($user, 'Votre accès à l\'espace client', 'email/invitation.txt.twig', ['link' => $link]);
+    }
+
     public function passwordChanged(User $user): void
     {
         $this->send($user, 'Votre mot de passe a été modifié', 'email/password_changed.txt.twig', []);

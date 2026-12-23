@@ -34,6 +34,17 @@ final class UserTokenRepository extends ServiceEntityRepository
             ->execute();
     }
 
+    /** Supprime tous les liens en attente d'un utilisateur (compte activé par invitation, ou désactivé). */
+    public function deleteAllFor(User $user): void
+    {
+        $this->createQueryBuilder('t')
+            ->delete()
+            ->where('t.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->execute();
+    }
+
     /** Ménage opportuniste (aucune tâche planifiée sur l'hébergement) : jetons expirés. */
     public function deleteExpired(): void
     {
