@@ -1956,6 +1956,13 @@ ins.td-word {
   font-family: var(--font-sans);
 }
 
+/* ---------- Beautifier de code ---------- */
+.cb-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3) var(--space-6);
+}
+
 /* ---------- Convertisseur CSV <-> JSON ---------- */
 .cj-options {
   display: grid;

@@ -36,6 +36,7 @@ const PAGES = [
   '/outils/verificateur-liste-noire/',
   '/outils/comparateur-textes/',
   '/outils/convertisseur-csv-json/',
+  '/outils/beautifier-code/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
   '/mentions-legales/',

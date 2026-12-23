@@ -147,7 +147,7 @@ export const POST_RELATED: Record<string, Related> = {
   'spf-trop-de-recherches-dns-limite-10': { tools: ['mail-records', 'dns', 'email-headers'] },
   'sortir-liste-noire-ip-domaine-dnsbl': { tools: ['blocklist', 'mail-records', 'email-headers'] },
   'comparer-deux-fichiers-differences-caracteres-invisibles': {
-    tools: ['text-diff', 'json'],
+    tools: ['text-diff', 'beautifier', 'json'],
     refs: ['git-claude-code'],
   },
   'ouvrir-csv-excel-accents-colonnes-zeros': { tools: ['csv-json', 'json'] },
@@ -156,7 +156,7 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['dns', 'propagation', 'email-headers'],
     refs: ['windows-11'],
   },
-  'erreurs-json-courantes-corriger': { tools: ['json', 'csv-json', 'encoder'] },
+  'erreurs-json-courantes-corriger': { tools: ['json', 'beautifier', 'csv-json', 'encoder'] },
   'qr-code-wifi-vcard-formats-bonnes-pratiques': { tools: ['qr', 'password'] },
   'regex-exemples-utiles-admin-it': {
     tools: ['regex', 'subnet'],

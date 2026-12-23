@@ -25,7 +25,9 @@
     "@grichard/ui": "workspace:*",
     "astro": "^7.4.13",
     "lucide-preact": "^1.77.0",
-    "preact": "^11.0.1"
+    "preact": "^11.0.1",
+    "prettier": "^3.10.1",
+    "sql-formatter": "^15.10.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

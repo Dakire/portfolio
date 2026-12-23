@@ -14,6 +14,7 @@ import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
 import { BLOCKLIST } from './blocklist/text';
 import { PROPAGATION } from './propagation/text';
+import { BEAUTIFIER } from './beautifier/text';
 import { CSV_JSON } from './csv-json/text';
 import { TEXT_DIFF } from './text-diff/text';
 import { QR_TOOL } from './qr/text';
@@ -143,6 +144,12 @@ export const TOOLS = [
     slug: { fr: 'convertisseur-csv-json', en: 'csv-json-converter' },
     icon: 'table',
     text: CSV_JSON,
+  },
+  {
+    id: 'beautifier',
+    slug: { fr: 'beautifier-code', en: 'code-beautifier' },
+    icon: 'code',
+    text: BEAUTIFIER,
   },
 ] as const satisfies readonly ToolDef[];
 

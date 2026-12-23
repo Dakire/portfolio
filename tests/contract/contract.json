@@ -260,6 +260,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/beautifier-code/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/code-beautifier/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/generateur-qr-code/",
       "type": "text/html",
       "since": "web"

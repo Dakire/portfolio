@@ -36,6 +36,7 @@ export type ToolIcon =
   | 'shield-x'
   | 'file-diff'
   | 'table'
+  | 'code'
   | 'calculator'
   | 'binary'
   | 'key'

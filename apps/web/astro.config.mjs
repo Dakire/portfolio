@@ -97,7 +97,11 @@ export default defineConfig({
     // Aucun CSS ni script en ligne : la CSP de production n'autorise ni 'unsafe-inline' pour les scripts ni pour les feuilles de style.
     inlineStylesheets: 'never',
   },
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    // Workers en modules : le beautifier de code n'y charge que le moteur du langage utile
+    worker: { format: 'es' },
+  },
   markdown: {
     // Coloration au build (aucun JavaScript côté visiteur) ; couleurs par variables CSS, une par thème (voir styles/site.css).
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },

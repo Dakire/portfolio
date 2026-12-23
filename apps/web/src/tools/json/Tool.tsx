@@ -7,6 +7,7 @@ import CopyButton from '../ui/CopyButton';
 import Field from '../ui/Field';
 import { downloadBlob } from '../ui/download';
 import ResultArea from '../ui/ResultArea';
+import { showPosition } from '../ui/showPosition';
 import { useWorkerJob } from '../ui/useWorkerJob';
 import { JSON_TOOL } from './text';
 import type { FormatRequest, FormatResult } from './worker';
@@ -54,11 +55,7 @@ export default function JsonFormatter({ lang }: { lang: Lang }) {
     const el = areaRef.current;
     if (!el || !error) return;
     const bom = text.charCodeAt(0) === 0xfeff ? 1 : 0; // la position est calculée sans le BOM
-    const at = Math.min(error.position + bom, text.length);
-    el.focus();
-    el.setSelectionRange(at, Math.min(at + 1, text.length));
-    const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 20;
-    el.scrollTop = Math.max(0, (error.line - 1) * lineHeight - el.clientHeight / 2);
+    showPosition(el, error.position + bom, error.line);
   };
 
   const stats = parsed?.ok ? parsed.stats : null;
