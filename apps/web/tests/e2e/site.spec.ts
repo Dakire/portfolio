@@ -198,6 +198,7 @@ test('changer de page garde le même document : curseur, thème et scripts suive
   const html = page.locator('html');
   const banner = page.getByRole('banner');
 
+  await banner.getByRole('button', { name: 'Sous-menu Profil' }).click();
   await banner.getByRole('link', { name: 'Compétences', exact: true }).click();
   await expect(page).toHaveURL(/\/competences\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -254,16 +255,16 @@ test('sans JavaScript, le contenu reste lisible', async ({ browser }) => {
   await context.close();
 });
 
-test('aucun défilement horizontal de 320 à 1920 px', async ({ page }) => {
-  for (const path of [
-    '/',
-    '/cheatsheets/bios-uefi/',
-    '/blog/spf-dkim-dmarc-expliques/',
-    '/terminal/',
-    '/projets/',
-    '/search/',
-  ]) {
-    for (const width of [320, 390, 768, 1280, 1920]) {
+for (const path of [
+  '/',
+  '/cheatsheets/bios-uefi/',
+  '/blog/spf-dkim-dmarc-expliques/',
+  '/terminal/',
+  '/projets/',
+  '/search/',
+])
+  test(`aucun défilement horizontal de 320 à 1920 px : ${path}`, async ({ page }) => {
+    for (const width of [320, 390, 768, 1220, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       const overflow = await page.evaluate(
@@ -271,8 +272,7 @@ test('aucun défilement horizontal de 320 à 1920 px', async ({ page }) => {
       );
       expect(overflow, `${path} à ${width}px`).toBeLessThanOrEqual(0);
     }
-  }
-});
+  });
 
 test("le lien d'évitement est le premier élément atteint au clavier et mène au contenu", async ({
   page,
@@ -304,7 +304,7 @@ test.describe('menu de navigation sur petit écran', () => {
     page,
   }) => {
     await page.goto('/');
-    const toggle = page.getByRole('button', { name: 'Menu' });
+    const toggle = page.getByRole('button', { name: 'Menu', exact: true });
     const nav = page.getByRole('navigation', { name: 'Navigation principale' });
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
@@ -357,21 +357,26 @@ test('le bandeau de consentement ne décale pas la page (CLS) et ne masque pas l
   expect(await mainTop()).toBe(withBanner);
 });
 
-test('la navigation principale : huit entrées à plat, Contact en bouton, page courante signalée', async ({
+test('la navigation principale : cinq entrées, Contact en bouton, page courante signalée', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/competences/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
   await expect(nav.getByRole('link')).toHaveText([
-    'À propos',
-    'Parcours',
-    'Compétences',
+    'Profil',
     'Réalisations',
     'Blog',
     'Outils',
     'Cheatsheets',
-    '>_ Terminal',
+  ]);
+  const profile = nav.getByRole('link', { name: 'Profil', exact: true });
+  await expect(profile).toHaveAttribute('aria-current', 'true');
+  await profile.hover();
+  await expect(nav.locator('#subnav-profile').getByRole('link')).toHaveText([
+    'À propos',
+    'Parcours',
+    'Compétences',
   ]);
   await expect(nav.getByRole('link', { name: 'Compétences' })).toHaveAttribute(
     'aria-current',
@@ -409,7 +414,7 @@ test('le pied de page est structuré et donne accès aux deux CV', async ({ page
   await expect(footer.getByRole('link', { name: 'Resume in English (PDF)' })).toBeVisible();
 });
 
-test('au survol de « Outils », le menu mène directement à chaque outil ; Échap le ferme', async ({
+test('au survol de « Outils », un sous-menu court : catégories, accès direct, liste entière ; Échap le ferme', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -419,18 +424,69 @@ test('au survol de « Outils », le menu mène directement à chaque outil ; Éc
   await expect(dns).toBeHidden();
   await nav.getByRole('link', { name: 'Outils', exact: true }).hover();
   await expect(dns).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Calculatrice réseau' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Tous les outils' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Terminal' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dns).toBeHidden();
+  // Une catégorie mène à sa partie de la page Outils
+  await page.mouse.move(0, 600);
+  await nav.getByRole('link', { name: 'Outils', exact: true }).hover();
+  await nav.getByRole('link', { name: 'Données et code' }).click();
+  await expect(page).toHaveURL(/\/outils\/#data$/);
+  await expect(page.locator('#data-title')).toBeInViewport();
 });
 
-test('le menu « Outils » s’ouvre aussi au clavier', async ({ page }) => {
+test('au clavier, un sous-menu s’ouvre par son bouton, pas au simple passage du focus', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
-  await nav.getByRole('link', { name: 'Outils', exact: true }).focus();
-  await expect(nav.getByRole('link', { name: 'DNS Lookup' })).toBeVisible();
+  const career = nav.getByRole('link', { name: 'Parcours' });
+  const toggle = nav.getByRole('button', { name: 'Sous-menu Profil' });
+  await nav.getByRole('link', { name: 'Profil', exact: true }).focus();
+  await expect(career).toBeHidden();
+  await page.keyboard.press('Tab');
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(nav.getByRole('link', { name: 'Réalisations' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(career).toBeVisible();
+  // Échap ferme et rend le focus au bouton
+  await career.focus();
+  await page.keyboard.press('Escape');
+  await expect(career).toBeHidden();
+  await expect(toggle).toBeFocused();
+  // Sortir du sous-menu avec Tab le ferme
+  await page.keyboard.press('Enter');
+  await nav.getByRole('link', { name: 'Compétences' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(career).toBeHidden();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  // Un clic ailleurs aussi
+  await toggle.click();
+  await page.mouse.move(700, 700);
+  await expect(career).toBeVisible();
+  await page.mouse.click(5, 700);
+  await expect(career).toBeHidden();
 });
+
+for (const theme of ['light', 'dark'] as const)
+  test(`axe : les deux sous-menus ouverts, thème ${theme}`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/competences/');
+    for (const name of ['Profil', 'Outils']) {
+      const toggle = page.getByRole('button', { name: `Sous-menu ${name}` });
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('.has-sub[data-sub-open] .subnav')).toHaveCSS('opacity', '1');
+      const { violations } = await new AxeBuilder({ page }).include('.site-header').analyze();
+      expect(violations).toEqual([]);
+    }
+  });
 
 test('SEO : les cheatsheets ont leur liste en HTML, des liens associés et des données structurées', async ({
   page,

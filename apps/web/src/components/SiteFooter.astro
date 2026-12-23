@@ -58,6 +58,9 @@ const resources = resourceLinks(lang).filter((link) => link.key !== 'resources')
             </li>
           ))}
           <li>
+            <a href={ROUTES[lang].terminal}>{ui.nav.terminal}</a>
+          </li>
+          <li>
             <a href={ROUTES[lang].rss}>{ui.footerLinks.rss}</a>
           </li>
         </ul>

@@ -47,40 +47,51 @@
     { signal },
   );
 
-  // Menu au survol : Échap le ferme sans bouger le pointeur (WCAG 1.4.13) ; il se rouvre au prochain survol ou focus.
-  document.querySelectorAll('.has-sub').forEach((item) => {
-    const reopen = () => item.removeAttribute('data-closed');
-    item.addEventListener('mouseleave', reopen);
+  // Sous-menus (« Profil », « Outils ») : un bouton (aria-expanded) les ouvre et les ferme. Petit écran : accordéon dans le flux.
+  // Grand écran : la fiche s'ouvre aussi au survol (CSS) ; un clic sur le bouton la garde ouverte, et elle se ferme par Échap, un
+  // clic ailleurs ou la sortie du focus. Échap ferme aussi une fiche survolée (data-closed, WCAG 1.4.13) jusqu'au prochain survol.
+  const subs = [...document.querySelectorAll('.has-sub')];
+  const setSub = (item, open) => {
+    item.toggleAttribute('data-sub-open', open);
+    item.querySelector('[data-sub-toggle]').setAttribute('aria-expanded', String(open));
+  };
+  const closeSubs = (except) => subs.forEach((item) => item !== except && setSub(item, false));
+  subs.forEach((item) => {
+    item.querySelector('[data-sub-toggle]').addEventListener('click', () => {
+      const open = !item.hasAttribute('data-sub-open');
+      if (wide.matches) closeSubs(item);
+      setSub(item, open);
+      item.toggleAttribute('data-closed', !open);
+    });
+    item.addEventListener('mouseenter', () => wide.matches && closeSubs(item));
+    item.addEventListener('mouseleave', () => item.removeAttribute('data-closed'));
     item.addEventListener('focusout', (event) => {
-      if (!item.contains(event.relatedTarget)) reopen();
+      if (wide.matches && event.relatedTarget && !item.contains(event.relatedTarget))
+        setSub(item, false);
     });
   });
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (wide.matches) closeSubs(subs.find((item) => item.contains(event.target)));
+    },
+    { signal },
+  );
   document.addEventListener(
     'keydown',
     (event) => {
       if (event.key !== 'Escape' || !wide.matches) return;
-      document.querySelectorAll('.has-sub').forEach((item) => {
-        if (!item.matches(':hover, :focus-within')) return;
-        item.setAttribute('data-closed', '');
-        if (item.contains(document.activeElement)) item.querySelector(':scope > a').focus();
+      subs.forEach((item) => {
+        const open = item.hasAttribute('data-sub-open');
+        if (!open && !item.matches(':hover')) return;
+        setSub(item, false);
+        if (item.matches(':hover')) item.setAttribute('data-closed', '');
+        if (item.querySelector('.subnav').contains(document.activeElement))
+          item.querySelector('[data-sub-toggle]').focus();
       });
     },
     { signal },
   );
-
-  // Petit écran : « Outils » se déplie en accordéon (chaque outil par catégorie), comme le sous-menu au survol sur grand écran.
-  const closeSubs = () =>
-    document.querySelectorAll('[data-sub-toggle]').forEach((toggle) => {
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.closest('.has-sub')?.removeAttribute('data-sub-open');
-    });
-  document.querySelectorAll('[data-sub-toggle]').forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.closest('.has-sub')?.toggleAttribute('data-sub-open', open);
-    });
-  });
 
   // Passage en grand écran : la navigation est toujours visible, l'état replié n'a plus de sens.
   wide.addEventListener(

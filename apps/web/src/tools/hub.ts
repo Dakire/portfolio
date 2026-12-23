@@ -134,6 +134,16 @@ export const TOOL_GROUPS = [
   },
 ] as const;
 
+/** Accès direct du menu « Outils » : quelques outils variés, pas la liste entière (elle est sur la page Outils, à un clic). */
+export const MENU_TOOLS = [
+  'dns',
+  'email-headers',
+  'subnet',
+  'ics-split',
+  'json',
+  'password',
+] as const;
+
 /** Outils dont le travail passe par le serveur du site (apps/api/tools.php). */
 export const SERVER_TOOLS: readonly string[] = ['seo', 'sitemap', 'tls'];
 

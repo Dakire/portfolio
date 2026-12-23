@@ -18,7 +18,7 @@ Monorepo de grichard.eu. Production sur OVH mutualisé : **fichiers statiques + 
 
 ## Architecture du site
 
-Menu à plat À propos · Parcours · Compétences · Réalisations · Blog · Outils · Cheatsheets (+ Contact) ; `/ressources/` reste en ligne hors du menu (ADR 0009, docs/refonte-portfolio.md). Ne jamais mentionner la ville (Laval) sur le site. Contenu du profil : `apps/web/src/data/profile.ts` ; liens vers articles/outils/cheatsheets : `data/related.ts`. Une URL renommée = entrée dans `REDIRECTS` (`scripts/lib/htaccess.mjs`) et `redirects` du contrat. Lancer aussi `pnpm test:contract` (ancien site) avant de pousser : la CI le fait.
+Menu de cinq entrées Profil (sous-menu À propos, Parcours, Compétences) · Réalisations · Blog · Outils (sous-menu court : catégories, `MENU_TOOLS` de `tools/hub.ts`, tous les outils, terminal) · Cheatsheets (+ Contact et Espace client) ; ne pas y remettre la liste entière des outils ; sous-menus au survol ou par un bouton (`aria-expanded`), jamais au simple passage du focus ; `/ressources/` reste en ligne hors du menu (ADR 0009, docs/refonte-portfolio.md). Ne jamais mentionner la ville (Laval) sur le site. Contenu du profil : `apps/web/src/data/profile.ts` ; liens vers articles/outils/cheatsheets : `data/related.ts`. Une URL renommée = entrée dans `REDIRECTS` (`scripts/lib/htaccess.mjs`) et `redirects` du contrat. Lancer aussi `pnpm test:contract` (ancien site) avant de pousser : la CI le fait.
 
 ## Règles
 

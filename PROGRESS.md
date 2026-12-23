@@ -1,5 +1,11 @@
 # PROGRESS
 
+## 23 décembre 2026 : menu allégé
+
+- Cinq entrées au lieu de huit : Profil (À propos, Parcours, Compétences), Réalisations, Blog, Outils, Cheatsheets.
+- Sous-menu Outils : 14 liens au lieu de 22 (six catégories, six accès directs, tous les outils, terminal). Le terminal quitte la barre et entre dans le pied de page.
+- Clavier : les sous-menus s'ouvrent par un bouton ; Tab ne traverse plus toute la liste des outils.
+
 ## 22 décembre 2026 : lisibilité et navigation sur toutes les pages
 
 Mesuré sur 16 gabarits à 1440, 768 et 375 px.

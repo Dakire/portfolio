@@ -3,7 +3,7 @@ import Button from '@grichard/ui/components/Button.astro';
 import { withBase } from '../lib/base';
 import { ROUTES, UI, type Lang } from '../lib/i18n';
 import { resourceLinks } from '../lib/sections';
-import { TOOL_GROUPS } from '../tools/hub';
+import { MENU_TOOLS, TOOL_GROUPS } from '../tools/hub';
 import { findTool, toolPath, toolUi } from '../tools/registry';
 
 interface Props {
@@ -16,29 +16,43 @@ interface Props {
 const { lang, path, otherHref } = Astro.props;
 const ui = UI[lang];
 const other = lang === 'fr' ? 'en' : 'fr';
-// Menu à plat : le profil d'abord, puis ce qu'on vient consulter (blog, outils, cheatsheets). Les cheatsheets n'existent qu'en
-// français pour l'instant : sans référence dans la langue, l'entrée disparaît.
+type NavKey = keyof (typeof ui)['nav'];
+// Cinq entrées : le profil (trois pages, en sous-menu), puis ce qu'on vient consulter. Les cheatsheets n'existent qu'en français
+// pour l'instant : sans référence dans la langue, l'entrée disparaît. Le terminal est dans le sous-menu Outils et le pied de page.
 const cheatsheets = resourceLinks(lang).find((link) => link.key === 'cheatsheets');
-const items: { key: keyof (typeof ui)['nav']; href: string }[] = [
-  { key: 'about', href: ROUTES[lang].about },
-  { key: 'career', href: ROUTES[lang].career },
-  { key: 'skills', href: ROUTES[lang].skills },
+const profile = (['about', 'career', 'skills'] as const).map((key) => ({
+  key,
+  href: ROUTES[lang][key],
+}));
+const items: { key: NavKey; href: string; sub?: 'profile' | 'tools' }[] = [
+  { key: 'profile', href: ROUTES[lang].about, sub: 'profile' },
   { key: 'projects', href: ROUTES[lang].projects },
   { key: 'blog', href: ROUTES[lang].blog },
-  { key: 'tools', href: ROUTES[lang].tools },
+  { key: 'tools', href: ROUTES[lang].tools, sub: 'tools' },
   ...(cheatsheets ? [{ key: 'cheatsheets' as const, href: cheatsheets.href }] : []),
-  { key: 'terminal', href: ROUTES[lang].terminal },
 ];
 const current = (href: string) =>
   path === href ? ('page' as const) : path.startsWith(href) ? ('true' as const) : undefined;
-// Menu « Outils » au survol et au focus : accès direct à chaque outil, rangé par catégorie (le lien du menu reste la page Outils).
-const groups = TOOL_GROUPS.map((group) => ({
-  title: group[lang].title,
-  tools: group.tools.flatMap((id) => {
-    const tool = findTool(id);
-    return tool ? [{ label: toolUi(tool, lang).name, href: toolPath(tool, lang) }] : [];
-  }),
+// « Profil » est allumé sur ses trois pages ; la page exacte est signalée dans le sous-menu.
+const currentItem = (item: (typeof items)[number]) =>
+  item.sub === 'profile'
+    ? profile.some((page) => path.startsWith(page.href))
+      ? ('true' as const)
+      : undefined
+    : current(item.href);
+// Sous-menu « Outils » : les catégories (ancres de la page Outils) et quelques outils ; la liste entière reste sur la page.
+const toolGroups = TOOL_GROUPS.map((group) => ({
+  label: group[lang].title,
+  href: `${ROUTES[lang].tools}#${group.id}`,
 }));
+const directTools = MENU_TOOLS.flatMap((id) => {
+  const tool = findTool(id);
+  return tool ? [{ label: toolUi(tool, lang).name, href: toolPath(tool, lang) }] : [];
+});
+const toolColumns = [
+  { title: ui.toolsByGroup, links: toolGroups },
+  { title: ui.toolsDirect, links: directTools },
+];
 ---
 
 <header class="site-header">
@@ -68,35 +82,43 @@ const groups = TOOL_GROUPS.map((group) => ({
       <nav aria-label={ui.mainNav} class="site-nav">
         <ul>
           {items.map((item) => (
-            <li class={item.key === 'tools' ? 'has-sub' : undefined}>
-              <a href={item.href} aria-current={current(item.href)}>
-                {item.key === 'terminal' && (
-                  <span class="nav-prompt" aria-hidden="true">
-                    &gt;_{' '}
-                  </span>
-                )}
+            <li class:list={[item.sub && ['has-sub', `has-sub-${item.sub}`]]}>
+              <a href={item.href} aria-current={currentItem(item)}>
                 {ui.nav[item.key]}
               </a>
-              {item.key === 'tools' && (
+              {item.sub && (
                 <button
                   type="button"
                   class="sub-toggle"
                   aria-expanded="false"
-                  aria-controls="subnav-tools"
-                  aria-label={ui.toolsSub}
+                  aria-controls={`subnav-${item.sub}`}
+                  aria-label={ui.subMenu.replace('{name}', ui.nav[item.key])}
                   data-sub-toggle
                 />
               )}
-              {item.key === 'tools' && (
+              {item.sub === 'profile' && (
+                <div class="subnav" id="subnav-profile">
+                  <ul>
+                    {profile.map((page) => (
+                      <li>
+                        <a href={page.href} aria-current={current(page.href)}>
+                          {ui.nav[page.key]}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {item.sub === 'tools' && (
                 <div class="subnav" id="subnav-tools">
                   <div class="subnav-groups">
-                    {groups.map((group) => (
+                    {toolColumns.map((column) => (
                       <div>
-                        <p class="subnav-title">{group.title}</p>
+                        <p class="subnav-title">{column.title}</p>
                         <ul>
-                          {group.tools.map((tool) => (
+                          {column.links.map((link) => (
                             <li>
-                              <a href={tool.href}>{tool.label}</a>
+                              <a href={link.href}>{link.label}</a>
                             </li>
                           ))}
                         </ul>
@@ -105,6 +127,12 @@ const groups = TOOL_GROUPS.map((group) => ({
                   </div>
                   <p class="subnav-all">
                     <a href={item.href}>{ui.allTools}</a>
+                    <a href={ROUTES[lang].terminal} aria-current={current(ROUTES[lang].terminal)}>
+                      <span class="nav-prompt" aria-hidden="true">
+                        &gt;_{' '}
+                      </span>
+                      {ui.nav.terminal}
+                    </a>
                   </p>
                 </div>
               )}
