@@ -50,7 +50,7 @@ export function buildCsp({ script = [], style = [] } = {}) {
   const directives = {
     'default-src': ["'self'"],
     // Google Analytics n'est chargé par /js/consent.js qu'après consentement ; Turnstile par le formulaire de contact.
-    // 'wasm-unsafe-eval' : le moteur de recherche Pagefind (WebAssembly, fichiers locaux de /pagefind/) ; ne permet aucun eval.
+    // 'wasm-unsafe-eval' : le moteur de recherche Pagefind (WebAssembly, fichiers locaux de /pagefind/) et moteurs Python et PowerShell du beautifier (/_astro/) ; ne permet aucun eval.
     'script-src': [
       "'self'",
       "'wasm-unsafe-eval'",
@@ -106,6 +106,8 @@ export function buildHtaccess({ hashes, base = '', authFile } = {}) {
     'AddType application/manifest+json .webmanifest',
     'AddType application/json .json',
     'AddType application/rss+xml .rss',
+    '# Moteurs Python et PowerShell du beautifier de code',
+    'AddType application/wasm .wasm',
     '',
   ];
 
@@ -186,7 +188,7 @@ export function buildHtaccess({ hashes, base = '', authFile } = {}) {
     '# 4. Compression',
     '# ----------------------------------------------------------------------',
     '<IfModule mod_deflate.c>',
-    '    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json application/xml application/rss+xml image/svg+xml',
+    '    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json application/xml application/rss+xml image/svg+xml application/wasm',
     '</IfModule>',
     '',
     '# ----------------------------------------------------------------------',

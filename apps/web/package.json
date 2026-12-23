@@ -23,10 +23,13 @@
     "@astrojs/sitemap": "^3.7.6",
     "@grichard/tools-core": "workspace:*",
     "@grichard/ui": "workspace:*",
+    "@prettier/plugin-php": "^0.26.0",
+    "@wasm-fmt/ruff_fmt": "^0.17.7",
     "astro": "^7.4.13",
     "lucide-preact": "^1.77.0",
     "preact": "^11.0.1",
     "prettier": "^3.10.1",
+    "pwsh-formatter": "0.2.0",
     "sql-formatter": "^15.10.1"
   },
   "devDependencies": {

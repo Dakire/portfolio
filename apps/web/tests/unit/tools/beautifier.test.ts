@@ -1,18 +1,24 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   beautify,
   MAX_CODE_CHARS,
   type BeautifyRequest,
 } from '../../../src/tools/beautifier/format';
 
+// Le navigateur télécharge le moteur Python ; ici, le même est lu sur le disque
+vi.mock('../../../src/tools/beautifier/python', async () => ({
+  start: () => Promise.resolve(),
+  format: (await import('@wasm-fmt/ruff_fmt/node')).format,
+}));
+
 const run = (text: string, options: Partial<BeautifyRequest> = {}) =>
   beautify({
     text,
     fileName: '',
     language: null,
-    indent: 2,
-    width: 80,
-    singleQuote: false,
+    indent: null,
+    width: null,
+    singleQuote: null,
     semi: true,
     dialect: null,
     upperKeywords: true,
@@ -35,6 +41,21 @@ describe('beautifier : chaque langage, reconnu puis mis en forme', () => {
       'ts',
       'enum A{B=1}\nconst f=(a:number):void=>{}',
       'enum A {\n  B = 1,\n}\nconst f = (a: number): void => {};\n',
+    ],
+    [
+      'php',
+      '<?php\nnamespace A; function f(int $a,$b="x"){if($a){return [1,2];}else{echo "$b";}}',
+      '<?php\nnamespace A;\nfunction f(int $a, $b = \'x\')\n{\n    if ($a) {\n        return [1, 2];\n    } else {\n        echo "$b";\n    }\n}\n',
+    ],
+    [
+      'python',
+      "import os\ndef f(a,b = 'x'):\n  if a: return {'k':b}\n",
+      'import os\n\n\ndef f(a, b="x"):\n    if a:\n        return {"k": b}\n',
+    ],
+    [
+      'powershell',
+      'param([string]$Nom)\nforeach($u in Get-ADUser -Filter *){\nif($u.Enabled -EQ $true){\n$u.Name}\nelse{\n"non"\n}}',
+      'param([string]$Nom)\nforeach ($u in Get-ADUser -Filter *) {\n    if ($u.Enabled -eq $true) {\n        $u.Name\n    } else {\n        "non"\n    }\n}\n',
     ],
     ['json', '{"n":12345678901234567890}', '{\n  "n": 12345678901234567890\n}\n'],
     ['yaml', 'a:   1\nb:\n    - c\n', 'a: 1\nb:\n  - c\n'],
@@ -67,6 +88,21 @@ describe('beautifier : chaque langage, reconnu puis mis en forme', () => {
     });
   });
 
+  it('PHP, Python et PowerShell : usages du langage, ou réglages choisis', async () => {
+    // Extrait sans « <?php » : la balise n'est pas ajoutée au résultat
+    expect(await run('$a=["x"=>$b->c(1)];\nforeach($a as $d){e($d);}')).toMatchObject({
+      language: 'php',
+      output: "$a = ['x' => $b->c(1)];\nforeach ($a as $d) {\n    e($d);\n}\n",
+    });
+    expect(
+      await run('def f(a):\n    return "x"', { indent: '\t', singleQuote: true }),
+    ).toMatchObject({ output: "def f(a):\n\treturn 'x'\n" });
+    expect(await run('if ($a -eq 1) {\n1 }', { indent: 2 })).toMatchObject({
+      language: 'powershell',
+      output: expect.stringMatching(/^if \(\$a -eq 1\) \{\n {2}1 ?\n\}\n$/),
+    });
+  });
+
   it('SQL : variante devinée, puis une autre si elle échoue, ou celle qui est imposée', async () => {
     expect(await run('select [a b] from t\nGO')).toMatchObject({ dialect: 'transactsql' });
     // « :: » annonce PostgreSQL, qui ne connaît pas les accents graves
@@ -88,6 +124,9 @@ describe('beautifier : erreurs', () => {
     ['js', 'const a = ;', 'Unexpected token', 1, 11],
     ['css', 'a{color:red;\nb{', 'Unclosed block', 2, 1],
     ['yaml', 'a: 1\n b: 2', 'Nested mappings are not allowed in compact mappings', 1, 4],
+    ['php', '<?php\n$a = ;', "unexpected ';'", 2, 6],
+    ['php', '$b = 1;\n$a = ;', "unexpected ';'", 2, 6],
+    ['python', '# é\nif a:\nb = 1', 'Expected an indented block after `if` statement', 3, 1],
     ['sql', 'select (a from t', 'Unexpected end of the query', 1, 17],
     ['sql', "select 'a", "Unexpected “'a”", 1, 8],
   ] as const)('%s : %j', async (language, text, detail, line, column) => {
@@ -110,9 +149,20 @@ describe('beautifier : erreurs', () => {
     });
   });
 
+  it('PowerShell mal fermé ; PHP que le moteur abîmerait', async () => {
+    expect(await run('if ($a -eq 1) {\n  "x"')).toMatchObject({
+      language: 'powershell',
+      error: { kind: 'powershell', code: 'unbalanced-open-delimiter', line: 1, column: 15 },
+    });
+    expect(await run('<?php\n$f = fn&() => $a;')).toMatchObject({
+      language: 'php',
+      error: { kind: 'unsafe', line: 2, column: 6 },
+    });
+  });
+
   it('langage inconnu, code trop long', async () => {
     expect(await run('Bonjour à tous.')).toEqual({ ok: false, reason: 'unknown' });
-    expect(await run('a', { fileName: 'a.py' })).toEqual({ ok: false, reason: 'unknown' });
+    expect(await run('a', { fileName: 'a.sh' })).toEqual({ ok: false, reason: 'unknown' });
     expect(await run(' '.repeat(MAX_CODE_CHARS + 1))).toEqual({ ok: false, reason: 'tooLarge' });
   });
 });

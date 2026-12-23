@@ -1,6 +1,7 @@
 // Textes du formateur de code (FR/EN). Les deux langues ont exactement les mêmes clés (vérifié par les tests unitaires).
 // Les erreurs de syntaxe JSON viennent du formateur JSON (../json/text).
 import type { CodeLanguage, SqlDialect } from '@grichard/tools-core/code-language';
+import type { PowerShellErrorCode } from './format';
 import type { XmlErrorCode } from '@grichard/tools-core/xml';
 
 const LANGUAGES: Record<CodeLanguage, string> = {
@@ -10,6 +11,9 @@ const LANGUAGES: Record<CodeLanguage, string> = {
   less: 'Less',
   js: 'JavaScript (JSX)',
   ts: 'TypeScript (TSX)',
+  php: 'PHP',
+  python: 'Python',
+  powershell: 'PowerShell',
   json: 'JSON',
   yaml: 'YAML',
   markdown: 'Markdown',
@@ -25,16 +29,16 @@ export const BEAUTIFIER = {
   fr: {
     ui: {
       meta: {
-        title: 'Beautifier de code : HTML, CSS, JS, SQL… | Guillaume Richard',
+        title: 'Beautifier de code : JS, PHP, Python, SQL… | Guillaume Richard',
         description:
-          'Remettez du code en forme : HTML, CSS, JavaScript, TypeScript, JSON, YAML, Markdown, SQL et XML. Langage détecté, erreurs situées. Rien n’est envoyé.',
+          'Remettez du code en forme : HTML, CSS, JavaScript, PHP, Python, PowerShell, SQL, JSON, YAML… Langage détecté, erreurs situées. Rien n’est envoyé.',
         appDescription:
           'Outil gratuit pour indenter et mettre en forme du code dans le navigateur, sans envoi de données.',
       },
       name: 'Beautifier de code',
-      card: 'Du code illisible ou minifié remis en forme : HTML, CSS, JavaScript, SQL, YAML, XML…',
+      card: 'Du code illisible ou minifié remis en forme : HTML, CSS, JavaScript, PHP, Python, PowerShell, SQL…',
       keywords:
-        'beautifier beautify formateur code indenter indentation pretty print prettier html css scss less javascript typescript jsx json yaml markdown sql xml svg minifie developpeur dev',
+        'beautifier beautify formateur code indenter indentation pretty print prettier html css scss less javascript typescript jsx php python powershell ps1 json yaml markdown sql xml svg minifie developpeur dev',
       h1: 'Beautifier de code',
       intro:
         'Collez du code, ou ouvrez un fichier : le langage est reconnu et le code est remis en forme.',
@@ -50,9 +54,15 @@ export const BEAUTIFIER = {
         auto: 'Détecter',
         languages: LANGUAGES,
         indent: 'Indentation',
-        indents: { '2': '2 espaces', '4': '4 espaces', tab: 'Tabulation' },
+        indents: {
+          auto: 'Usage du langage',
+          '2': '2 espaces',
+          '4': '4 espaces',
+          tab: 'Tabulation',
+        },
         width: 'Longueur des lignes',
         widths: (n: number) => `${n} caractères`,
+        usualWidth: (n: number) => `Usage du langage (${n})`,
         singleQuote: 'Guillemets simples',
         semi: 'Points-virgules en fin d’instruction',
         dialect: 'Variante SQL',
@@ -80,6 +90,14 @@ export const BEAUTIFIER = {
             : `Erreur de syntaxe (${language}).`,
         syntax:
           'Corrigez le code, ou choisissez un autre langage si celui-ci n’est pas le bon : rien n’est modifié tant que le code n’est pas lisible.',
+        unsafe:
+          'Le moteur PHP perdrait le « & » de cette fonction fléchée (fn&) : le code n’est pas mis en forme, pour ne pas changer ce qu’il fait.',
+        powershell: {
+          'unbalanced-open-delimiter':
+            'Cette parenthèse, cette accolade ou ce crochet n’est jamais fermé.',
+          'unbalanced-close-delimiter': 'Cette fermeture ne correspond à aucune ouverture.',
+          'unterminated-string': 'Un guillemet fermant manque.',
+        } satisfies Record<PowerShellErrorCode, string>,
         xml: {
           empty: () => 'Le document ne contient aucun élément.',
           tooDeep: () => 'Trop d’éléments imbriqués (512 niveaux au maximum).',
@@ -123,7 +141,7 @@ export const BEAUTIFIER = {
         what: [
           [
             'Il s’adapte au langage',
-            'HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, JSON, YAML, Markdown, SQL et XML. Les réglages affichés changent avec le langage.',
+            'HTML, CSS, SCSS, Less, JavaScript, TypeScript, PHP, Python, PowerShell, JSON, YAML, Markdown, SQL et XML. Les réglages affichés changent avec le langage.',
           ],
           [
             'Il ne change que la présentation',
@@ -139,7 +157,7 @@ export const BEAUTIFIER = {
           ],
         ],
         howTitle: 'Comment se fait la mise en forme',
-        how: 'Le code est d’abord analysé selon la grammaire de son langage, puis réécrit avec une présentation régulière. Le HTML, le CSS, le JavaScript, le TypeScript, le YAML et le Markdown passent par Prettier, l’outil libre utilisé dans de nombreux projets. Le SQL passe par sql-formatter, le JSON et le XML par des moteurs écrits pour ce site. Seul le moteur du langage utile est téléchargé, au premier usage, et le calcul se fait à part pour ne pas bloquer la page.',
+        how: 'Le code est d’abord analysé selon la grammaire de son langage, puis réécrit avec une présentation régulière. Le HTML, le CSS, le JavaScript, le TypeScript, le PHP, le YAML et le Markdown passent par Prettier, l’outil libre utilisé dans de nombreux projets. Le Python passe par Ruff, le PowerShell par pwsh-formatter, le SQL par sql-formatter, le JSON et le XML par des moteurs écrits pour ce site. Seul le moteur du langage utile est téléchargé, au premier usage, et le calcul se fait à part pour ne pas bloquer la page. Celui de Python est le plus lourd : environ 1 Mo.',
         faq: [
           [
             'Mon code est-il envoyé quelque part ?',
@@ -158,8 +176,8 @@ export const BEAUTIFIER = {
             'En partie. Les requêtes sont bien présentées, mais les blocs BEGIN, IF et END d’une procédure ne sont pas indentés comme on le ferait à la main.',
           ],
           [
-            'Et PHP, Python ou PowerShell ?',
-            'Pas pour l’instant : chacun demande un moteur à part. L’outil le dit plutôt que de mettre en forme avec la mauvaise grammaire.',
+            'Quel style est appliqué au PHP, au Python et au PowerShell ?',
+            'Celui de leur communauté : PER Coding Style pour le PHP, le style de Black et de Ruff pour le Python, celui de PSScriptAnalyzer pour le PowerShell. Tous trois utilisent quatre espaces. Un script PowerShell écrit sur une seule ligne le reste : seuls ses espaces changent.',
           ],
         ],
       },
@@ -173,15 +191,15 @@ export const BEAUTIFIER = {
   en: {
     ui: {
       meta: {
-        title: 'Code beautifier: HTML, CSS, JS, SQL… | Guillaume Richard',
+        title: 'Code beautifier: JS, PHP, Python, SQL… | Guillaume Richard',
         description:
-          'Format code online: HTML, CSS, JavaScript, TypeScript, JSON, YAML, Markdown, SQL and XML. Language detected, errors located. Nothing is sent.',
+          'Format code online: HTML, CSS, JavaScript, PHP, Python, PowerShell, SQL, JSON, YAML… Language detected, errors located. Nothing is sent.',
         appDescription: 'Free tool to indent and format code in the browser, with no data sent.',
       },
       name: 'Code beautifier',
-      card: 'Unreadable or minified code, formatted again: HTML, CSS, JavaScript, SQL, YAML, XML…',
+      card: 'Unreadable or minified code, formatted again: HTML, CSS, JavaScript, PHP, Python, PowerShell, SQL…',
       keywords:
-        'beautifier beautify formatter format code indent indentation pretty print prettier html css scss less javascript typescript jsx json yaml markdown sql xml svg minified unminify developer dev',
+        'beautifier beautify formatter format code indent indentation pretty print prettier html css scss less javascript typescript jsx php python powershell ps1 json yaml markdown sql xml svg minified unminify developer dev',
       h1: 'Code beautifier',
       intro: 'Paste some code, or open a file: the language is recognized and the code formatted.',
       form: {
@@ -196,9 +214,10 @@ export const BEAUTIFIER = {
         auto: 'Detect',
         languages: LANGUAGES,
         indent: 'Indentation',
-        indents: { '2': '2 spaces', '4': '4 spaces', tab: 'Tab' },
+        indents: { auto: 'Language default', '2': '2 spaces', '4': '4 spaces', tab: 'Tab' },
         width: 'Line length',
         widths: (n: number) => `${n} characters`,
+        usualWidth: (n: number) => `Language default (${n})`,
         singleQuote: 'Single quotes',
         semi: 'Semicolons at the end of statements',
         dialect: 'SQL dialect',
@@ -225,6 +244,13 @@ export const BEAUTIFIER = {
             : `Syntax error (${language}).`,
         syntax:
           'Fix the code, or choose another language if this is not the right one: nothing is changed until the code can be read.',
+        unsafe:
+          'The PHP engine would drop the “&” of this arrow function (fn&): the code is not formatted, so that what it does never changes.',
+        powershell: {
+          'unbalanced-open-delimiter': 'This parenthesis, brace or bracket is never closed.',
+          'unbalanced-close-delimiter': 'This closing sign matches no opening one.',
+          'unterminated-string': 'A closing quote is missing.',
+        } satisfies Record<PowerShellErrorCode, string>,
         xml: {
           empty: () => 'The document contains no element.',
           tooDeep: () => 'Too many nested elements (512 levels at most).',
@@ -266,7 +292,7 @@ export const BEAUTIFIER = {
         what: [
           [
             'It adapts to the language',
-            'HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, JSON, YAML, Markdown, SQL and XML. The settings shown change with the language.',
+            'HTML, CSS, SCSS, Less, JavaScript, TypeScript, PHP, Python, PowerShell, JSON, YAML, Markdown, SQL and XML. The settings shown change with the language.',
           ],
           [
             'It only changes the layout',
@@ -282,7 +308,7 @@ export const BEAUTIFIER = {
           ],
         ],
         howTitle: 'How the formatting works',
-        how: 'The code is first parsed with the grammar of its language, then written again with a regular layout. HTML, CSS, JavaScript, TypeScript, YAML and Markdown go through Prettier, the open source tool used in many projects. SQL goes through sql-formatter, JSON and XML through engines written for this site. Only the engine for the language you need is downloaded, on first use, and the work runs separately so that the page never freezes.',
+        how: 'The code is first parsed with the grammar of its language, then written again with a regular layout. HTML, CSS, JavaScript, TypeScript, PHP, YAML and Markdown go through Prettier, the open source tool used in many projects. Python goes through Ruff, PowerShell through pwsh-formatter, SQL through sql-formatter, JSON and XML through engines written for this site. Only the engine for the language you need is downloaded, on first use, and the work runs separately so that the page never freezes. The Python engine is the heaviest: about 1 MB.',
         faq: [
           [
             'Is my code sent anywhere?',
@@ -301,8 +327,8 @@ export const BEAUTIFIER = {
             'Partly. Queries are laid out well, but the BEGIN, IF and END blocks of a procedure are not indented the way you would do it by hand.',
           ],
           [
-            'What about PHP, Python or PowerShell?',
-            'Not for now: each one needs a separate engine. The tool says so rather than formatting with the wrong grammar.',
+            'Which style is applied to PHP, Python and PowerShell?',
+            'The one of their community: PER Coding Style for PHP, the Black and Ruff style for Python, the PSScriptAnalyzer one for PowerShell. All three use four spaces. A PowerShell script written on a single line stays that way: only its spaces change.',
           ],
         ],
       },

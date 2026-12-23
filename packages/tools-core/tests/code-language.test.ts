@@ -54,9 +54,21 @@ describe('langage reconnu dans le texte', () => {
     ['sql', 'SELECT 1'],
     ['css', 'type, input { color: red }'],
     [null, '#!/bin/bash\necho a'],
-    [null, '<?php echo 1;'],
-    [null, 'def f(a):\n    return a + 1\n'],
-    [null, 'Get-ADUser -Filter * | Select-Object Name'],
+    ['php', '<?php echo 1;'],
+    ['php', '<h1><?= $title ?></h1>'],
+    ['php', 'namespace App\\Service;\nfinal class A { private int $b = 1; }'],
+    ['php', '$a = $this->get("x");\nforeach ($a as $b) { echo $b; }'],
+    ['python', 'def f(a):\n    return a + 1\n'],
+    ['python', '# Titre\nimport os\nfor a in os.listdir("."):\n    print(a)'],
+    ['python', '#!/usr/bin/env python3\nx = 1'],
+    ['python', 'class A(B):\n    name: str\n    age: int\n'],
+    ['powershell', 'Get-ADUser -Filter * | Select-Object Name'],
+    ['powershell', '# Comptes\n$a = Get-Content x.txt\nif ($a -eq 1) { "ok" }'],
+    ['powershell', 'param([string]$Name)\nfunction Get-Thing { $env:PATH }'],
+    ['markdown', '# Aide\n\n```powershell\nGet-ADUser -Filter *\n```\n'],
+    ['js', 'const $a = $b.get("x");\nif ($a) { $c() }'],
+    ['js', 'import React from "react";\nfunction A($x) { return $x; }'],
+    ['yaml', '- name: a\n  run: |\n    echo 1\n- name: b\n  run: echo 2\n'],
   ])('%s : %j', (language, text) => {
     expect(detectLanguage(text)).toBe(language);
   });
@@ -64,7 +76,7 @@ describe('langage reconnu dans le texte', () => {
   it('l’extension du fichier prime ; un langage non pris en charge n’est pas confondu', () => {
     expect(detectLanguage('a: b', 'x.scss')).toBe('scss');
     expect(detectLanguage('const a = 1', 'App.TSX')).toBe('ts');
-    expect(detectLanguage('{"a":1}', 'script.py')).toBeNull();
+    expect(detectLanguage('{"a":1}', 'script.sh')).toBeNull();
     expect(detectLanguage('{"a":1}', 'export.txt')).toBe('json');
   });
 

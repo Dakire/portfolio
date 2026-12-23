@@ -19,11 +19,14 @@ import { showPosition } from '../ui/showPosition';
 import TextSource, { EMPTY_SOURCE, type Source } from '../ui/TextSource';
 import { useWorkerJob } from '../ui/useWorkerJob';
 import type { BeautifyError, BeautifyRequest, BeautifyResult } from './format';
+import { habits } from './habits';
 import { BEAUTIFIER } from './text';
 
-const INDENTS = { '2': 2, '4': 4, tab: '\t' } as const;
+const INDENTS = { auto: null, '2': 2, '4': 4, tab: '\t' } as const;
 type IndentKey = keyof typeof INDENTS;
 const WIDTHS = [80, 100, 120] as const;
+/** Le moteur ne télécharge qu'une fois ; sur une connexion lente, celui de Python (1 Mo) prend du temps. */
+const TIMEOUT_MS = 60_000;
 const EXTENSION: Record<CodeLanguage, string> = {
   html: 'html',
   css: 'css',
@@ -31,6 +34,9 @@ const EXTENSION: Record<CodeLanguage, string> = {
   less: 'less',
   js: 'js',
   ts: 'ts',
+  php: 'php',
+  python: 'py',
+  powershell: 'ps1',
   json: 'json',
   yaml: 'yaml',
   markdown: 'md',
@@ -38,12 +44,26 @@ const EXTENSION: Record<CodeLanguage, string> = {
   xml: 'xml',
 };
 /** Langages dont les lignes sont coupées à la largeur demandée. */
-const WRAPPED: readonly CodeLanguage[] = ['html', 'css', 'scss', 'less', 'js', 'ts', 'yaml', 'xml'];
+const WRAPPED: readonly CodeLanguage[] = [
+  'html',
+  'css',
+  'scss',
+  'less',
+  'js',
+  'ts',
+  'php',
+  'python',
+  'yaml',
+  'xml',
+];
+const QUOTED: readonly CodeLanguage[] = ['js', 'ts', 'php', 'python'];
 
 function errorText(error: BeautifyError, lang: Lang): string {
   const e = BEAUTIFIER[lang].ui.errors;
   if (error.kind === 'xml') return e.xml[error.code](error.names);
   if (error.kind === 'syntax') return e.syntax;
+  if (error.kind === 'unsafe') return e.unsafe;
+  if (error.kind === 'powershell') return e.powershell[error.code];
   const json = JSON_TOOL[lang].ui;
   const messages: Record<string, string | ((value: string) => string)> = json.errors;
   const hints: Record<string, string> = json.hints;
@@ -68,9 +88,9 @@ export default function Beautifier({ lang }: { lang: Lang }) {
   const r = ui.results;
   const [source, setSource] = useState<Source>(EMPTY_SOURCE);
   const [chosen, setChosen] = useState<CodeLanguage | 'auto'>('auto');
-  const [indent, setIndent] = useState<IndentKey>('2');
-  const [width, setWidth] = useState(80);
-  const [singleQuote, setSingleQuote] = useState(false);
+  const [indent, setIndent] = useState<IndentKey>('auto');
+  const [width, setWidth] = useState<number | null>(null);
+  const [singleQuote, setSingleQuote] = useState<boolean | null>(null);
   const [semi, setSemi] = useState(true);
   const [dialect, setDialect] = useState<SqlDialect | 'auto'>('auto');
   const [upperKeywords, setUpperKeywords] = useState(true);
@@ -96,7 +116,7 @@ export default function Beautifier({ lang }: { lang: Lang }) {
   const { done, running, failed } = useWorkerJob<BeautifyRequest, BeautifyResult>(
     () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
     job,
-    { sameText: (a, b) => a.text === b.text, timeoutMs: 30_000 },
+    { sameText: (a, b) => a.text === b.text, timeoutMs: TIMEOUT_MS },
   );
   const result = done?.result ?? null;
   const ok = result?.ok ? result : null;
@@ -232,7 +252,7 @@ export default function Beautifier({ lang }: { lang: Lang }) {
             value={indent}
             onChange={(v) => setIndent(v as IndentKey)}
           >
-            {(['2', '4', 'tab'] as const).map((k) => (
+            {(['auto', '2', '4', 'tab'] as const).map((k) => (
               <option key={k} value={k}>
                 {f.indents[k]}
               </option>
@@ -242,9 +262,10 @@ export default function Beautifier({ lang }: { lang: Lang }) {
             <SelectField
               id="cb-width"
               label={f.width}
-              value={String(width)}
-              onChange={(v) => setWidth(Number(v))}
+              value={String(width ?? 'auto')}
+              onChange={(v) => setWidth(v === 'auto' ? null : Number(v))}
             >
+              <option value="auto">{f.usualWidth(habits(language).width)}</option>
               {WIDTHS.map((w) => (
                 <option key={w} value={w}>
                   {f.widths(w)}
@@ -268,14 +289,16 @@ export default function Beautifier({ lang }: { lang: Lang }) {
             </SelectField>
           )}
         </div>
-        {(language === 'js' || language === 'ts') && (
+        {language && QUOTED.includes(language) && (
           <div class="cj-checks">
-            <Check checked={singleQuote} onChange={setSingleQuote}>
+            <Check checked={singleQuote ?? habits(language).singleQuote} onChange={setSingleQuote}>
               {f.singleQuote}
             </Check>
-            <Check checked={semi} onChange={setSemi}>
-              {f.semi}
-            </Check>
+            {(language === 'js' || language === 'ts') && (
+              <Check checked={semi} onChange={setSemi}>
+                {f.semi}
+              </Check>
+            )}
           </div>
         )}
         {language === 'sql' && (

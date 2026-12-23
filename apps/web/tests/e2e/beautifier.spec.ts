@@ -79,6 +79,30 @@ test('chaque moteur se charge sous la CSP : CSS, YAML, Markdown, SQL, HTML, XML,
   await axeBothThemes(page);
 });
 
+test('PHP, Python et PowerShell : moteurs servis par le site, sous la CSP', async ({ page }) => {
+  await ready(page);
+  const external: string[] = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith(new URL(page.url()).origin) || r.method() !== 'GET')
+      external.push(r.url());
+  });
+  for (const [text, name, expected] of [
+    ['<?php\nif($a){f("x");}', 'PHP', /^<\?php\nif \(\$a\) \{\n {4}f\('x'\);\n\}/],
+    ['def f(a):\n  return {"k":a}', 'Python', /^def f\(a\):\n {4}return \{"k": a\}/],
+    ['if($a -EQ 1){\nGet-Date\n}', 'PowerShell', /^if \(\$a -eq 1\) \{\n {4}Get-Date\n\}/],
+  ] as const) {
+    await input(page).fill(text);
+    await expect(status(page)).toContainText(`Langage détecté : ${name}.`, { timeout: 15_000 });
+    await expect(output(page)).toHaveValue(expected);
+  }
+  await axeBothThemes(page);
+  await page.getByLabel('Indentation').selectOption('2 espaces');
+  await expect(output(page)).toHaveValue(/\n {2}Get-Date/);
+  await input(page).fill('if ($a -eq 1) {');
+  await expect(page.locator('#outil')).toContainText('n’est jamais fermé');
+  expect(external).toEqual([]);
+});
+
 test('erreur située, langage inconnu puis choisi, effacer', async ({ page }) => {
   await ready(page);
   await input(page).fill('const a = 1;\nconst b = ;');
@@ -133,7 +157,6 @@ test('gros script minifié : la page reste fluide, le résultat est complet', as
   await expect(page.locator('#cb-output-cut')).toContainText('Seul le début est affiché');
   const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
   test.info().annotations.push({ type: 'longtask', description: `${longest} ms` });
-  console.log(`longtask ${longest}`);
   expect(longest).toBeLessThan(1000);
   const save = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Télécharger' }).click();

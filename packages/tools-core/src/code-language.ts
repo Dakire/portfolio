@@ -8,6 +8,9 @@ export const CODE_LANGUAGES = [
   'less',
   'js',
   'ts',
+  'php',
+  'python',
+  'powershell',
   'json',
   'yaml',
   'markdown',
@@ -40,6 +43,14 @@ const EXTENSIONS: Record<string, CodeLanguage> = {
   mts: 'ts',
   cts: 'ts',
   tsx: 'ts',
+  php: 'php',
+  phtml: 'php',
+  py: 'python',
+  pyw: 'python',
+  pyi: 'python',
+  ps1: 'powershell',
+  psm1: 'powershell',
+  psd1: 'powershell',
   json: 'json',
   webmanifest: 'json',
   yaml: 'yaml',
@@ -59,7 +70,7 @@ const EXTENSIONS: Record<string, CodeLanguage> = {
 };
 /** Langages courants non pris en charge : ne pas les prendre pour un autre. */
 const UNSUPPORTED =
-  /\.(?:py|ps1|psm1|psd1|php|sh|bash|bat|cmd|java|c|h|cpp|hpp|cs|go|rs|rb|kt|swift|vue|svelte|astro|toml|ini|lua|pl|r)$/i;
+  /\.(?:sh|bash|bat|cmd|java|c|h|cpp|hpp|cs|go|rs|rb|kt|swift|vue|svelte|astro|toml|ini|lua|pl|r)$/i;
 
 const HTML_TAG =
   /^<(?:html|head|body|title|meta|link|script|style|div|span|p|a|ul|ol|li|h[1-6]|table|thead|tbody|tr|td|th|form|input|button|label|select|textarea|section|article|header|footer|nav|main|aside|img|br|hr|template|figure|video|audio|iframe|details|dialog|strong|em|b|i|pre|code|blockquote)(?=[\s/>])/i;
@@ -68,6 +79,57 @@ const SQL_START =
 
 const STATEMENT_START =
   /^(?:import|export|const|let|var|function|class|async|abstract|declare|interface|enum|namespace|type)(?=[\s{*'"])/;
+
+/** Début qui n'existe qu'en JavaScript ou en TypeScript. */
+const JS_HEAD =
+  /^(?:import\s[^\n]*['"]|import\s*(?:type\s*)?\{|export\s|(?:const|let|var)\s|['"]use strict)/;
+
+/** Langages de script côté serveur : leurs commentaires « # » ressemblent à des titres Markdown, ils sont donc jugés à part. */
+type ScriptLanguage = 'php' | 'python' | 'powershell';
+const SCRIPT_CLUES: [ScriptLanguage, number, RegExp][] = [
+  ['php', 3, /\$\w+(?:->|::)\w+/],
+  ['php', 3, /^\s*\$\w+\s*(?:\[[^\]\n]*\]\s*)?\.?=[^=\n][^\n]*;\s*$/m],
+  [
+    'php',
+    4,
+    /^\s*(?:(?:public|protected|private|static|final|abstract)\s+)+(?:function\s+\w+\s*\(|(?:\??\w+\s+)?\$\w+\s*[;=])/m,
+  ],
+  [
+    'php',
+    4,
+    /\bfunction\s*\w*\s*\([^)\n]*(?:\??\w+\s+)?&?\$\w+[^)\n]*\)\s*(?::\s*\??\w+\s*)?(?:use\s*\(|\{|$)/m,
+  ],
+  ['php', 4, /\bforeach\s*\(\s*\$[^\n]*\bas\s+\$\w+/],
+  ['php', 4, /^\s*(?:namespace\s+[\w\\]+;|use\s+\w+\\[\w\\]+)/m],
+  ['python', 4, /^\s*(?:async\s+)?def\s+\w+\s*\([^\n]*(?:\)\s*(?:->\s*[^\n:]+)?:|$)/m],
+  ['python', 4, /^\s*class\s+\w+\s*(?:\([^)\n]*\))?\s*:/m],
+  ['python', 4, /^\s*from\s+[.\w]+\s+import\s+[\w(*]/m],
+  ['python', 3, /^import\s+\w+(?:\.\w+)*(?:\s+as\s+\w+)?(?:\s*,\s*\w+)*\s*$/m],
+  ['python', 3, /^\s*(?:if|elif|for|while|with|except)\b[^\n{}]*:\s*(?:\w[^\n]*)?$/m],
+  ['python', 2, /^\s*(?:else|try|finally)\s*:\s*$/m],
+  ['python', 2, /^\s*print\(/m],
+  ['python', 2, /\bself\.\w+|\b(?:None|True|False)\b/],
+  [
+    'powershell',
+    4,
+    /(?:^|[\s({|;=&])(?:Get|Set|New|Remove|Add|Import|Export|Write|Read|Start|Stop|Restart|Test|Invoke|Connect|Disconnect|Where|ForEach|Select|Sort|Out|ConvertTo|ConvertFrom|Enable|Disable|Install|Update|Copy|Move|Join|Format|Measure|Clear)-[A-Z]\w+/im,
+  ],
+  ['powershell', 4, /\[[\w.]+(?:\[\])?\]\s*\$\w+/],
+  ['powershell', 3, /\$(?:env:|_\b|PSScriptRoot\b|PSItem\b|true\b[^;]*$|false\b[^;]*$)/im],
+  [
+    'powershell',
+    5,
+    /\s-[ci]?(?:eq|ne|like|notlike|match|notmatch|gt|lt|ge|le|contains|replace|join|split)\s/i,
+  ],
+  ['powershell', 4, /^\s*(?:\$\w+\s*=\s*)?@\{\s*$/m],
+  ['python', 4, /^(?:"""|''')|^__\w+__\s*=/],
+  [
+    'powershell',
+    4,
+    /^\s*(?:function\s+(?:\w+:)?\w+-\w+|\[CmdletBinding\(|param\s*\(|#Requires\s)/im,
+  ],
+  ['powershell', 2, /^\s*\$\w+\s*=[^=\n][^;\n]*$/m],
+];
 
 /** Points donnés par chaque motif présent. */
 const CLUES: [CodeLanguage, number, RegExp][] = [
@@ -165,8 +227,15 @@ export function detectLanguage(source: string, fileName = ''): CodeLanguage | nu
   if (!text) return null;
 
   const shebang = /^#![^\n]*/.exec(text)?.[0];
-  if (shebang) return /\b(?:node|deno|bun)\b/.test(shebang) ? 'js' : null;
-  if (/^<\?(?:php\b|=)/i.test(text)) return null;
+  if (shebang)
+    return /\b(?:node|deno|bun)\b/.test(shebang)
+      ? 'js'
+      : /\bpython/.test(shebang)
+        ? 'python'
+        : /\bpwsh\b/.test(shebang)
+          ? 'powershell'
+          : null;
+  if (/<\?(?:php\b|=)/i.test(text.slice(0, 2000))) return 'php';
   if (/^<\?xml[\s?]/.test(text)) return 'xml';
 
   const markup = text.replace(/^(?:<!--[^]*?-->\s*)+/, '');
@@ -179,16 +248,27 @@ export function detectLanguage(source: string, fileName = ''): CodeLanguage | nu
   const code = withoutHeadComments(text);
   if (SQL_START.test(code)) return 'sql';
 
+  const bare = text.replace(/\/\*[^]*?\*\/|<#[^]*?#>|^\s*(?:\/\/|#(?![A-Za-z]))[^\n]*/gm, ' '); // un commentaire peut parler d'un autre langage
+  const scripts = { php: 0, python: 0, powershell: 0 };
+  for (const [language, points, clue] of SCRIPT_CLUES)
+    if (clue.test(bare)) scripts[language] += points;
+  const [script, points] = (Object.entries(scripts) as [ScriptLanguage, number][]).reduce((a, b) =>
+    b[1] > a[1] ? b : a,
+  );
+  const quoted = /^```/m.test(text) || /^---\s*\n/.test(text); // Markdown qui cite du code, ou YAML
+
   // En-tête YAML puis du texte : Markdown
   const front = /^---\s*\n[^]*?\n---\s*(?:\n|$)/.exec(text)?.[0];
   if (front) {
     const body = text.slice(front.length).trim();
     if (/^#{1,6} \S/m.test(body) || (body && !looksLikeYaml(body))) return 'markdown';
   }
+  // Un module JavaScript, ou un YAML dont les valeurs sont des commandes, cite parfois ces langages
+  const quotes = JS_HEAD.test(code) || (script !== 'python' && looksLikeYaml(text));
+  if (points >= 4 && !quoted && !quotes) return script;
   const statement = STATEMENT_START.test(code);
   if (!statement && looksLikeYaml(text)) return 'yaml';
 
-  const bare = text.replace(/\/\*[^]*?\*\/|^\s*\/\/[^\n]*/gm, ' '); // un commentaire peut parler d'un autre langage
   const score = new Map<CodeLanguage, number>();
   for (const [language, points, clue] of CLUES)
     if (clue.test(language === 'markdown' ? text : bare))
@@ -196,15 +276,15 @@ export function detectLanguage(source: string, fileName = ''): CodeLanguage | nu
   // Une instruction en tête l'emporte sur les accolades, qui ressemblent à celles d'une règle CSS
   if (statement) score.set('js', (score.get('js') ?? 0) + 6);
   const of = (language: CodeLanguage) => score.get(language) ?? 0;
-  const script = of('js') + of('ts');
+  const web = of('js') + of('ts');
   const style = of('css') + of('scss') + of('less');
   // Un document Markdown peut citer du code : ses titres et ses blocs priment
-  if (of('markdown') >= 4 && (of('markdown') >= 7 || (script < 6 && style < 6))) return 'markdown';
-  if (style >= 5 && style > script) {
+  if (of('markdown') >= 4 && (of('markdown') >= 7 || (web < 6 && style < 6))) return 'markdown';
+  if (style >= 5 && style > web) {
     if (of('scss')) return 'scss';
     return of('less') ? 'less' : 'css';
   }
-  if (script >= 3) return of('ts') ? 'ts' : 'js';
+  if (web >= 3) return of('ts') ? 'ts' : 'js';
   return of('markdown') >= 3 ? 'markdown' : null;
 }
 
