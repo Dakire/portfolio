@@ -1,6 +1,6 @@
 # ADR 0004 : portail Symfony 7.4 LTS sur SQLite
 
-**Statut** : accepté (2026-10-08) ; implémentation en phase 6.
+**Statut** : accepté (2026-10-08), base remplacée par l'[ADR 0019](0019-portail-mysql.md) ; implémentation en phase 6.
 
 **Mise à jour (2026-11-24).** Le banc d'essai devient l'espace client réel de la boutique (ADR 0017) : comptes clients, double authentification (scheb/2fa), licences et notifications Paddle ; voir docs/portail.md.
 

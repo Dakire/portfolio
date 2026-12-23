@@ -6,6 +6,7 @@
 - Sous-menu Outils : 14 liens au lieu de 22 (six catégories, six accès directs, tous les outils, terminal). Le terminal quitte la barre et entre dans le pied de page.
 - Clavier : les sous-menus s'ouvrent par un bouton ; Tab ne traverse plus toute la liste des outils.
 - Espace client : gestion des utilisateurs (`/espace/admin/utilisateurs`), invitation par e-mail, désactivation et réactivation ([docs/portail.md](docs/portail.md)).
+- Espace client prêt pour MySQL ([ADR 0019](docs/adr/0019-portail-mysql.md)) : bascule depuis `/espace/admin/maintenance`, avec copie comparée ligne à ligne. **Reste à faire par Guillaume** : bloc `mysql` dans `private/portal.php`, puis le bouton.
 
 ## 22 décembre 2026 : lisibilité et navigation sur toutes les pages
 

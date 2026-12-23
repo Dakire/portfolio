@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Grichard\Portal\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\DBAL\Exception as DbalException;
+use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\Persistence\ManagerRegistry;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Entity\UserToken;
@@ -22,7 +22,8 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
     /**
-     * Nombre d'utilisateurs ; 0 aussi tant que la base n'est pas initialisée (table absente).
+     * Nombre d'utilisateurs ; 0 aussi tant que la base n'est pas initialisée (table absente ; une
+     * panne de la base, elle, remonte : elle ne doit jamais passer pour une première installation).
      *
      * @phpstan-impure
      */
@@ -30,7 +31,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         try {
             return $this->count([]);
-        } catch (DbalException) {
+        } catch (TableNotFoundException) {
             return 0;
         }
     }

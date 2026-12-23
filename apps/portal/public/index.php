@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 // Contrôleur frontal de l'espace client.
 // Hébergement : www/espace/index.php ; le code est dans app/portal/ et la configuration dans private/portal.php (voisins de www/).
-// Développement : apps/portal/public/index.php, avec APP_ENV, APP_SECRET et PORTAL_DB dans l'environnement.
+// Développement : apps/portal/public/index.php, avec APP_ENV, APP_SECRET et PORTAL_DATABASE_URL dans l'environnement.
 
 use Grichard\Portal\Kernel;
+use Grichard\Portal\Setup\DatabaseSettings;
 use Symfony\Component\HttpFoundation\Request;
 
 ini_set('display_errors', '0');
@@ -23,13 +24,17 @@ $project = null !== $hosted ? $hosted . '/app/portal' : dirname(__DIR__);
 require $project . '/vendor/autoload.php';
 
 if (null !== $hosted) {
+    ini_set('log_errors', '1');
+    ini_set('error_log', $hosted . '/private/portal-php-errors.log');
     /** @var array<string, mixed> $settings */
     $settings = is_file($hosted . '/private/portal.php') ? (array) require $hosted . '/private/portal.php' : [];
+    $mysqlUrl = DatabaseSettings::mysqlUrl($settings['mysql'] ?? null);
     $env = [
         'APP_ENV' => 'prod',
         'APP_DEBUG' => '0',
         'APP_SECRET' => $settings['app_secret'] ?? '',
-        'PORTAL_DB' => $hosted . '/private/portal.sqlite',
+        'PORTAL_DATABASE_URL' => DatabaseSettings::activeUrl($hosted . '/private/portal.sqlite', $mysqlUrl, $hosted . '/private/portal'),
+        'PORTAL_MYSQL_URL' => $mysqlUrl,
         'PORTAL_VAR_DIR' => $hosted . '/private/portal',
         'PORTAL_SETUP_TOKEN' => $settings['setup_token'] ?? '',
         'PORTAL_TRUSTED_PROXIES' => $settings['trusted_proxies'] ?? '',
@@ -43,8 +48,6 @@ if (null !== $hosted) {
     foreach ($env as $name => $value) {
         $_SERVER[$name] = $_ENV[$name] = is_string($value) ? $value : '';
     }
-    ini_set('log_errors', '1');
-    ini_set('error_log', $hosted . '/private/portal-php-errors.log');
 }
 
 // Derrière le proxy de l'hébergeur, HTTPS est signalé par un en-tête : sans cela le cookie de session ne serait pas « Secure ».

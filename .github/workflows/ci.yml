@@ -118,6 +118,21 @@ jobs:
     name: Portail Symfony 7.4 - style, analyse statique, tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Base jetable, vidée à chaque test : même version que l'hébergement (les identifiants ne servent qu'ici)
+    services:
+      mysql:
+        image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+        env:
+          MYSQL_DATABASE: espace
+          MYSQL_USER: test
+          MYSQL_PASSWORD: jetable
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -utest -pjetable" --health-interval 5s --health-timeout 5s
+          --health-retries 30
+    env:
+      PORTAL_TEST_MYSQL: pdo-mysql://test:jetable@127.0.0.1:3306/espace?serverVersion=8.4.0&charset=utf8mb4
     defaults:
       run:
         working-directory: apps/portal
@@ -126,14 +141,19 @@ jobs:
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
-          extensions: pdo_sqlite, intl, mbstring
+          extensions: pdo_sqlite, pdo_mysql, intl, mbstring
           tools: composer:v2
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: composer audit
       - run: vendor/bin/php-cs-fixer fix --dry-run --diff
       - run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
-      - run: vendor/bin/phpunit
+      - name: Tests sur SQLite (et bascule vers MySQL)
+        run: vendor/bin/phpunit
+      - name: Tests sur MySQL
+        run: vendor/bin/phpunit
+        env:
+          PORTAL_TEST_ENGINE: mysql
 
   secrets:
     name: Recherche de secrets (historique complet)

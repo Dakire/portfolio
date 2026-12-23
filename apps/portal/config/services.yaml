@@ -1,5 +1,7 @@
 parameters:
-  env(PORTAL_DB): '%kernel.project_dir%/var/portal.sqlite'
+  env(PORTAL_DATABASE_URL): 'pdo-sqlite:///%kernel.project_dir%/var/portal.sqlite'
+  # Base MySQL renseignée dans private/portal.php mais pas forcément encore utilisée (voir Setup\DatabaseSettings)
+  env(PORTAL_MYSQL_URL): ''
   env(PORTAL_VAR_DIR): '%kernel.project_dir%/var'
   env(PORTAL_SETUP_TOKEN): ''
   # Développement et tests : aucun e-mail n'est envoyé (les tests lisent ceux qui l'auraient été)
@@ -27,6 +29,12 @@ services:
       - '../src/Kernel.php'
       - '../src/Catalog/Product.php'
       - '../src/Catalog/Stage.php'
+      - '../src/Setup/SwitchRefused.php'
+      - '../src/Setup/PortalMigration.php'
+
+  Grichard\Portal\Setup\MySqlSwitch:
+    arguments:
+      $source: '@doctrine.dbal.default_connection'
 
   Grichard\Portal\Setup\SetupToken:
     arguments:

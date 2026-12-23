@@ -1,6 +1,6 @@
 # Espace client (`apps/portal`)
 
-Espace client de la boutique ([ADR 0004](adr/0004-portail-symfony-sqlite.md), [ADR 0017](adr/0017-boutique-merchant-of-record.md)) : Symfony 7.4 LTS, SQLite, servi sous `https://grichard.eu/espace/`. Comptes clients ouverts à l'inscription (lot 2 de [boutique.md](boutique.md)) ; aucun achat possible avant l'ouverture.
+Espace client de la boutique ([ADR 0004](adr/0004-portail-symfony-sqlite.md), [ADR 0017](adr/0017-boutique-merchant-of-record.md)) : Symfony 7.4 LTS, SQLite ou MySQL 8.4 ([ADR 0019](adr/0019-portail-mysql.md)), servi sous `https://grichard.eu/espace/`. Comptes clients ouverts à l'inscription (lot 2 de [boutique.md](boutique.md)) ; aucun achat possible avant l'ouverture.
 
 ## Ce qui est en place
 
@@ -69,6 +69,29 @@ Générer les valeurs : `php -r "echo bin2hex(random_bytes(32));"`. Une fois l'i
 
 Ouvrir `/espace/admin/maintenance` et appliquer les migrations en attente : tant qu'elles ne le sont pas, les pages qui utilisent les nouvelles tables répondent en erreur.
 
+### Passer à MySQL
+
+Voir l'[ADR 0019](adr/0019-portail-mysql.md). À faire une fois, après la livraison qui contient la page de bascule :
+
+1. Par FTP, copier `private/portal.sqlite` sur son ordinateur (sauvegarde), puis ajouter dans le tableau de `private/portal.php` :
+
+   ```php
+       'mysql' => [
+           'host' => 'NOM_DU_SERVEUR.mysql.db',
+           'name' => 'NOM_DE_LA_BASE',
+           'password' => 'MOT_DE_PASSE',
+           // 'user' => '…', // seulement s'il diffère du nom de la base
+       ],
+   ```
+
+2. Ouvrir `/espace/admin/maintenance` : la page dit si la base répond, ou ce qui ne va pas. L'espace client utilise encore SQLite.
+3. **Copier les données et passer à MySQL.** Au moindre écart, rien ne change et la raison s'affiche.
+4. Vérifier que « Moteur » indique MySQL, puis `/admin/utilisateurs` et `/admin/licences`.
+
+Revenir à SQLite : supprimer `private/portal/base-mysql` par FTP. Ce qui a été enregistré depuis la bascule reste dans MySQL et n'apparaît plus. Pour refaire la bascule ensuite, vider d'abord la base MySQL (phpMyAdmin).
+
+Sauvegarde : exporter la base depuis l'espace client OVH ou phpMyAdmin. Le fichier `private/portal.sqlite` n'est plus à jour après la bascule ; le garder quelques semaines, puis le supprimer : il contient des données personnelles.
+
 ### Délivrabilité des e-mails
 
 Le domaine publie `v=spf1 include:mx.ovh.com -all` et un DMARC en `p=reject` : un e-mail du portail doit être aligné, sinon il est rejeté. Après la première livraison, créer un compte de test avec une adresse personnelle et lire les en-têtes du message reçu (`spf=pass`, `dmarc=pass`). En cas d'échec, passer par une boîte OVH du domaine avec `mailer_dsn` en SMTP (ci-dessus).
@@ -87,6 +110,8 @@ composer stan          # PHPStan niveau 8 (+ extensions Symfony et Doctrine)
 composer cs            # php-cs-fixer (PER-CS)
 APP_ENV=dev APP_SECRET=dev PORTAL_SETUP_TOKEN=un-jeton-de-developpement-24car php -S 127.0.0.1:8000 -t public public/index.php
 ```
+
+Tests sur MySQL : `PORTAL_TEST_MYSQL` donne l'adresse d'une base **jetable** (vidée à chaque test) et active les tests de bascule ; `PORTAL_TEST_ENGINE=mysql` fait tourner toute la suite dessus. La CI lance les deux.
 
 Le cache de production est propre à chaque livraison (`BUILD_ID` = SHA du commit) : après un déploiement, l'ancien cache n'est jamais servi. Les anciens dossiers de `private/portal/cache/` peuvent être supprimés par FTP.
 

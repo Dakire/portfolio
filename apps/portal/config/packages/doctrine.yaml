@@ -1,7 +1,10 @@
 doctrine:
   dbal:
-    driver: pdo_sqlite
-    path: '%env(PORTAL_DB)%'
+    # SQLite, ou MySQL après la bascule faite dans /admin/maintenance (Setup\DatabaseSettings, Setup\MySqlSwitch)
+    url: '%env(PORTAL_DATABASE_URL)%'
+    default_table_options:
+      charset: utf8mb4
+      collation: utf8mb4_bin
   orm:
     enable_native_lazy_objects: true
     naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware

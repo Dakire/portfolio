@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Grichard\Portal\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
-use Doctrine\Migrations\AbstractMigration;
+use Grichard\Portal\Setup\PortalMigration;
 
-final class Version20261223000000 extends AbstractMigration
+final class Version20261223000000 extends PortalMigration
 {
     public function getDescription(): string
     {

@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace Grichard\Portal\Tests;
 
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Tools\DsnParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Entity\User;
+use Grichard\Portal\Setup\DatabaseSettings;
 use Grichard\Portal\Setup\MigrationRunner;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -25,10 +29,32 @@ abstract class PortalTestCase extends WebTestCase
         if (!is_dir(\dirname($db))) {
             mkdir(\dirname($db), 0o777, true);
         }
+        $marker = (string) $_SERVER['PORTAL_VAR_DIR'] . '/' . DatabaseSettings::SWITCH_FILE;
+        if (is_file($marker)) {
+            unlink($marker);
+        }
+        if (DatabaseSettings::isMysql((string) $_SERVER['PORTAL_DATABASE_URL'])) {
+            $this->emptyMySql();
+        }
         // Les compteurs de limitation vivent dans var/test/pools : on les repart de zéro aussi.
         $pools = (string) $_SERVER['PORTAL_VAR_DIR'] . '/pools';
         if (is_dir($pools)) {
             $this->removeTree($pools);
+        }
+    }
+
+    protected function mysql(): Connection
+    {
+        return DriverManager::getConnection(new DsnParser()->parse((string) $_SERVER['PORTAL_MYSQL_URL']));
+    }
+
+    protected function emptyMySql(): void
+    {
+        $mysql = $this->mysql();
+        $mysql->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
+        foreach ($mysql->fetchFirstColumn('SHOW TABLES') as $table) {
+            \assert(\is_string($table));
+            $mysql->executeStatement('DROP TABLE ' . $mysql->quoteSingleIdentifier($table));
         }
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Grichard\Portal\Setup;
 
+use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -23,8 +24,7 @@ final readonly class AutoMigrateListener
         private MigrationRunner $migrations,
         #[Autowire('%kernel.cache_dir%')]
         private string $cacheDir,
-        #[Autowire('%env(PORTAL_DB)%')]
-        private string $database,
+        private Connection $connection,
         #[Autowire('%portal.auto_migrate%')]
         private bool $enabled,
         #[Autowire(service: 'monolog.logger.portal')]
@@ -35,7 +35,7 @@ final readonly class AutoMigrateListener
     public function onRequest(RequestEvent $event): void
     {
         $marker = $this->cacheDir . '/migrations-ok';
-        if (!$this->enabled || !$event->isMainRequest() || is_file($marker) || !is_file($this->database)) {
+        if (!$this->enabled || !$event->isMainRequest() || is_file($marker) || !$this->isInstalled()) {
             return;
         }
         $lock = fopen($this->cacheDir . '/migrations.lock', 'c');
@@ -58,5 +58,13 @@ final readonly class AutoMigrateListener
             flock($lock, \LOCK_UN);
             fclose($lock);
         }
+    }
+
+    /** SQLite : le fichier existe. MySQL : toujours, on n'y passe qu'après l'installation. */
+    private function isInstalled(): bool
+    {
+        $path = $this->connection->getParams()['path'] ?? null;
+
+        return !\is_string($path) || is_file($path);
     }
 }
