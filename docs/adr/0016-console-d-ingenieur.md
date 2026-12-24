@@ -1,10 +1,10 @@
 # ADR 0016 : « console d'ingénieur », thème sombre sobre
 
-**Statut** : accepté (21 novembre 2026). Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent).
+**Statut** : accepté (21 novembre 2026). Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent). Révisé le 24 décembre 2026 : le curseur du site est conservé.
 
 ## Contexte
 
-Guillaume veut une identité sobre, premium, à personnalité technique : base sombre minimaliste (inspirée d'Astro Developer Theme, sans reprise de code, licence introuvable), structure d'Astrofy (idées seulement) et touche terminal dosée. Le « carnet » (feuille, marge, tampons, curseur) est abandonné.
+Guillaume veut une identité sobre, premium, à personnalité technique : base sombre minimaliste (inspirée d'Astro Developer Theme, sans reprise de code, licence introuvable), structure d'Astrofy (idées seulement) et touche terminal dosée. Le « carnet » (feuille, marge, tampons) est abandonné ; son curseur est conservé.
 
 ## Décisions
 
@@ -13,7 +13,8 @@ Guillaume veut une identité sobre, premium, à personnalité technique : base s
 - **Polices** : Geist (variable) et IBM Plex Mono, auto-hébergées (OFL). Newsreader retirée.
 - **Formes** : rayons 6 / 10 / 14 px, filets 1 px, aucune ombre sauf palette et modales. Liens soulignés d'un trait fin violet (plus d'ondulation). `.stamp` devient un badge en pilule.
 - **Mouvement** : 120 / 200 / 320 ms, neutralisé par `prefers-reduced-motion`.
-- **À retirer aux lots suivants** : curseur Windows (`cursor.css`), marge/perforations (fait en CSS au lot 1, balisage au lot 2), bandeau d'en-tête « carnet », références `GR-Rxx`.
+- **Curseur conservé** (`packages/ui/src/cursor.css`, issu de l'ADR 0014) : flèche et main classiques de Windows en violet du site, actif par défaut avec un pointeur fin, désactivable dans le pied de page ou par `cursor off` dans le terminal. Ses images sont la seule exception à la règle des jetons de couleur : une image de curseur ne peut pas lire `var()`.
+- **À retirer aux lots suivants** : marge/perforations (fait en CSS au lot 1, balisage au lot 2), bandeau d'en-tête « carnet », références `GR-Rxx`.
 - Interdits : dégradés omniprésents, halos, glassmorphism, néon, violet/cyan.
 
 ## Recherche globale : Pagefind
