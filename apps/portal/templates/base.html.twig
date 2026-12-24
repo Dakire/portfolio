@@ -8,7 +8,7 @@
     <title>{% block title %}Espace client{% endblock %} | grichard.eu</title>
     {# Thème et curseur choisis sur grichard.eu, posés avant le premier rendu (fichier externe : la CSP refuse tout script en ligne) #}
     <script src="{{ app.request.basePath }}/prefs.js"></script>
-    <link rel="preload" href="{{ app.request.basePath }}/ui/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ app.request.basePath }}/ui/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
     {# Design system du site (packages/ui, copie générée), puis la mise en page propre à l'espace #}
     <link rel="stylesheet" href="{{ app.request.basePath }}/ui/ui.css">
     <link rel="stylesheet" href="{{ app.request.basePath }}/portal.css">
@@ -18,7 +18,7 @@
     <div class="sheet">
       <header class="portal-bar">
         <div class="portal-bar-in">
-          <a class="portal-brand" href="/">Guillaume Richard <span class="portal-brand-sub">/ espace client</span></a>
+          <a class="portal-brand" href="{{ path('app_home') }}">Guillaume Richard <span class="portal-brand-sub">espace client</span></a>
           {% if is_granted('ROLE_USER') %}
             {% set route = app.request.attributes.get('_route') %}
             <nav class="portal-nav" aria-label="Navigation de l'espace client">
@@ -27,7 +27,7 @@
               <a href="{{ path('app_licences') }}"{% if route starts with 'app_licence' %} aria-current="page"{% endif %}>Licences</a>
               <a href="{{ path('app_account') }}"{% if route starts with 'app_account' %} aria-current="page"{% endif %}>Compte</a>
               {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('app_admin') }}"{% if route starts with 'app_admin' %} aria-current="page"{% endif %}>Administration</a>{% endif %}
-              <a href="{{ path('app_logout') }}">Déconnexion</a>
+              <a class="portal-logout" href="{{ path('app_logout') }}">Déconnexion</a>
             </nav>
           {% endif %}
         </div>
@@ -38,7 +38,11 @@
         {% block body %}{% endblock %}
       </main>
       <footer class="portal-foot">
-        <p><a href="/">grichard.eu</a> · espace privé, non indexé</p>
+        <ul class="portal-foot-in" role="list">
+          <li><a href="/">Retour à grichard.eu</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+        </ul>
       </footer>
     </div>
   </body>

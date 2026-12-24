@@ -2,16 +2,26 @@
 {% block title %}Accueil{% endblock %}
 {% block body %}
   <div class="portal-head">
-    <p class="rule-label">espace client</p>
     <h1>Bonjour</h1>
   </div>
-  <section class="stack" aria-labelledby="compte">
-    <div class="rubric"><h2 id="compte">Votre compte</h2></div>
-    <dl class="kv">
-      <dt>Compte</dt><dd>{{ user.email }}</dd>
-      <dt>Rôles</dt><dd>{{ user.roles|join(', ') }}</dd>
-      <dt>Dernière connexion</dt><dd>{{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y H:i') : 'première connexion' }}</dd>
-    </dl>
-  </section>
-  <p class="portal-lede">Les commandes, licences et téléchargements arriveront ici à l'ouverture de la <a href="{{ path('app_shop') }}">boutique</a>.</p>
+  <ul class="ledger-list" role="list">
+    <li><a class="ledger-row portal-door" href="{{ path('app_licences') }}">
+      <span class="ledger-title">Licences</span><span class="portal-door-text">Vos clés et vos téléchargements, à retrouver à tout moment.</span>
+    </a></li>
+    <li><a class="ledger-row portal-door" href="{{ path('app_shop') }}">
+      <span class="ledger-title">Boutique</span><span class="portal-door-text">Les logiciels proposés, leurs conditions et leur disponibilité.</span>
+    </a></li>
+    <li><a class="ledger-row portal-door" href="{{ path('app_account') }}">
+      <span class="ledger-title">Compte et sécurité</span><span class="portal-door-text">Mot de passe, double authentification, export ou suppression de vos données.</span>
+    </a></li>
+    {% if is_granted('ROLE_ADMIN') %}
+      <li><a class="ledger-row portal-door" href="{{ path('app_admin') }}">
+        <span class="ledger-title">Administration</span><span class="portal-door-text">Comptes, licences, journal de sécurité et maintenance.</span>
+      </a></li>
+    {% endif %}
+  </ul>
+  <dl class="kv">
+    <dt>Connecté en tant que</dt><dd>{{ user.email }}</dd>
+    <dt>Dernière connexion</dt><dd>{{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y H:i') : 'première connexion' }}</dd>
+  </dl>
 {% endblock %}
