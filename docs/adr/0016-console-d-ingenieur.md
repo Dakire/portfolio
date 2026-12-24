@@ -1,6 +1,6 @@
 # ADR 0016 : « console d'ingénieur », sobre et technique
 
-**Statut** : accepté (21 novembre 2026). Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent). Révisé le 24 décembre 2026 : thème clair par défaut (depuis le 22 novembre), curseur du site et références `GR-Rxx` conservés.
+**Statut** : remplacé par l'[ADR 0020](0020-baie-de-brassage.md) pour l'apparence le 24 décembre 2026 ; la recherche globale (Pagefind) reste en vigueur. Accepté le 21 novembre 2026. Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent). Révisé le 24 décembre 2026 : thème clair par défaut (depuis le 22 novembre), curseur du site et références `GR-Rxx` conservés.
 
 ## Contexte
 

@@ -1,5 +1,15 @@
 # PROGRESS
 
+## 24 décembre 2026 : nouvelle direction artistique, « la baie de brassage »
+
+Décision et règles : [ADR 0020](docs/adr/0020-baie-de-brassage.md).
+
+- Accueil refait autour d'une baie de brassage : cinq domaines reliés par des câbles aux réalisations. Une couleur par domaine, reprise dans tout le site.
+- Archivo remplace Geist ; un seul bord gauche ; numéros, tickets, sur-titres et filets épais décoratifs retirés.
+- Blog en lignes compactes (12 700 → 8 500 px de haut à 1440 px) ; Outils : catégories juste sous la recherche ; téléphone : en-tête sur une ligne.
+- Espace client : même apparence, pages simples en carte centrée. **Reste à livrer** (workflow `Déploiement`, cible portail).
+- Partage et SEO : images de partage refaites, dont `/og-image.png` qui datait d'un ancien thème ; titre de la page Blog explicite ; fil d'Ariane structuré sur l'index du blog ; domaines d'expertise en anglais sur les pages anglaises.
+
 ## 23 décembre 2026 : menu allégé
 
 - Cinq entrées au lieu de huit : Profil (À propos, Parcours, Compétences), Réalisations, Blog, Outils, Cheatsheets.
@@ -69,7 +79,7 @@ Vérifications à chaque étape : `pnpm verify` (e2e et axe dans les deux thème
 ### Livré depuis
 
 - Portail avec les lots 2 et 3 : en ligne depuis le 23 décembre 2026 (inscription ouverte, mot de passe oublié, double authentification, licences, API des produits). `/espace/api/licence/cle-publique` répond 503 tant que `licence_key` n'est pas renseignée.
-- Portail, écrit le 24 décembre 2026, **pas encore livré** (workflow `Déploiement`, cible portail) : rôle administrateur, verrouillage après 10 essais faux, journal d'audit ([docs/portail.md](docs/portail.md)).
+- Portail, livré le 24 décembre 2026 : rôle administrateur, verrouillage après 10 essais faux, journal d'audit ([docs/portail.md](docs/portail.md)).
 
 ### Reste à faire
 
