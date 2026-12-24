@@ -8,13 +8,13 @@ use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Account\AccountMailer;
 use Grichard\Portal\Account\PasswordPolicy;
 use Grichard\Portal\Account\TokenService;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\UserToken;
 use Grichard\Portal\Repository\LicenceRepository;
 use Grichard\Portal\Repository\UserRepository;
 use Grichard\Portal\Repository\UserTokenRepository;
-use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -69,8 +69,7 @@ final class PasswordController extends AbstractController
         UserPasswordHasherInterface $hasher,
         AccountMailer $mailer,
         LicenceRepository $licences,
-        #[Autowire(service: 'monolog.logger.portal')]
-        LoggerInterface $logger,
+        AuditLog $audit,
     ): Response {
         $invited = UserToken::INVITE === $purpose;
         $user = $tokens->peek($token, $purpose);
@@ -87,13 +86,14 @@ final class PasswordController extends AbstractController
             if (null === $error && null !== ($user = $tokens->consume($token, $purpose))) {
                 $user->setPassword($hasher->hashPassword($user, $password));
                 $user->markVerified(); // le lien prouve l'accès à la boîte
+                $user->unlock();
                 $userTokens->deleteAllFor($user);
                 $entityManager->flush();
                 $licences->attachPending($user);
                 if (!$invited) {
                     $mailer->passwordChanged($user);
                 }
-                $logger->info($invited ? 'invitation acceptée' : 'mot de passe réinitialisé', ['user' => $user->getId()]);
+                $audit->record($invited ? AuditAction::InvitationAccepted : AuditAction::PasswordReset, $user->getId());
                 $this->addFlash('success', $invited ? 'Compte activé. Vous pouvez vous connecter.' : 'Mot de passe modifié. Vous pouvez vous connecter.');
 
                 return $this->redirectToRoute('app_login');

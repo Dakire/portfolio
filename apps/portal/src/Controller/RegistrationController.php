@@ -8,13 +8,13 @@ use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Account\AccountMailer;
 use Grichard\Portal\Account\PasswordPolicy;
 use Grichard\Portal\Account\TokenService;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Entity\UserToken;
 use Grichard\Portal\Repository\LicenceRepository;
 use Grichard\Portal\Repository\UserRepository;
-use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -32,8 +32,7 @@ final class RegistrationController extends AbstractController
     public function __construct(
         private readonly TokenService $tokens,
         private readonly AccountMailer $mailer,
-        #[Autowire(service: 'monolog.logger.portal')]
-        private readonly LoggerInterface $logger,
+        private readonly AuditLog $audit,
     ) {}
 
     #[Route('/inscription', name: 'app_register', methods: ['GET', 'POST'])]
@@ -81,7 +80,7 @@ final class RegistrationController extends AbstractController
                         $entityManager->persist($user);
                         $entityManager->flush();
                         $this->sendVerification($user);
-                        $this->logger->info('inscription', ['user' => $user->getId()]);
+                        $this->audit->record(AuditAction::Registered, $user->getId());
                     }
                 }
 
@@ -116,7 +115,7 @@ final class RegistrationController extends AbstractController
         $user->markVerified();
         $entityManager->flush();
         $licences->attachPending($user); // achats faits avant l'inscription, avec la même adresse
-        $this->logger->info('adresse vérifiée', ['user' => $user->getId()]);
+        $this->audit->record(AuditAction::EmailVerified, $user->getId());
         $this->addFlash('success', 'Adresse confirmée. Vous pouvez vous connecter.');
 
         return $this->redirectToRoute('app_login');

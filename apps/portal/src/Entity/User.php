@@ -41,6 +41,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $disabledAt = null;
 
+    /** Essais faux depuis la dernière connexion réussie, et fin du verrou qui en découle (Security\AccountLock). */
+    #[ORM\Column(options: ['default' => 0])]
+    private int $failedLogins = 0;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $lockedUntil = null;
+
     /** Secret TOTP (base32) ; null : double authentification désactivée. */
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $totpSecret = null;
@@ -109,6 +116,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public function recordLogin(): void
     {
         $this->lastLoginAt = new \DateTimeImmutable();
+        $this->unlock();
     }
 
     public function isVerified(): bool
@@ -139,6 +147,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public function enable(): void
     {
         $this->disabledAt = null;
+    }
+
+    public function getLockedUntil(): ?\DateTimeImmutable
+    {
+        return $this->lockedUntil;
+    }
+
+    public function isLocked(): bool
+    {
+        return null !== $this->lockedUntil && $this->lockedUntil > new \DateTimeImmutable();
+    }
+
+    public function unlock(): void
+    {
+        $this->failedLogins = 0;
+        $this->lockedUntil = null;
     }
 
     public function isAdmin(): bool

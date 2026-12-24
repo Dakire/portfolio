@@ -6,6 +6,8 @@ namespace Grichard\Portal\Tests;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Account\TokenService;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\Licence;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Entity\UserToken;
@@ -49,6 +51,7 @@ final class MySqlSwitchTest extends PortalTestCase
         $em->remove($gone);
         $em->flush();
         $this->service(TokenService::class)->issue($customer, UserToken::RESET);
+        $this->service(AuditLog::class)->record(AuditAction::Login, $customer->getId());
 
         $client->loginUser($admin);
         $client->request('GET', '/admin/maintenance');
@@ -56,11 +59,11 @@ final class MySqlSwitchTest extends PortalTestCase
         $client->submitForm('Copier les données et passer à MySQL');
         self::assertResponseRedirects('/admin/maintenance');
         $client->followRedirect();
-        self::assertSelectorTextContains('[role=status]', 'Lignes copiées et comparées : 7');
+        self::assertSelectorTextContains('[role=status]', 'Lignes copiées et comparées : 8');
         self::assertFileExists($this->marker());
 
         $mysql = $this->mysql();
-        self::assertEquals([3, 2, 1, 1], array_map(static fn(string $t): mixed => $mysql->fetchOne('SELECT COUNT(*) FROM ' . $t), ['app_user', 'licence', 'user_token', 'webhook_event']));
+        self::assertEquals([3, 2, 1, 1, 1], array_map(static fn(string $t): mixed => $mysql->fetchOne('SELECT COUNT(*) FROM ' . $t), ['app_user', 'licence', 'user_token', 'webhook_event', 'audit_event']));
         self::assertSame($customer->getPassword(), $mysql->fetchOne('SELECT password FROM app_user WHERE email = ?', ['josé@example.org']));
         self::assertEquals($customer->getId(), $mysql->fetchOne('SELECT user_id FROM licence WHERE email = ?', ['josé@example.org']));
 

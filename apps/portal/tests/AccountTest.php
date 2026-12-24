@@ -135,7 +135,7 @@ final class AccountTest extends PortalTestCase
         $client->request('GET', '/2fa');
         $client->submitForm('Valider', ['_auth_code' => '999999']);
         $this->followAll($client);
-        self::assertSelectorTextContains('[role=alert]', 'Ce code n\'est pas valable');
+        self::assertSelectorTextContains('[role=alert]', 'Code incorrect');
 
         // Un code de secours, saisi sans tiret et en capitales, fonctionne une fois
         // (retour vers la page demandée avant le code : /compte)

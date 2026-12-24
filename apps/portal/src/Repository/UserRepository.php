@@ -47,6 +47,20 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->findBy([], ['createdAt' => 'DESC', 'id' => 'DESC'], $size, ($page - 1) * $size);
     }
 
+    /**
+     * @param list<int> $ids
+     * @return array<int, string> adresse par identifiant ; les comptes supprimés n'y sont pas
+     */
+    public function emailsById(array $ids): array
+    {
+        $emails = [];
+        foreach ($this->findBy(['id' => $ids]) as $user) {
+            $emails[(int) $user->getId()] = $user->getEmail();
+        }
+
+        return $emails;
+    }
+
     /** Administrateurs qui peuvent se connecter : il doit toujours en rester un. */
     public function countActiveAdmins(): int
     {
@@ -73,6 +87,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         foreach ($stale as $user) {
             \assert($user instanceof User);
             $em->getConnection()->executeStatement('DELETE FROM user_token WHERE user_id = ?', [$user->getId()]);
+            $em->getConnection()->executeStatement('DELETE FROM audit_event WHERE subject_id = ? AND actor_id IS NULL', [$user->getId()]);
             $em->remove($user);
         }
         $em->flush();

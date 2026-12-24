@@ -11,7 +11,7 @@
     {% if authenticationError %}
       <div class="alert alert-danger" role="alert">
         <p class="alert-title">Code refusé</p>
-        <p>Ce code n'est pas valable. Vérifiez l'heure de votre téléphone, ou utilisez un code de secours.</p>
+        <p>Code incorrect, ou trop d'essais récents. Vérifiez l'heure de votre téléphone, ou utilisez un code de secours.</p>
       </div>
     {% endif %}
     <form method="post" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" class="portal-form">

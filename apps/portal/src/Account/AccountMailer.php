@@ -54,6 +54,11 @@ final readonly class AccountMailer
         $this->send($user, 'Votre mot de passe a été modifié', 'email/password_changed.txt.twig', []);
     }
 
+    public function accountLocked(User $user): void
+    {
+        $this->send($user, 'Connexion bloquée pendant une heure', 'email/account_locked.txt.twig', []);
+    }
+
     /** @param array<string, mixed> $context */
     private function send(User $user, string $subject, string $template, array $context): void
     {

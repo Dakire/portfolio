@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Grichard\Portal\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\UserRepository;
 use Grichard\Portal\Setup\MigrationRunner;
@@ -39,6 +41,7 @@ final class SetupController extends AbstractController
         RateLimiterFactory $setupLimiter,
         #[Autowire(service: 'monolog.logger.portal')]
         LoggerInterface $logger,
+        AuditLog $audit,
     ): Response {
         if (!$token->isConfigured() || $users->countAll() > 0) {
             throw $this->createNotFoundException();
@@ -75,7 +78,7 @@ final class SetupController extends AbstractController
                 $admin->markVerified(); // l'administrateur a prouvé son accès au serveur (jeton d'installation)
                 $entityManager->persist($admin);
                 $entityManager->flush();
-                $logger->info('installation : administrateur créé', ['id' => $admin->getId()]);
+                $audit->record(AuditAction::Installed, $admin->getId());
                 $this->addFlash('success', 'Installation terminée. Vous pouvez vous connecter.');
 
                 return new RedirectResponse($this->generateUrl('app_login'));

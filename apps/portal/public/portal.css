@@ -91,6 +91,14 @@
   justify-self: start;
 }
 
+/* Formulaire ou alerte après une liste clé : valeur, dans une page étroite */
+.portal-narrow > .kv + * {
+  margin-top: var(--space-6);
+}
+.portal-narrow > .alert + .portal-form {
+  margin-top: var(--space-5);
+}
+
 /* Liste clé : valeur (compte, fiche produit) : clé en mono, valeur au texte */
 .kv {
   display: grid;
@@ -178,7 +186,8 @@
   display: flex;
   gap: var(--space-2);
 }
-.portal-row-actions .btn {
+.portal-row-actions .btn,
+.portal-nowrap {
   white-space: nowrap;
 }
 .portal-inline {

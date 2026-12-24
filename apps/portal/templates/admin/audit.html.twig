@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% block title %}Journal d'audit (administration){% endblock %}
+{% macro account(id, emails) %}{{ emails[id] is defined ? emails[id] : 'compte n° ' ~ id ~ ' (supprimé)' }}{% endmacro %}
+{% block body %}
+  {% set filters = {action: action ? action.value : null, compte: subject} %}
+  <div class="portal-head">
+    <p class="rule-label">administration</p>
+    <h1>Journal d'audit</h1>
+    <p class="portal-lede">Connexions, changements de sécurité et actions d'administration des 12 derniers mois, à l'heure de Paris. Les essais de connexion refusés n'y figurent pas, seulement les verrouillages.</p>
+  </div>
+
+  <form method="get" action="{{ path('app_admin_audit') }}" class="portal-form portal-inline">
+    <div class="field">
+      <label for="action">Action</label>
+      <select id="action" name="action">
+        <option value="">Toutes</option>
+        {% for case in actions %}<option value="{{ case.value }}"{% if case == action %} selected{% endif %}>{{ case.label }}</option>{% endfor %}
+      </select>
+    </div>
+    {% if subject %}<input type="hidden" name="compte" value="{{ subject }}">{% endif %}
+    <button type="submit" class="btn">Filtrer</button>
+  </form>
+
+  <section class="stack" aria-labelledby="evenements">
+    <div class="rubric">
+      <h2 id="evenements">{{ subject ? 'Événements du compte' : 'Événements' }}</h2>
+      <p class="rubric-meta">{{ total }}</p>
+    </div>
+    {% if subject or action %}
+      <p>{% if subject %}{{ _self.account(subject, emails) }} · {% endif %}<a href="{{ path('app_admin_audit') }}">Tout afficher</a></p>
+    {% endif %}
+    {% if events is empty %}
+      <p>Aucun événement.</p>
+    {% else %}
+      <div class="table-wrap" role="region" aria-label="Tableau des événements" tabindex="0">
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Action</th><th scope="col">Compte</th><th scope="col">Administrateur</th></tr>
+          </thead>
+          <tbody>
+            {% for event in events %}
+              <tr>
+                <td class="portal-nowrap"><time datetime="{{ event.createdAt|date('c') }}">{{ event.createdAt|date('d/m/Y H:i', 'Europe/Paris') }}</time></td>
+                <td>{{ event.label }}{% if event.detail %} ({{ event.detail }}){% endif %}</td>
+                <td>{{ event.subjectId ? _self.account(event.subjectId, emails) : 'aucun' }}</td>
+                <td>{{ event.actorId ? _self.account(event.actorId, emails) : 'aucun' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if pages > 1 %}
+      <nav class="portal-actions" aria-label="Pages du journal">
+        {% if page > 1 %}<a class="btn" href="{{ path('app_admin_audit', filters|merge({page: page - 1})) }}">Plus récents</a>{% endif %}
+        <p>Page {{ page }} sur {{ pages }}</p>
+        {% if page < pages %}<a class="btn" href="{{ path('app_admin_audit', filters|merge({page: page + 1})) }}">Plus anciens</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Grichard\Portal\Controller;
 
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
+use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\UserRepository;
 use Grichard\Portal\Setup\MigrationRunner;
 use Grichard\Portal\Setup\MySqlSwitch;
@@ -30,15 +33,17 @@ final class AdminController extends AbstractController
         Request $request,
         MigrationRunner $migrations,
         MySqlSwitch $mysql,
-        #[Autowire(service: 'monolog.logger.portal')]
-        LoggerInterface $logger,
+        AuditLog $audit,
     ): Response {
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('maintenance', (string) $request->request->get('_token'))) {
                 return new Response('Jeton de sécurité invalide.', Response::HTTP_FORBIDDEN);
             }
             $applied = $migrations->migrate();
-            $logger->info('maintenance : migrations appliquées', ['count' => $applied]);
+            if ($applied > 0) {
+                $admin = $this->getUser();
+                $audit->record(AuditAction::Migrated, actor: $admin instanceof User ? $admin->getId() : null, detail: \sprintf('%d migration(s)', $applied));
+            }
             $this->addFlash('success', 0 === $applied ? 'La base est déjà à jour.' : \sprintf('%d migration(s) appliquée(s).', $applied));
 
             return new RedirectResponse($this->generateUrl('app_admin_maintenance'));

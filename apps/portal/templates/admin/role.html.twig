@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% set action = grant ? 'Nommer administrateur' : 'Retirer le rôle administrateur' %}
+{% block title %}{{ action }}{% endblock %}
+{% block body %}
+  <div class="portal-narrow">
+    <div class="portal-head">
+      <p class="rule-label">administration</p>
+      <h1>{{ action }}</h1>
+      <p class="portal-lede">
+        {% if grant %}
+          Un administrateur gère tous les comptes et toutes les licences, et peut retirer ce rôle aux autres administrateurs.
+        {% else %}
+          Cette personne garde son compte et ses licences, mais n'a plus accès à l'administration.
+        {% endif %}
+        La personne concernée devra se reconnecter.
+      </p>
+    </div>
+    <dl class="kv">
+      <dt>Compte</dt><dd>{{ user.email }}</dd>
+      <dt>Double authentification</dt><dd>{{ user.totpAuthenticationEnabled ? 'activée' : 'désactivée' }}{% if grant and not user.totpAuthenticationEnabled %} : demandez à la personne de l'activer depuis sa page « Compte »{% endif %}</dd>
+    </dl>
+    {% if error %}
+      <div class="alert alert-danger" role="alert"><p class="alert-title">Rôle inchangé</p><p>{{ error }}</p></div>
+    {% endif %}
+    <form method="post" class="portal-form">
+      <div class="field">
+        <label for="current_password">Votre mot de passe</label>
+        <input id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_user_role_' ~ (grant ? 'donner_' : 'retirer_') ~ user.id) }}">
+      <button type="submit" class="btn {{ grant ? 'btn-primary' : 'btn-danger' }}">{{ action }}</button>
+    </form>
+    <ul class="portal-links" role="list"><li><a href="{{ path('app_admin_users') }}">Annuler</a></li></ul>
+  </div>
+{% endblock %}

@@ -33,7 +33,7 @@
       <h2 id="liste">Comptes</h2>
       <p class="rubric-meta">{{ total }}</p>
     </div>
-    <p class="portal-lede">Désactiver un compte ferme ses sessions et bloque la connexion, sans rien effacer. Ses licences restent valables : révoquez-les à part si besoin.</p>
+    <p class="portal-lede">Désactiver un compte ferme ses sessions et bloque la connexion, sans rien effacer. Ses licences restent valables : révoquez-les à part si besoin. Un compte se verrouille seul pendant une heure après 10 essais faux.</p>
     <div class="table-wrap" role="region" aria-label="Tableau des comptes" tabindex="0">
       <table class="table">
         <thead>
@@ -42,9 +42,9 @@
         <tbody>
           {% for user in users %}
             <tr>
-              <td>{{ user.email }}</td>
+              <td><a href="{{ path('app_admin_audit', {compte: user.id}) }}">{{ user.email }}<span class="visually-hidden"> : journal du compte</span></a></td>
               <td>{{ user.admin ? 'administrateur' : 'client' }}</td>
-              <td>{{ user.disabled ? 'désactivé' : (user.verified ? 'actif' : 'en attente') }}</td>
+              <td>{{ user.disabled ? 'désactivé' : (user.locked ? 'verrouillé' : (user.verified ? 'actif' : 'en attente')) }}</td>
               <td>{{ user.createdAt|date('d/m/Y') }}</td>
               <td>{{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y') : 'jamais' }}</td>
               <td>
@@ -55,6 +55,8 @@
                 {% else %}
                   <div class="portal-row-actions">
                     {% if not user.verified %}{{ _self.action('app_admin_user_invite', 'admin_user_invite_', user, 'Renvoyer l\'invitation', '') }}{% endif %}
+                    {% if user.locked %}{{ _self.action('app_admin_user_unlock', 'admin_user_unlock_', user, 'Déverrouiller', '') }}{% endif %}
+                    {% if user.verified %}<a class="btn" href="{{ path('app_admin_user_role', {id: user.id}) }}">{{ user.admin ? 'Retirer le rôle admin' : 'Nommer administrateur' }} <span class="visually-hidden">{{ user.email }}</span></a>{% endif %}
                     {{ _self.action('app_admin_user_disable', 'admin_user_disable_', user, 'Désactiver', 'btn-danger') }}
                   </div>
                 {% endif %}

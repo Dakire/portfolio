@@ -7,6 +7,8 @@ namespace Grichard\Portal\Controller;
 use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Account\AccountMailer;
 use Grichard\Portal\Account\TokenService;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Entity\UserToken;
 use Grichard\Portal\Repository\UserRepository;
@@ -23,8 +25,9 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
- * Administration des utilisateurs : liste, création par invitation, désactivation et réactivation. L'administrateur ne choisit ni
- * ne voit jamais un mot de passe. Il ne peut pas se désactiver lui-même : il reste donc toujours un administrateur actif.
+ * Administration des utilisateurs : liste, création par invitation, désactivation, déverrouillage, rôle administrateur.
+ * L'administrateur ne choisit ni ne voit jamais un mot de passe. Il ne peut ni se désactiver ni retirer son propre rôle : il reste
+ * donc toujours un administrateur actif.
  */
 #[Route('/admin/utilisateurs')]
 final class AdminUserController extends AbstractController
@@ -38,6 +41,7 @@ final class AdminUserController extends AbstractController
         private readonly UserTokenRepository $userTokens,
         private readonly AccountMailer $mailer,
         private readonly RateLimiterFactory $accountMailLimiter,
+        private readonly AuditLog $audit,
         #[Autowire(service: 'monolog.logger.portal')]
         private readonly LoggerInterface $logger,
     ) {}
@@ -59,7 +63,7 @@ final class AdminUserController extends AbstractController
                 $user->setPassword($hasher->hashPassword($user, bin2hex(random_bytes(32)))); // inconnu de tous, remplacé par l'invité
                 $this->entityManager->persist($user);
                 $this->entityManager->flush();
-                $this->log('compte créé par un administrateur', $user);
+                $this->record(AuditAction::AccountCreated, $user);
                 $this->invite($user);
 
                 return $this->redirectToRoute('app_admin_users');
@@ -104,7 +108,7 @@ final class AdminUserController extends AbstractController
         $user->disable();
         $this->entityManager->flush();
         $this->userTokens->deleteAllFor($user); // aucun lien déjà envoyé ne doit rouvrir le compte
-        $this->log('compte désactivé', $user);
+        $this->record(AuditAction::AccountDisabled, $user);
         $this->addFlash('success', \sprintf('Compte %s désactivé.', $user->getEmail()));
 
         return $this->redirectToRoute('app_admin_users');
@@ -115,11 +119,69 @@ final class AdminUserController extends AbstractController
     {
         $user = $this->target($id, 'admin_user_enable_', $request);
         $user->enable();
+        $user->unlock();
         $this->entityManager->flush();
-        $this->log('compte réactivé', $user);
+        $this->record(AuditAction::AccountEnabled, $user);
         $this->addFlash('success', \sprintf('Compte %s réactivé.', $user->getEmail()));
 
         return $this->redirectToRoute('app_admin_users');
+    }
+
+    /** Verrou posé après trop d'essais faux (Security\AccountLock) : le lever sans attendre l'heure. */
+    #[Route('/{id}/deverrouiller', name: 'app_admin_user_unlock', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function unlock(int $id, Request $request): Response
+    {
+        $user = $this->target($id, 'admin_user_unlock_', $request);
+        $user->unlock();
+        $this->entityManager->flush();
+        $this->record(AuditAction::AccountUnlocked, $user);
+        $this->addFlash('success', \sprintf('Compte %s déverrouillé.', $user->getEmail()));
+
+        return $this->redirectToRoute('app_admin_users');
+    }
+
+    /**
+     * Donner ou retirer le rôle administrateur : page de confirmation, et mot de passe de l'administrateur qui agit (une session
+     * laissée ouverte ne suffit pas). La personne concernée est déconnectée : Symfony refuse une session dont les rôles ont changé.
+     */
+    #[Route('/{id}/role', name: 'app_admin_user_role', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function role(int $id, Request $request, UserPasswordHasherInterface $hasher): Response
+    {
+        $user = $this->users->find($id) ?? throw $this->createNotFoundException();
+        $admin = $this->getUser();
+        \assert($admin instanceof User);
+        $refusal = match (true) {
+            $user === $admin => 'Vous ne pouvez pas changer votre propre rôle.',
+            !$user->isAdmin() && ($user->isDisabled() || !$user->isVerified()) => 'Seul un compte actif peut devenir administrateur.',
+            default => null,
+        };
+        if (null !== $refusal) {
+            $this->addFlash('error', $refusal);
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+        $grant = !$user->isAdmin();
+        $error = null;
+        if ($request->isMethod('POST')) {
+            // Le sens de l'action est dans le jeton : une page restée ouverte ne peut pas faire l'inverse de ce qu'elle annonce
+            $this->requireCsrf('admin_user_role_' . ($grant ? 'donner_' : 'retirer_') . $id, $request);
+            if (!$hasher->isPasswordValid($admin, $request->request->getString('current_password'))) {
+                $error = 'Votre mot de passe est incorrect.';
+            } else {
+                $user->setRoles($grant ? ['ROLE_ADMIN'] : []);
+                $this->entityManager->flush();
+                $this->record($grant ? AuditAction::AdminGranted : AuditAction::AdminRevoked, $user);
+                $this->addFlash('success', \sprintf($grant ? '%s est maintenant administrateur.' : '%s n\'est plus administrateur.', $user->getEmail()));
+
+                return $this->redirectToRoute('app_admin_users');
+            }
+        }
+
+        return $this->render(
+            'admin/role.html.twig',
+            ['user' => $user, 'grant' => $grant, 'error' => $error],
+            new Response(status: null !== $error ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK)
+        );
     }
 
     private function invite(User $user): void
@@ -155,10 +217,9 @@ final class AdminUserController extends AbstractController
         }
     }
 
-    /** Qui a fait quoi, par identifiants internes : jamais d'adresse e-mail dans le journal. */
-    private function log(string $message, User $user): void
+    private function record(AuditAction $action, User $user): void
     {
         $admin = $this->getUser();
-        $this->logger->info($message, ['user' => $user->getId(), 'par' => $admin instanceof User ? $admin->getId() : null]);
+        $this->audit->record($action, $user->getId(), $admin instanceof User ? $admin->getId() : null);
     }
 }

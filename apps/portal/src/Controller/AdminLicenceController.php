@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace Grichard\Portal\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\LicenceRepository;
 use Grichard\Portal\Repository\UserRepository;
 use Grichard\Portal\Shop\LicenceIssuer;
 use Grichard\Portal\Shop\Offer;
-use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -27,8 +27,7 @@ final class AdminLicenceController extends AbstractController
         LicenceRepository $licences,
         UserRepository $users,
         LicenceIssuer $issuer,
-        #[Autowire(service: 'monolog.logger.portal')]
-        LoggerInterface $logger,
+        AuditLog $audit,
     ): Response {
         $error = null;
         if ($request->isMethod('POST')) {
@@ -47,7 +46,7 @@ final class AdminLicenceController extends AbstractController
                 if (null === $licence) {
                     $error = 'Aucune licence perpétuelle à prolonger pour cette adresse.';
                 } else {
-                    $logger->info('licence attribuée par l\'administrateur', ['licence' => $licence->getId()]);
+                    $audit->record(AuditAction::LicenceGranted, $licence->getUser()?->getId(), $this->adminId(), 'licence ' . $licence->getId());
                     $this->addFlash('success', \sprintf('Licence %s attribuée.', $licence->getKey()));
 
                     return $this->redirectToRoute('app_admin_licences');
@@ -69,7 +68,7 @@ final class AdminLicenceController extends AbstractController
     }
 
     #[Route('/{id}/revoquer', name: 'app_admin_licence_revoke', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function revoke(int $id, Request $request, LicenceRepository $licences, EntityManagerInterface $entityManager): Response
+    public function revoke(int $id, Request $request, LicenceRepository $licences, EntityManagerInterface $entityManager, AuditLog $audit): Response
     {
         if (!$this->isCsrfTokenValid('admin_licence_revoke_' . $id, $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException();
@@ -77,8 +76,16 @@ final class AdminLicenceController extends AbstractController
         $licence = $licences->find($id) ?? throw $this->createNotFoundException();
         $licence->revoke();
         $entityManager->flush();
+        $audit->record(AuditAction::LicenceRevoked, $licence->getUser()?->getId(), $this->adminId(), 'licence ' . $licence->getId());
         $this->addFlash('success', \sprintf('Licence %s révoquée.', $licence->getKey()));
 
         return $this->redirectToRoute('app_admin_licences');
+    }
+
+    private function adminId(): ?int
+    {
+        $admin = $this->getUser();
+
+        return $admin instanceof User ? $admin->getId() : null;
     }
 }

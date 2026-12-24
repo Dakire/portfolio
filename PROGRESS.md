@@ -69,6 +69,7 @@ Vérifications à chaque étape : `pnpm verify` (e2e et axe dans les deux thème
 ### Livré depuis
 
 - Portail avec les lots 2 et 3 : en ligne depuis le 23 décembre 2026 (inscription ouverte, mot de passe oublié, double authentification, licences, API des produits). `/espace/api/licence/cle-publique` répond 503 tant que `licence_key` n'est pas renseignée.
+- Portail, écrit le 24 décembre 2026, **pas encore livré** (workflow `Déploiement`, cible portail) : rôle administrateur, verrouillage après 10 essais faux, journal d'audit ([docs/portail.md](docs/portail.md)).
 
 ### Reste à faire
 

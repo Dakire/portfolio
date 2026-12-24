@@ -10,14 +10,16 @@ use chillerlan\QRCode\QROptions;
 use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Account\AccountMailer;
 use Grichard\Portal\Account\PasswordPolicy;
+use Grichard\Portal\Audit\AuditAction;
+use Grichard\Portal\Audit\AuditLog;
+use Grichard\Portal\Entity\AuditEvent;
 use Grichard\Portal\Entity\User;
+use Grichard\Portal\Repository\AuditEventRepository;
 use Grichard\Portal\Repository\LicenceRepository;
 use Grichard\Portal\Repository\UserRepository;
 use OTPHP\TOTP;
-use Psr\Log\LoggerInterface;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,8 +37,7 @@ final class AccountController extends AbstractController
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly UserPasswordHasherInterface $hasher,
-        #[Autowire(service: 'monolog.logger.portal')]
-        private readonly LoggerInterface $logger,
+        private readonly AuditLog $audit,
     ) {}
 
     #[Route('', name: 'app_account', methods: ['GET'])]
@@ -59,7 +60,7 @@ final class AccountController extends AbstractController
                 $user->setPassword($this->hasher->hashPassword($user, $password));
                 $this->entityManager->flush();
                 $mailer->passwordChanged($user);
-                $this->logger->info('mot de passe modifié', ['user' => $user->getId()]);
+                $this->audit->record(AuditAction::PasswordChanged, $user->getId());
                 $this->addFlash('success', 'Mot de passe modifié.');
 
                 return $this->redirectToRoute('app_account');
@@ -96,7 +97,7 @@ final class AccountController extends AbstractController
                 $user->enableTotp($secret, $codes);
                 $this->entityManager->flush();
                 $session->remove(self::PENDING_SECRET);
-                $this->logger->info('double authentification activée', ['user' => $user->getId()]);
+                $this->audit->record(AuditAction::TwoFactorEnabled, $user->getId());
 
                 return $this->render('account/backup_codes.html.twig', ['codes' => $codes, 'first' => true]);
             }
@@ -123,7 +124,7 @@ final class AccountController extends AbstractController
         }
         $user->disableTotp();
         $this->entityManager->flush();
-        $this->logger->info('double authentification désactivée', ['user' => $user->getId()]);
+        $this->audit->record(AuditAction::TwoFactorDisabled, $user->getId());
         $this->addFlash('success', 'Double authentification désactivée.');
 
         return $this->redirectToRoute('app_account');
@@ -143,13 +144,14 @@ final class AccountController extends AbstractController
         $codes = $this->newBackupCodes();
         $user->enableTotp($config->getSecret(), $codes);
         $this->entityManager->flush();
+        $this->audit->record(AuditAction::BackupCodesRenewed, $user->getId());
 
         return $this->render('account/backup_codes.html.twig', ['codes' => $codes, 'first' => false]);
     }
 
     /** Portabilité (RGPD, article 20) : tout ce que l'espace client sait du compte, en JSON. Jamais de secret ni d'empreinte. */
     #[Route('/export', name: 'app_account_export', methods: ['POST'])]
-    public function export(Request $request, LicenceRepository $licences): Response
+    public function export(Request $request, LicenceRepository $licences, AuditEventRepository $events): Response
     {
         $user = $this->user();
         $this->requireCsrf('account_export', $request);
@@ -172,6 +174,11 @@ final class AccountController extends AbstractController
                 'double_authentification' => $user->isTotpAuthenticationEnabled(),
             ],
             'licences' => $ownLicences,
+            'journal' => array_map(static fn(AuditEvent $e): array => [
+                'date' => $e->getCreatedAt()->format(\DATE_ATOM),
+                'action' => $e->getLabel(),
+                'par_un_administrateur' => null !== $e->getActorId(),
+            ], $events->findBy(['subjectId' => $user->getId()], ['id' => 'DESC'])),
             'exporte_le' => new \DateTimeImmutable()->format(\DATE_ATOM),
         ]);
         $response->setEncodingOptions(\JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR);
@@ -194,14 +201,15 @@ final class AccountController extends AbstractController
             } elseif ($user->isAdmin() && 1 === $users->countActiveAdmins()) {
                 $error = 'Le dernier administrateur ne peut pas supprimer son compte.';
             } else {
-                $id = $user->getId();
+                $id = (int) $user->getId();
                 $this->entityManager->getConnection()->executeStatement('DELETE FROM user_token WHERE user_id = ?', [$id]);
                 $licences->detachAll($user);
                 $this->entityManager->remove($user);
                 $this->entityManager->flush();
                 $tokenStorage->setToken(null);
                 $request->getSession()->invalidate();
-                $this->logger->info('compte supprimé', ['user' => $id]);
+                $this->audit->forget($id);
+                $this->audit->record(AuditAction::AccountDeleted, $id);
                 $this->addFlash('success', 'Votre compte et ses données ont été supprimés.');
 
                 return $this->redirectToRoute('app_login');
