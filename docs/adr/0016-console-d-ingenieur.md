@@ -1,6 +1,6 @@
-# ADR 0016 : « console d'ingénieur », thème sombre sobre
+# ADR 0016 : « console d'ingénieur », sobre et technique
 
-**Statut** : accepté (21 novembre 2026). Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent). Révisé le 24 décembre 2026 : le curseur du site est conservé.
+**Statut** : accepté (21 novembre 2026). Remplace les [ADR 0014](0014-carnet-d-interventions.md) et [0015](0015-fusion-inkfolio.md) pour l'apparence (la structure des pages de l'[ADR 0012](0012-edition-releve.md) et l'[ADR 0009](0009-architecture-information-portfolio.md) restent). Révisé le 24 décembre 2026 : thème clair par défaut (depuis le 22 novembre), curseur du site et références `GR-Rxx` conservés.
 
 ## Contexte
 
@@ -8,13 +8,14 @@ Guillaume veut une identité sobre, premium, à personnalité technique : base s
 
 ## Décisions
 
-- **Sombre par défaut**, avec ou sans JavaScript, quel que soit le système ; clair = choix explicite (`localStorage` `theme=light|auto`), réglages dans le pied de page, pas de bouton dans l'en-tête. `<html data-theme="dark">` est posé statiquement ; `/js/theme.js` l'ajuste avant le premier rendu.
+- **Clair par défaut**, avec ou sans JavaScript, quel que soit le système ; sombre = choix explicite (`localStorage` `theme=dark|auto`), réglages dans le pied de page, pas de bouton dans l'en-tête. `<html data-theme="light">` est posé statiquement ; `/js/theme.js` l'ajuste avant le premier rendu. (Décision initiale : sombre par défaut, inversée le 22 novembre 2026.)
 - **Jetons** (`packages/ui/src/tokens.css`) : fond `#0f1115`, surfaces `#151820` / `#1b1f29`, filet `#262b36`, texte `#e8eaee`, accent violet `#a78bfa` (clair `#6d3fd6`), choisi par Guillaume : ni orange ni vert pour boutons et curseur ; secondaire rare bleu acier `#7fa6d6` (`--pen`). Clair : fond `#fafaf7`. Noms de jetons conservés (migration progressive) ; contrastes testés.
 - **Polices** : Geist (variable) et IBM Plex Mono, auto-hébergées (OFL). Newsreader retirée.
 - **Formes** : rayons 6 / 10 / 14 px, filets 1 px, aucune ombre sauf palette et modales. Liens soulignés d'un trait fin violet (plus d'ondulation). `.stamp` devient un badge en pilule.
 - **Mouvement** : 120 / 200 / 320 ms, neutralisé par `prefers-reduced-motion`.
 - **Curseur conservé** (`packages/ui/src/cursor.css`, issu de l'ADR 0014) : flèche et main classiques de Windows en violet du site, actif par défaut avec un pointeur fin, désactivable dans le pied de page ou par `cursor off` dans le terminal. Ses images sont la seule exception à la règle des jetons de couleur : une image de curseur ne peut pas lire `var()`.
-- **À retirer aux lots suivants** : marge/perforations (fait en CSS au lot 1, balisage au lot 2), bandeau d'en-tête « carnet », références `GR-Rxx`.
+- **Références conservées** (`lib/ticket.ts`) : `GR-Rxx` par réalisation, `AAAAMMJJ-RUB` par article, dérivées de données existantes.
+- **À retirer aux lots suivants** : marge/perforations (fait en CSS au lot 1, balisage au lot 2), bandeau d'en-tête « carnet ».
 - Interdits : dégradés omniprésents, halos, glassmorphism, néon, violet/cyan.
 
 ## Recherche globale : Pagefind
