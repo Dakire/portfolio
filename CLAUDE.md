@@ -9,7 +9,7 @@ Monorepo de **grichard.eu** (portfolio, blog, outils en ligne, espace client et 
 ## Contrainte non négociable : production = fichiers statiques + PHP 8.5
 
 Hébergement OVH « hosting-perso », **accès FTP/SFTP uniquement** (pas de SSH, pas de Node, pas de daemon, pas de Docker). L'offre inclut **5 bases MySQL 8.4** ; une seule sert, pour l'espace client (ADR 0019).
-Node et pnpm n'existent qu'au **build** (local et GitHub Actions). Ce qui est déployé : HTML/CSS/JS/PDF statiques, `.htaccess`, PHP avec son `vendor/` construit en CI. Base de données du portail : SQLite (fichier hors webroot) jusqu'à la bascule vers MySQL faite dans `/espace/admin/maintenance` ; toute migration s'écrit pour les deux moteurs (`Setup\PortalMigration`).
+Node et pnpm n'existent qu'au **build** (local et GitHub Actions). Ce qui est déployé : HTML/CSS/JS/PDF statiques, `.htaccess`, PHP avec son `vendor/` construit en CI. Base de données du portail : MySQL en production (choisie par le marqueur `private/portal/base-mysql`, à ne pas supprimer), SQLite en développement et par défaut dans les tests ; toute migration s'écrit pour les deux moteurs (`Setup\PortalMigration`).
 Ne jamais introduire de dépendance d'exécution Node, ni d'appel à un service nécessitant un serveur applicatif.
 
 ## Commandes (racine)
