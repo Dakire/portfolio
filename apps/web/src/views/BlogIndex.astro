@@ -19,7 +19,7 @@ import {
 import { crumbs } from '../lib/crumbs';
 import { ROUTES, routeAlternates, SITE, type Alternates, type Lang } from '../lib/i18n';
 import { blogLd, breadcrumbLd } from '../lib/seo';
-import { ticketOf } from '../lib/ticket';
+import { categoryDomain } from '../lib/domains';
 import '../styles/blog.css';
 
 interface Props {
@@ -46,16 +46,16 @@ const tagNames = [...tagCounts.keys()].sort((a, b) => a.localeCompare(b, lang));
 const tagLabel = tag ? tagNames.find((x) => slugify(x) === tag) : undefined;
 const heading = category ? CATEGORIES[category]?.[lang] : tagLabel;
 const blogTrail = heading
-  ? crumbs(lang, [{ label: t.siteName, path: routes.blog }], {
+  ? crumbs(lang, [{ label: 'Blog', path: routes.blog }], {
       label: heading,
       path: category ? categoryPath(lang, category) : tagPath(lang, tag ?? ''),
     })
-  : crumbs(lang, [], { label: t.siteName, path: routes.blog });
+  : crumbs(lang, [], { label: 'Blog', path: routes.blog });
 const kind = category ? (lang === 'fr' ? 'Catégorie' : 'Category') : 'Tag';
 // Une catégorie est un hub thématique indexable (texte d'introduction propre, liens vers les outils) ; un tag reste une page de filtre (noindex).
 const categoryText = category ? CATEGORY_TEXT[category]?.[lang] : undefined;
 const title = !heading
-  ? t.siteName
+  ? `${t.pageTitle} | Guillaume Richard`
   : categoryText
     ? categoryText.title
     : `${kind} : ${heading} | ${t.siteName}`;
@@ -141,20 +141,29 @@ const toolsTitle = lang === 'fr' ? 'Outils et aide-mémoire liés' : 'Related to
             ]),
           ],
         }
-      : blogLd(
-          lang,
-          t.siteName,
-          posts.map((p) => ({
-            title: p.data.title,
-            path: postPath(lang, p.slug),
-            date: p.data.date,
-          })),
-        )
+      : {
+          '@context': 'https://schema.org',
+          '@graph': [
+            blogLd(
+              lang,
+              t.siteName,
+              posts.map((p) => ({
+                title: p.data.title,
+                path: postPath(lang, p.slug),
+                date: p.data.date,
+              })),
+            ),
+            breadcrumbLd([
+              { name: lang === 'fr' ? 'Accueil' : 'Home', path: routes.home },
+              { name: 'Blog', path: routes.blog },
+            ]),
+          ],
+        }
   }
 >
   <PageHero
     path={heading ? `~/blog/${category ?? tag}` : '~/blog'}
-    title={heading ?? t.siteName}
+    title={heading ?? t.pageTitle}
     lead={categoryText?.intro ?? (heading ? undefined : t.pageIntro)}
     crumbs={blogTrail}
   />
@@ -217,28 +226,22 @@ const toolsTitle = lang === 'fr' ? 'Outils et aide-mémoire liés' : 'Related to
             {month.posts.map((post) => (
               <li>
                 <a class="ledger-row post-row" href={postPath(lang, post.slug)}>
-                  <span class="ledger-meta post-row-meta">
-                    <span class="ticket">
-                      <b>{ticketOf(post.data.date, post.data.category)}</b>
+                  <span class="post-row-body">
+                    <h3>
+                      <TitleText text={post.data.title} />
+                    </h3>
+                    <span class="post-row-sub">{post.data.description}</span>
+                  </span>
+                  <span class="post-row-meta">
+                    <span class="plug" data-d={categoryDomain(post.data.category)}>
+                      {CATEGORIES[post.data.category]?.[lang]}
                     </span>
                     <time datetime={isoDate(post.data.date)}>
                       {formatDate(post.data.date, lang)}
                     </time>
                     <span>
-                      <span class="nobreak">{CATEGORIES[post.data.category]?.[lang]}</span> ·{' '}
-                      <span class="nobreak">
-                        {readingMinutes(post.body)} {t.min}
-                      </span>
+                      {readingMinutes(post.body)} {t.min}
                     </span>
-                  </span>
-                  <span class="ledger-title post-row-body">
-                    <h3>
-                      <TitleText text={post.data.title} />
-                    </h3>
-                    <span class="ledger-sub">{post.data.description}</span>
-                  </span>
-                  <span class="ledger-arrow" aria-hidden="true">
-                    →
                   </span>
                 </a>
               </li>

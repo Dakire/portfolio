@@ -9,6 +9,8 @@ export interface OgCard {
   lang: string;
   kicker: string;
   title: string;
+  /** Domaine de compétence : couleur de la prise. */
+  domain?: string;
 }
 
 export function GET() {
@@ -32,6 +34,7 @@ export function GET() {
         lang,
         kicker: lang === 'fr' ? 'Réalisation' : 'Project',
         title: project.title,
+        domain: project.skill,
       });
   }
   for (const ref of REFS)

@@ -29,24 +29,9 @@ export interface SiteText {
   home: {
     /** Titres de section de l'accueil (texte simple ; un *mot* serait affiché en couleur d'accent, à réserver à une exception). */
     skillsTitle: string;
-    skillsMore: string;
-    featuredTitle: string;
-    careerTitle: string;
-    careerIntro: string;
     careerMore: string;
-    resourcesTitle: string;
-    resourcesIntro: string;
     contactTitle: string;
     contactText: string;
-    /** Sommaire du site sous le hero : ce qu'on trouve ici, avec le nombre réel d'éléments. */
-    indexLabel: string;
-    index: { projects: string; tools: string; cheatsheets: string; posts: string };
-    toolsTitle: string;
-    toolsIntro: string;
-    /** « Les 12 outils » : {n} est remplacé par le nombre d'outils. */
-    toolsMore: string;
-    /** Sur-titre posé sur un filet au-dessus de chaque section. */
-    eyebrows: { skills: string; projects: string; tools: string; career: string; reading: string };
     /** Tuile « recherche » de l'accueil : un vrai exemple de requête et son premier résultat. */
     cheatDemo: {
       title: string;
@@ -57,8 +42,6 @@ export interface SiteText {
       href: string;
       more: string;
     };
-    readingTitle: string;
-    readingMore: string;
   };
   career: { title: string; description: string; cvTitle: string; cvText: string };
   resources: {
@@ -69,7 +52,6 @@ export interface SiteText {
     toolsText: string;
     cheatsheetsText: string;
     latest: string;
-    open: string;
     examplesTitle: string;
     examplesIntro: string;
     examples: ResourceExample[];
@@ -109,35 +91,10 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
     },
     home: {
       skillsTitle: 'Ce que je sais faire',
-      skillsMore: 'Toutes les compétences',
-      featuredTitle: 'Quelques réalisations',
-      careerTitle: 'Où j’ai travaillé',
-      careerIntro: "Où j'ai travaillé, du plus récent au plus ancien.",
       careerMore: 'Voir tout le parcours',
-      resourcesTitle: 'À lire, à garder sous la main',
-      resourcesIntro:
-        "Ce que mon travail m'a donné envie de partager : des articles pour comprendre une panne, et les commandes qu'on finit toujours par rechercher.",
       contactTitle: 'Une question, un projet ?',
       contactText:
         'Écrivez-moi : je lis chaque message et je réponds moi-même. Mon CV est aussi en PDF.',
-      indexLabel: 'Sur ce site',
-      index: {
-        projects: 'Ce que j’ai installé, déployé ou migré',
-        tools: 'Gratuits, sans compte à créer',
-        cheatsheets: 'Les commandes qu’on oublie toujours',
-        posts: 'Des pannes expliquées pas à pas',
-      },
-      toolsTitle: 'Des outils pour le quotidien',
-      toolsIntro:
-        'Ils sont nés de problèmes croisés en support : une zone DNS à vérifier, un e-mail qui finit en spam, un site à auditer.',
-      toolsMore: 'Les {n} outils',
-      eyebrows: {
-        skills: 'Compétences',
-        projects: 'Réalisations',
-        tools: 'Outils et aide-mémoire',
-        career: 'Parcours',
-        reading: 'Blog',
-      },
       cheatDemo: {
         title: 'Cheatsheets : cherchez en français',
         query: 'deleguer',
@@ -147,8 +104,6 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
         href: '/cheatsheets/gam/?q=deleguer',
         more: 'Essayer la recherche',
       },
-      readingTitle: 'Derniers articles',
-      readingMore: 'Tous les articles',
     },
     career: {
       title: 'Parcours professionnel',
@@ -170,7 +125,6 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
       cheatsheetsText:
         'Des aide-mémoire de commandes (GAM, PowerShell, Windows, Git…) avec une recherche instantanée.',
       latest: 'Derniers articles',
-      open: 'Ouvrir',
       examplesTitle: 'Un problème, la bonne ressource',
       examplesIntro:
         'Quelques situations courantes, avec ce qu’il faut saisir. Les adresses sont fictives (toto@domain.com, domain.com) : remplacez-les par les vôtres.',
@@ -272,35 +226,10 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
     },
     home: {
       skillsTitle: 'What I do',
-      skillsMore: 'All skills',
-      featuredTitle: 'A few projects',
-      careerTitle: 'Where I’ve worked',
-      careerIntro: 'Where I have worked, most recent first.',
       careerMore: 'See the full career',
-      resourcesTitle: 'Worth reading, worth keeping',
-      resourcesIntro:
-        'What my work made me want to share: articles to make sense of an outage, and the commands you always end up looking up.',
       contactTitle: 'A question, a project?',
       contactText:
         'Write to me: I read every message and reply myself. My resume is also available as a PDF.',
-      indexLabel: 'On this site',
-      index: {
-        projects: 'What I’ve installed, deployed or migrated',
-        tools: 'Free, no account needed',
-        cheatsheets: 'The commands you always forget',
-        posts: 'Outages explained step by step',
-      },
-      toolsTitle: 'Tools for everyday work',
-      toolsIntro:
-        'They came out of problems I run into in support: a DNS zone to check, an email landing in spam, a site to audit.',
-      toolsMore: 'All {n} tools',
-      eyebrows: {
-        skills: 'Skills',
-        projects: 'Projects',
-        tools: 'Tools and cheatsheets',
-        career: 'Career',
-        reading: 'Blog',
-      },
       cheatDemo: {
         title: 'Cheatsheets: search by brand or model',
         query: 'dell',
@@ -309,8 +238,6 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
         href: '/en/cheatsheets/bios-uefi-keys/?q=dell',
         more: 'Try the search',
       },
-      readingTitle: 'Latest articles',
-      readingMore: 'All articles',
     },
     career: {
       title: 'Career',
@@ -330,7 +257,6 @@ export const SITE_TEXT: Record<Lang, SiteText> = {
         'Free tools to diagnose DNS and email, audit a website, split a calendar or work out a network.',
       cheatsheetsText: 'Command cheatsheets (GAM, PowerShell, Windows, Git…) with instant search.',
       latest: 'Latest articles',
-      open: 'Open',
       examplesTitle: 'A problem, the right resource',
       examplesIntro:
         'A few common situations, with what to type. The addresses are made up (toto@domain.com, domain.com): swap in your own.',

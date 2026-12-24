@@ -19,7 +19,7 @@
 }
 .ds-swatches p {
   padding: var(--space-2) var(--space-3);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .ds-type > * + * {
@@ -78,9 +78,6 @@
 }
 .ds-band-ink {
   --sw: var(--band-ink);
-}
-.ds-margin-rule {
-  --sw: var(--margin-rule);
 }
 .ds-band {
   padding: var(--space-6);

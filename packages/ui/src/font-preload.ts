@@ -1,6 +1,6 @@
-// Polices à précharger (<link rel="preload">) : texte courant et chasse fixe, pour qu'elles soient prêtes au premier affichage.
-// Mêmes fichiers que fonts.css (même chemin relatif) : le build n'en produit qu'une copie, le préchargement sert bien la feuille de style.
-import text from '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import mono from '../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+// Police à précharger (<link rel="preload">) : celle du texte et des titres, pour qu'elle soit prête au premier affichage.
+// Même fichier que fonts.css (même chemin relatif) : le build n'en produit qu'une copie, le préchargement sert bien la feuille de
+// style. IBM Plex Mono ne sert qu'au code et au terminal : elle n'est pas préchargée.
+import text from '../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
-export const FONT_PRELOAD = { text, mono };
+export const FONT_PRELOAD = { text };

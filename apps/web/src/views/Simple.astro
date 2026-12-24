@@ -2,10 +2,11 @@
 // Pages « À propos », « Compétences », « Réalisations » et « Contact » : un même gabarit, le contenu change selon `page`.
 import Button from '@grichard/ui/components/Button.astro';
 import CtaBand from '@grichard/ui/components/CtaBand.astro';
+import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AvatarPortrait from '../components/AvatarPortrait.astro';
-import ProjectCards from '../components/ProjectCards.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import ContactIsland from '../contact/ContactForm';
 import ProjectGrid from '../projects/ProjectGrid';
 import { PORTFOLIO_DATA, PROFILE } from '../data/content';
@@ -15,6 +16,7 @@ import '../styles/tools.css';
 import '../styles/pages.css';
 import { withBase } from '../lib/base';
 import { crumbs } from '../lib/crumbs';
+import { DOMAIN_NAME } from '../lib/domains';
 import { aboutLd, collectionLd, ogImage, skillsLd } from '../lib/seo-pages';
 import { ROUTES, projectPath, routeAlternates, type Lang } from '../lib/i18n';
 
@@ -125,9 +127,9 @@ const gridItems = t.projects.map((p) => ({
   tags: p.tags,
   skill: p.skill,
   category: t.skills.find((k) => k.id === p.skill)?.category ?? '',
+  domain: DOMAIN_NAME[lang][p.skill],
   url: projectPath(lang, p.slug),
   ...(p.href ? { href: p.href } : {}),
-  ...(p.image ? { image: { src: withBase(p.image.src), alt: p.image.alt } } : {}),
   ...(p.kind ? { kind: p.kind === 'pro' ? (fr ? 'pro' : 'work') : fr ? 'perso' : 'personal' } : {}),
 }));
 const gridLabels = fr
@@ -169,9 +171,9 @@ const domains = t.skills
   ld={structured}
 >
   <PageHero path={head.title} title={head.title} crumbs={trail}>
-    {page === 'skills' && <p class="lead">{t.skillsIntro}</p>}
-    {page === 'projects' && <p class="lead">{t.projectsIntro}</p>}
-    {page === 'contact' && <p class="lead">{labels.contactLead}</p>}
+    {page === 'skills' && <p class="lead">{frSpaces(t.skillsIntro)}</p>}
+    {page === 'projects' && <p class="lead">{frSpaces(t.projectsIntro)}</p>}
+    {page === 'contact' && <p class="lead">{frSpaces(labels.contactLead)}</p>}
   </PageHero>
 
   {page === 'about' && (
@@ -193,20 +195,22 @@ const domains = t.skills
               <Button href={withBase(t.hero.cvLink)}>{labels.cv}</Button>
             </p>
           </div>
-          <aside class="about-id" aria-labelledby="about-facts">
-            <AvatarPortrait lang={lang} />
-            <h2 id="about-facts" class="about-id-title">
-              {t.aboutFactsTitle}
-            </h2>
-            <dl class="about-facts">
-              {t.aboutFacts.map(([label, text]) => (
-                <div>
-                  <dt>{label}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
+          <AvatarPortrait lang={lang} />
+        </div>
+      </section>
+      <section class="page-section" aria-labelledby="about-facts">
+        <div class="container">
+          <div class="rubric">
+            <h2 id="about-facts">{t.aboutFactsTitle}</h2>
+          </div>
+          <dl class="about-facts">
+            {t.aboutFacts.map(([label, text]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <section class="page-section" aria-labelledby="about-interests">
@@ -229,8 +233,9 @@ const domains = t.skills
             {t.skills.map((skill) => (
               <li>
                 <a href={`${routes.skills}#${skill.id}`}>
-                  <span class="check-box" aria-hidden="true" />
-                  <b>{skill.category}</b>
+                  <span class="plug" data-d={skill.id}>
+                    {skill.category}
+                  </span>
                   <span>{skill.short}</span>
                 </a>
               </li>
@@ -258,7 +263,9 @@ const domains = t.skills
         <section class="page-section skill" id={skill.id} aria-labelledby={`${skill.id}-title`}>
           <div class="container">
             <div class="rubric">
-              <h2 id={`${skill.id}-title`}>{skill.category}</h2>
+              <h2 id={`${skill.id}-title`} class="plug" data-d={skill.id}>
+                {skill.category}
+              </h2>
             </div>
             <div class="skill-grid">
               <p class="skill-text">{skill.items}</p>
@@ -338,7 +345,8 @@ const domains = t.skills
           <p class="contact-mail">
             <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           </p>
-          <p class="note">{PROFILE.location}</p>
+          <SocialLinks lang={lang} cv />
+          <p class="meta">{PROFILE.location}</p>
         </div>
         <div class="contact-form form-sheet">
           <ContactIsland client:visible lang={lang} />

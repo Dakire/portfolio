@@ -1,4 +1,4 @@
-/* ---------- Terminal : fenêtre sobre, fond en creux, accent violet (ADR 0016) (components/Terminal.astro, src/terminal/ui.ts) ----------
+/* ---------- Terminal : fenêtre sobre, fond en creux, accent violet (ADR 0020) (components/Terminal.astro, src/terminal/ui.ts) ----------
    Sans JavaScript : présentation statique et liens. La classe « js » (posée par /js/theme.js avant le premier rendu)
    affiche l'invite et les suggestions dès le départ : aucun décalage quand le script arrive. */
 .terminal {

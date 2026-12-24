@@ -29,13 +29,25 @@ const ratio = (a: string, b: string) => {
 // Le premier bloc :root (thème sombre, défaut) contient aussi des variables non colorées : seules les couleurs hexadécimales sont lues.
 const dark = tokens(/:root/);
 const light = tokens(/:root\[data-theme='light'\]/);
+const DOMAINS = ['d-network', 'd-messaging', 'd-support', 'd-dev', 'd-security'];
 const themes = { sombre: dark, clair: light } as const;
 
 describe.each(Object.entries(themes))('thème %s', (_name, t) => {
   const surfaces = ['canvas', 'surface', 'raised'] as const;
 
   it.each(surfaces)('le texte lisible atteint 4.5:1 sur %s', (surface) => {
-    for (const text of ['ink', 'body', 'muted', 'link', 'accent', 'pen', 'danger', 'warn', 'ok']) {
+    for (const text of [
+      'ink',
+      'body',
+      'muted',
+      'link',
+      'accent',
+      'pen',
+      'danger',
+      'warn',
+      'ok',
+      ...DOMAINS,
+    ]) {
       expect(ratio(t[text]!, t[surface]!), `${text} sur ${surface}`).toBeGreaterThanOrEqual(4.5);
     }
   });
@@ -56,6 +68,16 @@ describe.each(Object.entries(themes))('thème %s', (_name, t) => {
   it('l’anneau de focus atteint 3:1 sur chaque surface', () => {
     for (const surface of surfaces)
       expect(ratio(t['focus']!, t[surface]!)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('baie de brassage', () => {
+  it('textes et câbles lisibles sur la façade, dans les deux thèmes', () => {
+    for (const text of ['rack-ink', 'rack-muted'])
+      expect(ratio(dark[text]!, dark['rack']!), text).toBeGreaterThanOrEqual(4.5);
+    for (const cable of DOMAINS.map((d) => d.replace('d-', 'rack-')))
+      expect(ratio(dark[cable]!, dark['rack']!), cable).toBeGreaterThanOrEqual(3);
+    expect(Object.keys(light).filter((k) => k.startsWith('rack'))).toEqual([]);
   });
 });
 

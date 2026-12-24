@@ -1,5 +1,5 @@
 // Grille des réalisations filtrable par domaine et par technologie (îlot Preact). Rendue côté serveur : sans JavaScript, tous les
-// projets sont dans le HTML ; avec JavaScript, les filtres masquent les cartes (aria-pressed, compteur annoncé).
+// projets sont dans le HTML ; avec JavaScript, les filtres masquent les lignes (aria-pressed, compteur annoncé).
 import { useState } from 'preact/hooks';
 
 export interface GridProject {
@@ -9,10 +9,11 @@ export interface GridProject {
   tags: string[];
   skill: string;
   category: string;
+  /** Nom court du domaine, à côté de la prise de couleur. */
+  domain: string;
   url: string;
   href?: string;
   kind?: string;
-  image?: { src: string; alt: string };
 }
 interface Labels {
   category: string;
@@ -77,48 +78,30 @@ export default function ProjectGrid({ items, labels }: Props) {
           {shown.map((p) => (
             <li key={p.slug}>
               <article class="pcard">
-                {p.image ? (
-                  <img
-                    class="pcard-shot"
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    width="1600"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div class="pcard-preview" aria-hidden="true">
-                    <p>
-                      <span class="pcard-ps">$</span> project {p.slug}
-                    </p>
-                    {p.tags.slice(0, 4).map((t) => (
-                      <p key={t} class="pcard-out">
-                        {t}
-                      </p>
-                    ))}
-                  </div>
-                )}
-                <p class="pcard-kicker">
-                  {p.category}
+                <div class="pcard-kicker">
+                  <span class="plug" data-d={p.skill}>
+                    {p.domain}
+                  </span>
                   {p.kind ? <span class="stamp stamp-pen">{p.kind}</span> : null}
-                </p>
-                <h2 class="pcard-title">
-                  <a href={p.url}>{p.title}</a>
-                </h2>
-                <p class="pcard-desc">{p.desc}</p>
+                </div>
+                <div class="pcard-body">
+                  <h2 class="pcard-title">
+                    <a href={p.url}>{p.title}</a>
+                  </h2>
+                  <p class="pcard-desc">{p.desc}</p>
+                  {p.href ? (
+                    <p class="pcard-links">
+                      <a href={p.href} rel="noopener">
+                        GitHub<span class="visually-hidden"> {labels.external}</span>
+                      </a>
+                    </p>
+                  ) : null}
+                </div>
                 <ul class="pcard-tags" role="list">
                   {p.tags.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                {p.href ? (
-                  <p class="pcard-links">
-                    <a href={p.href} rel="noopener">
-                      GitHub<span class="visually-hidden"> {labels.external}</span>
-                    </a>
-                  </p>
-                ) : null}
               </article>
             </li>
           ))}

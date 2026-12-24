@@ -1,4 +1,4 @@
-/* Styles de base (ADR 0014) : réinitialisation légère, typographie, focus, lien d'évitement, feuille de classeur et curseur du site.
+/* Styles de base (ADR 0020) : réinitialisation légère, typographie, focus, lien d'évitement, feuille de classeur et curseur du site.
  * Dépend de tokens.css. */
 
 *,
@@ -16,9 +16,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--desk);
+  background: var(--canvas);
   color: var(--body);
   font-family: var(--font-sans);
+  font-size-adjust: from-font; /* la police de secours prend la même taille apparente : pas de saut à l'arrivée d'Archivo */
   font-size: var(--text-base);
   line-height: var(--leading-body);
   font-optical-sizing: auto;
@@ -45,15 +46,16 @@ h4 {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 650;
+  font-stretch: var(--wide);
   line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--text-display);
-  font-weight: 650;
-  line-height: 1;
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: var(--tracking-display);
 }
 h2 {
@@ -151,7 +153,7 @@ hr {
   padding: var(--space-3) var(--space-4);
   background: var(--ink);
   color: var(--canvas);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: var(--text-sm);
   transform: translateY(-200%);
@@ -160,13 +162,11 @@ hr {
   transform: none;
 }
 
-/* ---------- Colonne de page ----------
- * La page est une colonne centrée sur le fond (ADR 0016) : plus de marge de classeur ni de perforations. Les classes .sheet et
- * .sheet-in restent les points d'ancrage de la mise en page (lot 2 : renommage éventuel). */
+/* ---------- Page ----------
+ * La page occupe toute la largeur, sans bandes latérales (ADR 0020). Un seul bord gauche : celui de .container ; aucun bloc ne
+ * rentre ni ne sort de quelques pixels. */
 .sheet {
   position: relative;
-  max-width: var(--sheet);
-  margin-inline: auto;
   background: var(--canvas);
 }
 .sheet-in {

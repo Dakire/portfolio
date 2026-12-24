@@ -1,5 +1,5 @@
 ---
-// Photo d'identité : l'avatar dessiné, tiré sur papier et fixé en haut de la fiche par deux coins photo. Décoratif en soi
+// Avatar dessiné, posé tel quel : décoratif en soi
 // (l'image porte son texte alternatif), sans légende : les domaines sont dans le texte de la page.
 // Deux fichiers (T-shirt noir en thème clair, blanc en thème sombre) : celui qui est masqué n'est pas téléchargé.
 import { withBase } from '../lib/base';
@@ -16,22 +16,20 @@ const alt =
 ---
 
 <figure class="photo">
-  <div class="photo-print">
-    <img
-      class="avatar-sombre photo-img"
-      src={withBase('/img/guillaume-sombre.svg')}
-      alt={alt}
-      width="300"
-      height="300"
-      decoding="async"
-    />
-    <img
-      class="avatar-clair photo-img"
-      src={withBase('/img/guillaume-clair.svg')}
-      alt={alt}
-      width="300"
-      height="300"
-      decoding="async"
-    />
-  </div>
+  <img
+    class="avatar-sombre photo-img"
+    src={withBase('/img/guillaume-sombre.svg')}
+    alt={alt}
+    width="300"
+    height="300"
+    decoding="async"
+  />
+  <img
+    class="avatar-clair photo-img"
+    src={withBase('/img/guillaume-clair.svg')}
+    alt={alt}
+    width="300"
+    height="300"
+    decoding="async"
+  />
 </figure>

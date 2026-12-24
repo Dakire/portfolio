@@ -5,6 +5,7 @@ import Button from '@grichard/ui/components/Button.astro';
 import CtaBand from '@grichard/ui/components/CtaBand.astro';
 import Tag from '@grichard/ui/components/Tag.astro';
 import { withBase } from '../lib/base';
+import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectArt from '../components/ProjectArt.astro';
@@ -15,6 +16,7 @@ import { SITE_TEXT } from '../data/site-text';
 import { crumbs } from '../lib/crumbs';
 import { UI, ROUTES, projectPath, type Lang } from '../lib/i18n';
 import { shortDescription } from '../lib/seo';
+import { projectRef } from '../lib/ticket';
 import { ogImage, projectLd } from '../lib/seo-pages';
 import '../styles/pages.css';
 
@@ -69,8 +71,14 @@ const hasBlocks = Boolean(
   {project.tags.map((tag) => (
     <meta data-pagefind-filter="tag[content]" content={tag} />
   ))}
-  <PageHero path={project.title} title={project.title} kicker={domain?.category} crumbs={trail}>
-    <p class="lead">{project.desc}</p>
+  <PageHero
+    path={project.title}
+    title={project.title}
+    kicker={domain?.category}
+    domain={domain?.id}
+    crumbs={trail}
+  >
+    <p class="lead">{frSpaces(project.desc)}</p>
   </PageHero>
   <div class="container page-section">
     <div class={`project-layout${hasBlocks ? '' : ' is-single'}`}>
@@ -109,8 +117,8 @@ const hasBlocks = Boolean(
       <aside class="project-aside stack-lg" aria-label={text.project.summary}>
         <section class="fiche project-facts" aria-labelledby="summary">
           <p class="fiche-ref">
-            <span>{domain?.category}</span>
             <span>{text.project.summary}</span>
+            <span>{projectRef(at)}</span>
           </p>
           <h2 id="summary" class="visually-hidden">
             {text.project.summary}
@@ -219,7 +227,7 @@ const hasBlocks = Boolean(
       <div class="rubric">
         <h2 id="others">{text.project.others}</h2>
         <p class="rubric-meta">
-          <a href={routes.projects}>{t.projectsAll} →</a>
+          <a href={routes.projects}>{t.projectsAll}</a>
         </p>
       </div>
       <ProjectCards items={others} lang={lang} level={3} />

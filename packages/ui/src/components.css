@@ -1,4 +1,4 @@
-/* Composants (ADR 0016, « console d'ingénieur ») : classes simples, partagées par les composants Astro et les pages.
+/* Composants (ADR 0020, « la baie de brassage ») : classes simples, partagées par les composants Astro et les pages.
  * Vocabulaire : rubrique, badge, annotation, numéro de ticket, ligne de registre, carte. Aucune couleur en dur : tout vient
  * des tokens. Pas d'ombre sauf palette de recherche et modales. */
 
@@ -75,7 +75,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--target);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -99,9 +99,10 @@
 /* Libellé : ligne de mono en sourdine (catégories, dates, métadonnées). Pas de capitales ni d'espacement des lettres. */
 .label {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 400;
+  font-stretch: 100%;
   line-height: 1.5;
 }
 /* Voyant : petit rond plein devant un libellé (décoratif) */
@@ -132,6 +133,51 @@
   font-size: var(--text-base);
   line-height: 1.4;
 }
+/* Fiche de câble : petite prise à la couleur du domaine, toujours suivie du nom du domaine (data-d : lib/domains.ts) */
+.plug {
+  display: inline-flex;
+  align-items: baseline; /* la prise se pose sur la première ligne, même si le nom en prend deux */
+  gap: 0.5em;
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.plug::before {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--d, var(--muted));
+  clip-path: polygon(0 26%, 28% 26%, 28% 0, 72% 0, 72% 26%, 100% 26%, 100% 100%, 0 100%);
+}
+[data-d='network'] {
+  --d: var(--d-network);
+}
+[data-d='messaging'] {
+  --d: var(--d-messaging);
+}
+[data-d='support'] {
+  --d: var(--d-support);
+}
+[data-d='dev'] {
+  --d: var(--d-dev);
+}
+[data-d='security'] {
+  --d: var(--d-security);
+}
+/* Dans un titre de section, la prise suit la taille du titre */
+.rubric h2.plug {
+  color: var(--ink);
+  font-size: var(--text-2xl);
+}
+.rubric h2.plug::before {
+  width: 0.62em;
+  height: 0.62em;
+}
+@media (forced-colors: active) {
+  .plug::before {
+    background: CanvasText;
+  }
+}
 /* Badge de statut : pilule, toujours un mot (jamais un symbole seul). Nom historique : .stamp. */
 .stamp {
   display: inline-block;
@@ -139,7 +185,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 99px;
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
   line-height: 1.5;
@@ -157,7 +203,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
   line-height: 1.7;
 }
@@ -207,15 +253,13 @@
   margin-bottom: var(--space-3);
 }
 
-/* ---------- Rubrique : filet fin, titre, mention en mono à droite ---------- */
+/* ---------- Rubrique : titre de section, mention ou lien à droite ---------- */
 .rubric {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
 }
 .rubric h2,
 .rubric .rubric-title {
@@ -223,7 +267,7 @@
 }
 .rubric-meta {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 /* Sur-titre posé sur un filet : nomme une section sans la numéroter */
@@ -232,7 +276,7 @@
   align-items: center;
   gap: var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .rule-label::after {
@@ -246,26 +290,24 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .ledger-list > li {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .ledger-row {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-5);
   align-items: baseline;
-  padding: var(--space-4) var(--space-2);
+  padding-block: var(
+    --space-4
+  ); /* aucun retrait latéral : la ligne tient sur le bord gauche de la page */
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease);
-}
-.ledger-row:hover {
-  background: var(--surface);
 }
 .ledger-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -274,22 +316,31 @@
   color: var(--ink);
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: var(--leading-tight);
+  font-weight: 650;
+  font-stretch: var(--wide);
+  line-height: 1.25;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+}
+/* Un titre de niveau h2 ou h3 dans une ligne garde le corps de la ligne */
+.ledger-title :is(h2, h3) {
+  font: inherit;
+  letter-spacing: inherit;
 }
 .ledger-row:hover .ledger-title {
   text-decoration-color: var(--accent);
 }
 .ledger-sub {
   display: block;
+  max-width: 72ch;
   margin-top: var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.5;
 }
 .ledger-arrow {
   color: var(--ink);
@@ -311,7 +362,7 @@
 }
 .field label {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -363,7 +414,7 @@
   border: 0;
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   cursor: pointer;
 }
@@ -393,25 +444,24 @@
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line-strong);
-  border-left: 6px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--body);
 }
 .alert-title {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
 }
 .alert-ok {
-  border-left-color: var(--ok);
+  border-color: var(--ok);
 }
 .alert-warn {
-  border-left-color: var(--warn);
+  border-color: var(--warn);
 }
 .alert-danger {
-  border-left-color: var(--danger);
+  border-color: var(--danger);
 }
 .alert-ok .alert-title {
   color: var(--ok);
@@ -426,8 +476,8 @@
 /* ---------- Tableaux : à placer dans .table-wrap (région focusable, tabindex="0", nommée) pour défiler sans élargir la page ---------- */
 .table-wrap {
   overflow-x: auto;
-  border-top: var(--stroke) solid var(--ink);
-  border-bottom: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 .table {
   width: 100%;
@@ -437,7 +487,7 @@
 .table caption {
   padding: var(--space-3) 0;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-align: left;
 }
@@ -449,11 +499,18 @@
   vertical-align: top;
 }
 .table thead th {
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
+}
+/* Première et dernière colonnes calées sur les bords du bloc : le tableau s'aligne sur le texte de la page */
+.table :is(th, td):first-child {
+  padding-left: 0;
+}
+.table :is(th, td):last-child {
+  padding-right: 0;
 }
 .table tbody tr:last-child > * {
   border-bottom: 0;
@@ -469,7 +526,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-decoration: none;
   cursor: pointer;
@@ -495,7 +552,7 @@
 /* ---------- Fil d'Ariane : séparateur décoratif, cibles de 44 px ---------- */
 .crumbs {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .crumbs ol {
@@ -555,7 +612,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-decoration: none;
 }

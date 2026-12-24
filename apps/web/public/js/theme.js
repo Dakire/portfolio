@@ -38,7 +38,7 @@
     root.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0f1115' : '#fafaf7');
+      ?.setAttribute('content', theme === 'dark' ? '#11131c' : '#f5f6fa');
     const cursor = read(CURSOR) === 'off' ? 'off' : 'on';
     if (cursor === 'off') root.dataset.cursor = 'off';
     else root.removeAttribute('data-cursor');

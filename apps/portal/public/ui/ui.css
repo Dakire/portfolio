@@ -1,15 +1,17 @@
 /* Fichier généré par packages/ui/scripts/portal-ui.mjs à partir de packages/ui/src : ne pas modifier à la main. */
 /* ---- fonts.css ---- */
-/* Polices auto-hébergées, licence OFL (ADR 0016) : deux familles seulement.
- * - Geist (texte et titres) : sans-serif variable (axe de graisse), sans italique propre (synthétisé).
- * - IBM Plex Mono (annotations, champs, code, terminal) : trois graisses statiques.
+/* Polices auto-hébergées, licence OFL (ADR 0020) : deux familles seulement.
+ * - Archivo (texte et titres) : sans-serif variable à deux axes, graisse et largeur. Les titres sont élargis, le texte est à la
+ *   largeur normale : un seul fichier fait les deux voix.
+ * - IBM Plex Mono (code, terminal, valeurs à recopier) : trois graisses statiques.
  * Jeux latin et latin-ext ; le navigateur ne télécharge que ceux dont il a besoin (unicode-range). */
 @font-face {
-  font-family: 'Geist Variable';
+  font-family: 'Archivo Variable';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url(fonts/geist-latin-ext-wght-normal.woff2)
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-ext-wdth-normal.woff2)
     format('woff2-variations');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
@@ -17,11 +19,12 @@
     U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Geist Variable';
+  font-family: 'Archivo Variable';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url(fonts/geist-latin-wght-normal.woff2)
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-wdth-normal.woff2)
     format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
@@ -65,8 +68,8 @@
 
 /* ---- tokens.css ---- */
 /*
- * Tokens du design system grichard.eu (ADR 0016, « console d'ingénieur ») : la seule source des couleurs, de la typographie,
- * des espacements, des rayons et du mouvement. Remplace l'ADR 0014 (carnet d'interventions) pour l'apparence.
+ * Tokens du design system grichard.eu (ADR 0020, « la baie de brassage ») : la seule source des couleurs, de la typographie,
+ * des espacements, des rayons et du mouvement. Remplace l'ADR 0016 pour l'apparence.
  *
  * Thème : clair par défaut (<html data-theme="light"> posé statiquement, quel que soit le système) ; sombre = choix
  * explicite du visiteur, posé avant le premier rendu par /js/theme.js. Le bloc :root porte les valeurs sombres (repli si
@@ -80,20 +83,21 @@
 :root {
   color-scheme: dark;
 
-  /* Typographie : deux familles, Geist (titres et texte) et IBM Plex Mono (annotations, champs, code, terminal) */
-  --font-display: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Typographie : Archivo pour tout ce qui se lit (titres élargis par --wide), IBM Plex Mono pour ce qui se tape ou se recopie */
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: var(--font-display);
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --wide: 116%; /* largeur des titres (axe wdth d'Archivo) */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
-  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
-  --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem);
+  --text-lg: clamp(1.1875rem, 1.12rem + 0.25vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.6vw, 1.6875rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --text-display: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
   --text-hero: clamp(3.75rem, 0.6rem + 15vw, 14rem);
-  --text-label: 0.8125rem; /* annotations en mono */
-  --tracking-display: -0.035em;
+  --text-label: 0.875rem; /* annotations, métadonnées */
+  --tracking-display: -0.025em;
   --tracking-hero: -0.045em;
   --leading-display: 1.02;
   --leading-tight: 1.12;
@@ -112,13 +116,13 @@
   --space-9: 6rem;
   --space-section: clamp(var(--space-7), 2rem + 5vw, var(--space-9));
 
-  /* Formes : la feuille reste carrée ; boutons, champs, étiquettes et menus ont des coins doux (6 à 12 px) */
-  --radius-sm: 6px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
-  --radius-btn: 10px;
-  --radius-card: 14px;
-  --radius-tile: 14px;
+  /* Formes : coins courts, comme une façade d'équipement (4 à 10 px selon la taille de l'élément) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-tile: 8px;
   --stroke: 1px; /* épaisseur des filets d'encre */
 
   /* Profondeur : aucune ombre sur les cartes ; une ombre diffuse seulement pour la palette de recherche et les modales */
@@ -140,42 +144,59 @@
   --z-banner: 50;
   --z-skip: 100;
 
-  /* Mise en page : la feuille (colonne de la page) et sa marge de classeur */
+  /* Mise en page : la page occupe toute la largeur, son contenu tient dans --container, sur un seul bord gauche */
   --sheet: 82rem;
   --container: 72rem;
-  --measure: 54ch; /* environ 80 caractères : le « 0 » de Geist est bien plus large que sa lettre moyenne */
+  --measure: 62ch; /* environ 75 caractères */
   --sticky-top: 1.5rem; /* décalage des blocs collants et des ancres ; 6rem sous l'en-tête fixe (site.css) */
   --gutter: clamp(1rem, 0.4rem + 2.8vw, 2.5rem);
-  --margin: 0rem; /* marge de classeur : seulement sur grand écran (base.css) */
   --target: 2.75rem; /* cible tactile minimale : 44 px */
 
   /* Couleurs : thème sombre (défaut). Fond neutre légèrement bleuté, jamais un noir pur. */
-  --desk: #0f1115; /* arrière-plan de la page */
-  --canvas: #0f1115; /* fond de la colonne de contenu */
-  --surface: #151820; /* encadré, champ, carte */
-  --raised: #1b1f29; /* surface élevée */
-  --sunk: #0b0d11; /* zone en creux : code, terminal */
-  --line: #262b36; /* filets décoratifs */
-  --line-strong: #727a8c; /* bordures de champs, boutons, tableaux : >= 3:1 */
-  --ink: #e8eaee;
-  --body: #d3d7de;
-  --muted: #9aa1af;
-  --accent: #a78bfa;
-  --accent-strong: #a78bfa; /* fond des boutons pleins */
+  --desk: #11131c; /* arrière-plan de la page */
+  --canvas: #11131c; /* fond de la colonne de contenu */
+  --surface: #181b27; /* encadré, champ, carte */
+  --raised: #202432; /* surface élevée */
+  --sunk: #0c0e15; /* zone en creux : code, terminal */
+  --line: #2a2f40; /* filets décoratifs */
+  --line-strong: #737c93; /* bordures de champs, boutons, tableaux : >= 3:1 */
+  --ink: #eceef5;
+  --body: #d2d6e2;
+  --muted: #9ca4b8;
+  --accent: #ab91fb;
+  --accent-strong: #ab91fb; /* fond des boutons pleins */
   --accent-ink: #14102a;
-  --u: #a78bfa; /* soulignés, barre de lecture : jamais du texte */
+  --u: #ab91fb; /* soulignés, barre de lecture : jamais du texte */
   --u-ink: #14102a;
-  --pen: #7fa6d6; /* secondaire : focus, annotations */
-  --link: #e8eaee;
+  --pen: #84aee6; /* secondaire : focus, annotations */
+  --link: #eceef5;
   --ok: #4cb782;
   --warn: #e5b53d;
   --danger: #e5645f;
-  --focus: #7fa6d6;
+  --focus: #84aee6;
   --selection: rgb(127 166 214 / 0.3);
-  --margin-rule: #353b49; /* filet de marge (décoratif, retiré au lot 2) */
+
+  /* Domaines (ADR 0020) : une couleur de câble par domaine de compétence, la même partout, toujours avec son nom écrit */
+  --d-network: #7eb0ff;
+  --d-messaging: #f58ac0;
+  --d-support: #4fcabb;
+  --d-dev: #ab91fb;
+  --d-security: #efb04d;
+
+  /* Baie de brassage de l'accueil : façade sombre dans les deux thèmes, câbles aux couleurs vives du bloc ci-dessus */
+  --rack: #1b2036;
+  --rack-line: #39415f;
+  --rack-ink: #eceef5;
+  --rack-muted: #b0b8cd;
+  --rack-hole: #0c0e15;
+  --rack-network: #7eb0ff;
+  --rack-messaging: #f58ac0;
+  --rack-support: #4fcabb;
+  --rack-dev: #ab91fb;
+  --rack-security: #efb04d;
 
   /* Bandeau inversé (en-tête d'article, contact) : surface claire sur thème sombre */
-  --band: #e8eaee;
+  --band: #e9ebf3;
   --band-ink: #15181f;
   --band-muted: #444b5a;
   --band-accent: #6d3fd6;
@@ -186,32 +207,37 @@
   color-scheme: light;
   --shadow-lg: 0 24px 60px -24px rgb(20 24 34 / 0.35);
 
-  --desk: #f1f1ec;
-  --canvas: #fafaf7;
+  --desk: #f5f6fa;
+  --canvas: #f5f6fa;
   --surface: #ffffff;
   --raised: #ffffff;
-  --sunk: #f0f0ea;
-  --line: #dcdcd3;
-  --line-strong: #7b8190;
-  --ink: #1b1d22;
-  --body: #2b2e36;
-  --muted: #596070;
+  --sunk: #e9ecf3;
+  --line: #d6dbe6;
+  --line-strong: #737c93;
+  --ink: #151a2d;
+  --body: #2d3448;
+  --muted: #566079;
   --accent: #6d3fd6;
   --accent-strong: #6d3fd6;
   --accent-ink: #ffffff;
   --u: #7c4dff;
-  --u-ink: #1b1d22;
-  --pen: #2c5a94;
-  --link: #1b1d22;
+  --u-ink: #151a2d;
+  --pen: #28579a;
+  --link: #151a2d;
   --ok: #25704a;
   --warn: #8a5a00;
   --danger: #b0262b;
-  --focus: #2c5a94;
+  --focus: #28579a;
   --selection: rgb(44 90 148 / 0.22);
-  --margin-rule: #c9c9bf;
 
-  --band: #15181f;
-  --band-ink: #e8eaee;
+  --d-network: #1f5fd0;
+  --d-messaging: #b5266f;
+  --d-support: #0a756c;
+  --d-dev: #6d3fd6;
+  --d-security: #965300;
+
+  --band: #1b2036;
+  --band-ink: #eceef5;
   --band-muted: #b4bac6;
   --band-accent: #b9a2ff;
 }
@@ -221,12 +247,11 @@
   :root {
     --line: CanvasText;
     --line-strong: CanvasText;
-    --margin-rule: CanvasText;
   }
 }
 
 /* ---- base.css ---- */
-/* Styles de base (ADR 0014) : réinitialisation légère, typographie, focus, lien d'évitement, feuille de classeur et curseur du site.
+/* Styles de base (ADR 0020) : réinitialisation légère, typographie, focus, lien d'évitement, feuille de classeur et curseur du site.
  * Dépend de tokens.css. */
 
 *,
@@ -244,9 +269,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--desk);
+  background: var(--canvas);
   color: var(--body);
   font-family: var(--font-sans);
+  font-size-adjust: from-font; /* la police de secours prend la même taille apparente : pas de saut à l'arrivée d'Archivo */
   font-size: var(--text-base);
   line-height: var(--leading-body);
   font-optical-sizing: auto;
@@ -273,15 +299,16 @@ h4 {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 650;
+  font-stretch: var(--wide);
   line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--text-display);
-  font-weight: 650;
-  line-height: 1;
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: var(--tracking-display);
 }
 h2 {
@@ -379,7 +406,7 @@ hr {
   padding: var(--space-3) var(--space-4);
   background: var(--ink);
   color: var(--canvas);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: var(--text-sm);
   transform: translateY(-200%);
@@ -388,13 +415,11 @@ hr {
   transform: none;
 }
 
-/* ---------- Colonne de page ----------
- * La page est une colonne centrée sur le fond (ADR 0016) : plus de marge de classeur ni de perforations. Les classes .sheet et
- * .sheet-in restent les points d'ancrage de la mise en page (lot 2 : renommage éventuel). */
+/* ---------- Page ----------
+ * La page occupe toute la largeur, sans bandes latérales (ADR 0020). Un seul bord gauche : celui de .container ; aucun bloc ne
+ * rentre ni ne sort de quelques pixels. */
 .sheet {
   position: relative;
-  max-width: var(--sheet);
-  margin-inline: auto;
   background: var(--canvas);
 }
 .sheet-in {
@@ -482,7 +507,7 @@ hr {
 }
 
 /* ---- components.css ---- */
-/* Composants (ADR 0016, « console d'ingénieur ») : classes simples, partagées par les composants Astro et les pages.
+/* Composants (ADR 0020, « la baie de brassage ») : classes simples, partagées par les composants Astro et les pages.
  * Vocabulaire : rubrique, badge, annotation, numéro de ticket, ligne de registre, carte. Aucune couleur en dur : tout vient
  * des tokens. Pas d'ombre sauf palette de recherche et modales. */
 
@@ -559,7 +584,7 @@ hr {
   align-items: center;
   gap: var(--space-2);
   min-height: var(--target);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -583,9 +608,10 @@ hr {
 /* Libellé : ligne de mono en sourdine (catégories, dates, métadonnées). Pas de capitales ni d'espacement des lettres. */
 .label {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 400;
+  font-stretch: 100%;
   line-height: 1.5;
 }
 /* Voyant : petit rond plein devant un libellé (décoratif) */
@@ -616,6 +642,51 @@ hr {
   font-size: var(--text-base);
   line-height: 1.4;
 }
+/* Fiche de câble : petite prise à la couleur du domaine, toujours suivie du nom du domaine (data-d : lib/domains.ts) */
+.plug {
+  display: inline-flex;
+  align-items: baseline; /* la prise se pose sur la première ligne, même si le nom en prend deux */
+  gap: 0.5em;
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.plug::before {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--d, var(--muted));
+  clip-path: polygon(0 26%, 28% 26%, 28% 0, 72% 0, 72% 26%, 100% 26%, 100% 100%, 0 100%);
+}
+[data-d='network'] {
+  --d: var(--d-network);
+}
+[data-d='messaging'] {
+  --d: var(--d-messaging);
+}
+[data-d='support'] {
+  --d: var(--d-support);
+}
+[data-d='dev'] {
+  --d: var(--d-dev);
+}
+[data-d='security'] {
+  --d: var(--d-security);
+}
+/* Dans un titre de section, la prise suit la taille du titre */
+.rubric h2.plug {
+  color: var(--ink);
+  font-size: var(--text-2xl);
+}
+.rubric h2.plug::before {
+  width: 0.62em;
+  height: 0.62em;
+}
+@media (forced-colors: active) {
+  .plug::before {
+    background: CanvasText;
+  }
+}
 /* Badge de statut : pilule, toujours un mot (jamais un symbole seul). Nom historique : .stamp. */
 .stamp {
   display: inline-block;
@@ -623,7 +694,7 @@ hr {
   border: 1px solid var(--line-strong);
   border-radius: 99px;
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
   line-height: 1.5;
@@ -641,7 +712,7 @@ hr {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
   line-height: 1.7;
 }
@@ -691,15 +762,13 @@ hr {
   margin-bottom: var(--space-3);
 }
 
-/* ---------- Rubrique : filet fin, titre, mention en mono à droite ---------- */
+/* ---------- Rubrique : titre de section, mention ou lien à droite ---------- */
 .rubric {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
 }
 .rubric h2,
 .rubric .rubric-title {
@@ -707,7 +776,7 @@ hr {
 }
 .rubric-meta {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 /* Sur-titre posé sur un filet : nomme une section sans la numéroter */
@@ -716,7 +785,7 @@ hr {
   align-items: center;
   gap: var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .rule-label::after {
@@ -730,26 +799,24 @@ hr {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .ledger-list > li {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .ledger-row {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-5);
   align-items: baseline;
-  padding: var(--space-4) var(--space-2);
+  padding-block: var(
+    --space-4
+  ); /* aucun retrait latéral : la ligne tient sur le bord gauche de la page */
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease);
-}
-.ledger-row:hover {
-  background: var(--surface);
 }
 .ledger-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -758,22 +825,31 @@ hr {
   color: var(--ink);
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: var(--leading-tight);
+  font-weight: 650;
+  font-stretch: var(--wide);
+  line-height: 1.25;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+}
+/* Un titre de niveau h2 ou h3 dans une ligne garde le corps de la ligne */
+.ledger-title :is(h2, h3) {
+  font: inherit;
+  letter-spacing: inherit;
 }
 .ledger-row:hover .ledger-title {
   text-decoration-color: var(--accent);
 }
 .ledger-sub {
   display: block;
+  max-width: 72ch;
   margin-top: var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.5;
 }
 .ledger-arrow {
   color: var(--ink);
@@ -795,7 +871,7 @@ hr {
 }
 .field label {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -847,7 +923,7 @@ hr {
   border: 0;
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   cursor: pointer;
 }
@@ -877,25 +953,24 @@ hr {
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line-strong);
-  border-left: 6px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--body);
 }
 .alert-title {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
 }
 .alert-ok {
-  border-left-color: var(--ok);
+  border-color: var(--ok);
 }
 .alert-warn {
-  border-left-color: var(--warn);
+  border-color: var(--warn);
 }
 .alert-danger {
-  border-left-color: var(--danger);
+  border-color: var(--danger);
 }
 .alert-ok .alert-title {
   color: var(--ok);
@@ -910,8 +985,8 @@ hr {
 /* ---------- Tableaux : à placer dans .table-wrap (région focusable, tabindex="0", nommée) pour défiler sans élargir la page ---------- */
 .table-wrap {
   overflow-x: auto;
-  border-top: var(--stroke) solid var(--ink);
-  border-bottom: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 .table {
   width: 100%;
@@ -921,7 +996,7 @@ hr {
 .table caption {
   padding: var(--space-3) 0;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-align: left;
 }
@@ -933,11 +1008,18 @@ hr {
   vertical-align: top;
 }
 .table thead th {
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
+}
+/* Première et dernière colonnes calées sur les bords du bloc : le tableau s'aligne sur le texte de la page */
+.table :is(th, td):first-child {
+  padding-left: 0;
+}
+.table :is(th, td):last-child {
+  padding-right: 0;
 }
 .table tbody tr:last-child > * {
   border-bottom: 0;
@@ -953,7 +1035,7 @@ hr {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-decoration: none;
   cursor: pointer;
@@ -979,7 +1061,7 @@ hr {
 /* ---------- Fil d'Ariane : séparateur décoratif, cibles de 44 px ---------- */
 .crumbs {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .crumbs ol {
@@ -1039,7 +1121,7 @@ hr {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-decoration: none;
 }

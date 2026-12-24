@@ -1,4 +1,4 @@
-/* Styles des outils en ligne (ADR 0014) : pages d'outil et composants Preact. Un outil est une fiche (bon de travail) :
+/* Styles des outils en ligne (ADR 0020) : pages d'outil et composants Preact. Un outil est une fiche (bon de travail) :
  * cadre d'encre, champs étiquetés en mono, résultat en relevé. Couleurs : uniquement les tokens de @grichard/ui, sauf les aperçus du
  * générateur de QR code (fond blanc ou noir : ce sont des données, pas du thème). Les classes « tool-* » de l'index et de la page
  * d'outil sont en fin de feuille. */
@@ -9,7 +9,7 @@
   gap: var(--space-5);
   padding: var(--space-5);
   background: var(--raised);
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 @media (min-width: 48rem) {
@@ -58,7 +58,7 @@ form .note::before {
   display: flex;
   gap: var(--space-1);
   overflow-x: auto;
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 .tab {
   flex: none;
@@ -68,7 +68,7 @@ form .note::before {
   border-bottom: 4px solid transparent;
   background: none;
   color: var(--body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
   cursor: pointer;
@@ -168,7 +168,7 @@ legend {
   padding: 0;
   margin-bottom: var(--space-2);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -188,7 +188,7 @@ legend {
 }
 .kv-row dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -255,7 +255,7 @@ legend {
 }
 /* Mot de gravité visible : la forme de l'icône et ce mot portent le sens, la couleur ne fait que le souligner */
 .finding-status {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
 }
@@ -276,7 +276,7 @@ legend {
 .filedrop-label {
   margin-bottom: var(--space-2);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -335,14 +335,14 @@ legend {
 .data-table th,
 .data-table td {
   padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 .data-table th {
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
   white-space: nowrap;
@@ -356,7 +356,7 @@ legend {
   margin-top: var(--space-4);
 }
 .faq {
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .faq details {
   border-bottom: 1px solid var(--line-strong);
@@ -383,7 +383,7 @@ legend {
   flex: none;
   width: 1.25rem;
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 600;
   text-align: center;
 }
@@ -481,7 +481,7 @@ legend {
   justify-content: space-between;
   margin-bottom: var(--space-1);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -697,7 +697,8 @@ legend {
   border-radius: var(--radius-sm);
 }
 .stat-card.is-accent {
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: var(--raised);
   box-shadow: inset 0 -4px 0 var(--accent);
 }
@@ -894,7 +895,7 @@ legend {
   border-radius: var(--radius-sm);
   background: var(--raised);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   cursor: pointer;
 }
@@ -928,7 +929,6 @@ legend {
 .alert-box {
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--danger);
-  border-left-width: 6px;
   border-radius: var(--radius-sm);
   color: var(--danger);
   font-weight: 600;
@@ -1009,7 +1009,7 @@ legend {
   justify-items: center;
   min-width: 9rem;
   padding: var(--space-4) var(--space-5);
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
 }
@@ -1213,7 +1213,8 @@ legend {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: var(--raised);
 }
 .qr-preview-head {
@@ -1334,12 +1335,12 @@ legend {
 }
 .qr-warn {
   padding: var(--space-3);
-  border: 1px solid var(--line-strong);
-  border-left: 6px solid var(--warn);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 .qr-warn-error {
-  border-left-color: var(--danger);
+  border-color: var(--danger);
 }
 
 @media (max-width: 62rem) {
@@ -1394,7 +1395,7 @@ legend {
   margin-bottom: var(--space-2);
   padding: 0;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -1524,7 +1525,10 @@ legend {
   padding-bottom: var(--space-6);
 }
 .tool-tasks {
-  margin-bottom: var(--space-6);
+  margin-top: var(--space-7);
+}
+.tool-tasks-list li {
+  display: grid; /* le filet tombe à la même hauteur sur toute la rangée */
 }
 .tool-tasks .rubric {
   margin-bottom: var(--space-3);
@@ -1541,18 +1545,10 @@ legend {
   justify-content: space-between;
   gap: var(--space-3);
   min-height: var(--target);
-  padding: var(--space-2) var(--space-2);
+  padding-block: var(--space-2);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-}
-.tool-tasks-list a::after {
-  content: '→';
-  color: var(--muted);
-  font-family: var(--font-mono);
-}
-.tool-tasks-list a:hover::after {
-  color: var(--accent);
 }
 @media (min-width: 48rem) {
   .tool-tasks-list {
@@ -1578,7 +1574,7 @@ legend {
 }
 .tool-filter-status {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .tool-groups-nav ul {
@@ -1589,6 +1585,9 @@ legend {
   padding: 0;
   list-style: none;
 }
+.tool-groups-nav .plug {
+  color: inherit;
+}
 .tool-groups-nav a {
   display: inline-flex;
   align-items: center;
@@ -1598,7 +1597,7 @@ legend {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   text-decoration: none;
 }
@@ -1627,7 +1626,7 @@ legend {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .tool-row {
   position: relative;
@@ -1635,19 +1634,8 @@ legend {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-1) var(--space-5);
   align-items: baseline;
-  padding: var(--space-4) var(--space-2);
-  border-bottom: 1px solid var(--line-strong);
-  transition: background-color var(--duration-fast) var(--ease);
-}
-.tool-row:hover {
-  background: var(--surface);
-}
-.tool-row-ref {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-variant-numeric: tabular-nums;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
 }
 .tool-row-title {
   font-size: var(--text-xl);
@@ -1678,34 +1666,31 @@ legend {
   display: block;
   margin-top: var(--space-1);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .tool-row-arrow {
   grid-column: 2;
-  grid-row: 2 / span 2;
+  grid-row: 1 / span 2;
   align-self: center;
   color: var(--ink);
 }
 @media (min-width: 56rem) {
   .tool-row {
-    grid-template-columns: 5rem minmax(0, 22rem) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto;
     align-items: baseline;
   }
-  .tool-row-ref {
-    grid-column: 1;
-  }
   .tool-row-title {
-    grid-column: 2;
+    grid-column: 1;
     /* en colonne, un cran plus petit : le nom tient sur une ou deux lignes au lieu de trois */
     font-size: var(--text-lg);
     line-height: var(--leading-tight);
   }
   .tool-row-text {
-    grid-column: 3;
+    grid-column: 2;
   }
   .tool-row-arrow {
-    grid-column: 4;
+    grid-column: 3;
     grid-row: 1;
     align-self: baseline;
   }
@@ -1735,13 +1720,13 @@ legend {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .tool-what > li {
   display: grid;
   gap: var(--space-1) var(--space-5);
   padding: var(--space-4) var(--space-2);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .tool-what h3 {
   font-size: var(--text-lg);
@@ -1771,7 +1756,7 @@ legend {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .ps-parts li {
   display: grid;
@@ -1829,8 +1814,9 @@ legend {
   overflow-wrap: anywhere;
 }
 .bl-listing {
-  padding: var(--space-3) 0 var(--space-3) var(--space-4);
-  border-left: 2px solid var(--line-strong);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--sunk);
   overflow-wrap: anywhere;
 }
 .bl-link svg {

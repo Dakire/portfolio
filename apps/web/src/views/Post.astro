@@ -27,7 +27,7 @@ import {
 import { ROUTES, SITE, UI, type Alternates, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/base';
 import { postLd } from '../lib/seo';
-import { ticketOf } from '../lib/ticket';
+import { categoryDomain } from '../lib/domains';
 import '../styles/blog.css';
 
 interface Props {
@@ -42,7 +42,6 @@ const SEVERITY_LABEL = {
   fixed: { fr: 'Correctif disponible', en: 'Fix available' },
 } as const;
 const { post } = Astro.props;
-const ticket = ticketOf(post.data.date, post.data.category);
 const lang: Lang = post.lang;
 const t = PORTFOLIO_DATA[lang].blog;
 const ui = UI[lang];
@@ -156,8 +155,10 @@ const crumbs = [
       data-copy-fail={lang === 'fr' ? 'Échec' : 'Failed'}
     >
       <header class="stack page-hero post-head">
-        <p class="ticket post-ticket">
-          <b>{ticket}</b>
+        <p class="plug" data-d={categoryDomain(post.data.category)}>
+          <a href={categoryPath(lang, post.data.category)}>
+            {CATEGORIES[post.data.category]?.[lang]}
+          </a>
         </p>
         <h1>
           {titleSegments(post.data.title).map((s) =>
@@ -188,14 +189,6 @@ const crumbs = [
               </dd>
             </div>
           )}
-          <div>
-            <dt class="label">{lang === 'fr' ? 'Rubrique' : 'Topic'}</dt>
-            <dd>
-              <a href={categoryPath(lang, post.data.category)}>
-                {CATEGORIES[post.data.category]?.[lang]}
-              </a>
-            </dd>
-          </div>
           <div>
             <dt class="label">{lang === 'fr' ? 'Lecture' : 'Reading'}</dt>
             <dd>
@@ -342,13 +335,13 @@ const crumbs = [
           {related.map((p) => (
             <li>
               <a class="ledger-row" href={postPath(p.lang, p.slug)}>
-                <span class="ledger-meta">{ticketOf(p.data.date, p.data.category)}</span>
+                <span class="ledger-meta plug" data-d={categoryDomain(p.data.category)}>
+                  {CATEGORIES[p.data.category]?.[p.lang]}
+                </span>
                 <span class="ledger-title">
                   <TitleText text={p.data.title} />
                   <span class="ledger-sub">
                     <time datetime={isoDate(p.data.date)}>{formatDate(p.data.date, p.lang)}</time>
-                    {' · '}
-                    {CATEGORIES[p.data.category]?.[p.lang]}
                   </span>
                 </span>
                 <span class="ledger-arrow" aria-hidden="true">

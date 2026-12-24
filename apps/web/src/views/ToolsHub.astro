@@ -7,6 +7,7 @@ import '../styles/tools.css';
 import { ROUTES, routeAlternates, type Lang } from '../lib/i18n';
 import { HUB, TOOL_GROUPS, TOOL_TASKS } from '../tools/hub';
 import { TOOLS, findTool, toolPath, toolUi } from '../tools/registry';
+import { toolGroupDomain } from '../lib/domains';
 import { breadcrumbLd } from '../lib/seo';
 
 interface Props {
@@ -73,6 +74,20 @@ const ld = {
       </p>
       <p class="tool-filter-status" role="status" data-tool-filter-status></p>
     </div>
+    <nav class="tool-groups-nav" aria-label={hub.groupsLabel}>
+      <ul role="list">
+        {TOOL_GROUPS.map((group) => (
+          <li>
+            <a href={`#${group.id}`}>
+              <span class="plug" data-d={toolGroupDomain(group.id)}>
+                {group[lang].title}
+              </span>
+              <span class="tool-groups-count">{group.tools.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <section class="tool-tasks" aria-labelledby="tasks-title">
       <div class="rubric">
         <h2 id="tasks-title">{hub.tasksTitle}</h2>
@@ -86,24 +101,14 @@ const ld = {
         ))}
       </ul>
     </section>
-    <nav class="tool-groups-nav" aria-label={hub.groupsLabel}>
-      <ul role="list">
-        {TOOL_GROUPS.map((group) => (
-          <li>
-            <a href={`#${group.id}`}>
-              {group[lang].title}
-              <span class="tool-groups-count">{group.tools.length}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </div>
   {TOOL_GROUPS.map((group) => (
     <section class="tool-group" id={group.id} aria-labelledby={`${group.id}-title`} data-tool-group>
       <div class="container">
         <div class="rubric">
-          <h2 id={`${group.id}-title`}>{group[lang].title}</h2>
+          <h2 id={`${group.id}-title`} class="plug" data-d={toolGroupDomain(group.id)}>
+            {group[lang].title}
+          </h2>
           <p class="rubric-meta">
             {group.tools.length} {lang === 'fr' ? 'outils' : 'tools'}
           </p>

@@ -1,0 +1,84 @@
+---
+// Baie de brassage (ADR 0020) : à gauche une prise par domaine de compétence, à droite les réalisations, reliées par les câbles
+// du domaine dont elles relèvent. Tout vient du profil (skill, alsoSkill) : aucun lien n'est inventé.
+// Deux listes de liens ordinaires ; les câbles sont décoratifs (aria-hidden), chaque réalisation porte le nom de ses domaines.
+// Les rangées de chaque liste ont la même hauteur (home.css) : le dessin, étiré sur la hauteur de la baie, tombe sur les prises.
+import type { ProfileText, Project } from '../data/profile';
+import { DOMAIN_NAME } from '../lib/domains';
+import { ROUTES, projectPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  skills: ProfileText['skills'];
+  projects: Project[];
+}
+const { lang, skills, projects } = Astro.props;
+const names = DOMAIN_NAME[lang];
+const label =
+  lang === 'fr'
+    ? { left: 'Domaines de compétence', right: 'Réalisations' }
+    : { left: 'Areas of expertise', right: 'Projects' };
+const domainsOf = (p: Project) => (p.alsoSkill ? [p.skill, p.alsoSkill] : [p.skill]);
+const cables = projects.flatMap((project, j) =>
+  domainsOf(project).map((id) => ({ id, i: skills.findIndex((s) => s.id === id), j })),
+);
+const y = (index: number, total: number) => (((index + 0.5) / total) * 100).toFixed(2);
+---
+
+<div class="rack">
+  <div class="rack-side">
+    <h3 class="rack-title">{label.left}</h3>
+    <ul class="rack-list rack-domains" role="list">
+      {skills.map((skill) => (
+        <li>
+          <a class="rack-port" href={`${ROUTES[lang].skills}#${skill.id}`} data-d={skill.id}>
+            <span class="rack-text">
+              <b>{skill.category}</b>
+              <span class="rack-sub">{skill.short}</span>
+            </span>
+            <span class="rack-jack" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <svg
+    class="rack-cables"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {cables.map((c) => (
+      <path
+        data-d={c.id}
+        d={`M0 ${y(c.i, skills.length)}C55 ${y(c.i, skills.length)} 45 ${y(c.j, projects.length)} 100 ${y(c.j, projects.length)}`}
+      />
+    ))}
+  </svg>
+  <div class="rack-side">
+    <h3 class="rack-title">{label.right}</h3>
+    <ul class="rack-list rack-projects" role="list">
+      {projects.map((project) => (
+        <li>
+          <a
+            class="rack-port"
+            href={projectPath(lang, project.slug)}
+            data-d={project.skill}
+            data-also={project.alsoSkill}
+          >
+            <span class="rack-jack" aria-hidden="true" />
+            <span class="rack-text">
+              <b>{project.title}</b>
+              <span class="rack-sub">
+                {domainsOf(project)
+                  .map((id) => names[id])
+                  .join(', ')}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

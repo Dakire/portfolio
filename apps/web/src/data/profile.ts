@@ -44,6 +44,8 @@ export interface Project {
   /** Segment d'URL, identique en français et en anglais (/projets/<slug>/ et /en/projects/<slug>/). */
   slug: string;
   skill: SkillId;
+  /** Second domaine réellement couvert (câble de plus sur la baie de l'accueil), s'il ressort de la description. */
+  alsoSkill?: SkillId;
   title: string;
   desc: string;
   tags: string[];
@@ -152,7 +154,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
     aboutInterestsTitle: 'En dehors du travail',
     aboutInterests:
       "Je suis curieux de nature : j'aime explorer et tester les nouvelles technologies. En dehors de l'informatique, je suis passionné d'automobile, de Formule 1 et de BMW.",
-    skillsTitle: "Domaines d'expertise",
+    skillsTitle: 'Domaines d’expertise',
     skillsIntro:
       'Cinq domaines, du réseau au support. Chacun renvoie vers ce qui le prouve : réalisations, articles, outils et cheatsheets.',
     skills: [
@@ -271,6 +273,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
       {
         slug: 'homelab-proxmox',
         skill: 'network',
+        alsoSkill: 'security',
         kind: 'perso',
         featured: true,
         title: 'Homelab Proxmox, OPNsense et WireGuard',
@@ -627,6 +630,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
       {
         slug: 'homelab-proxmox',
         skill: 'network',
+        alsoSkill: 'security',
         kind: 'perso',
         featured: true,
         title: 'Proxmox, OPNsense and WireGuard homelab',

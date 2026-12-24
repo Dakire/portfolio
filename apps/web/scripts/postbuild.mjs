@@ -37,6 +37,17 @@ const CATEGORIES = {
   },
 };
 
+/** Rubrique -> domaine (couleur de prise) : même table que src/lib/domains.ts, à tenir à jour ensemble. */
+const CATEGORY_DOMAIN = {
+  messagerie: 'messaging',
+  migration: 'messaging',
+  dns: 'network',
+  securite: 'security',
+  'poste-de-travail': 'support',
+  web: 'dev',
+  ia: 'dev',
+};
+
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -71,36 +82,47 @@ async function articles() {
         lang,
         title: fm.title,
         kicker: CATEGORIES[lang][fm.category] ?? 'Blog',
+        domain: CATEGORY_DOMAIN[fm.category],
       });
     }
   }
   return out;
 }
 
-const titleSize = (title) => (title.length <= 42 ? 76 : title.length <= 72 ? 64 : 52);
+const titleSize = (title) => (title.length <= 42 ? 72 : title.length <= 72 ? 60 : 50);
 
-const html = ({ title, kicker, lang }, fonts) => `<!doctype html>
+/* Couleurs de packages/ui/src/tokens.css, thème sombre (ADR 0020) : une prise par domaine, celle de la page est branchée */
+const PLUGS = [
+  ['network', '#7eb0ff'],
+  ['messaging', '#f58ac0'],
+  ['support', '#4fcabb'],
+  ['dev', '#ab91fb'],
+  ['security', '#efb04d'],
+];
+const plug = (color) =>
+  `<svg viewBox="0 0 28 28"><path fill="${color}" d="M0 7h8V0h12v7h8v21H0z"/></svg>`;
+
+const html = ({ title, kicker, lang, domain }, fonts) => `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><style>
-  @font-face { font-family: 'Text'; font-weight: 200 800; font-style: normal; src: url(${fonts.text}) format('woff2-variations'); }
-  @font-face { font-family: 'Text'; font-weight: 200 800; font-style: italic; src: url(${fonts.textItalic}) format('woff2-variations'); }
-  @font-face { font-family: 'Mono'; font-weight: 500; src: url(${fonts.mono}) format('woff2'); }
+  @font-face { font-family: 'Text'; font-weight: 100 900; font-stretch: 62% 125%; src: url(${fonts.text}) format('woff2-variations'); }
   * { box-sizing: border-box; margin: 0; }
-  /* Thème sombre de packages/ui/src/tokens.css (ADR 0016) : fond #0f1115, filet #262b36, texte #e8eaee, accent violet #a78bfa */
-  body { width: ${SIZE.width}px; height: ${SIZE.height}px; overflow: hidden; background: #0f1115; position: relative;
-    font-family: 'Text', system-ui, sans-serif; color: #e8eaee; }
-  .frame { position: absolute; inset: 56px 72px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { font: 600 36px 'Text', system-ui, sans-serif; letter-spacing: -.02em; border-bottom: 1px solid #262b36; padding-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline; }
-  .brand span { font: 500 20px 'Mono', ui-monospace, monospace; color: #9aa1af; letter-spacing: 0; }
-  .kicker { color: #a78bfa; font: 500 22px 'Mono', ui-monospace, monospace; margin-bottom: 20px; }
-  h1 { font: 600 ${titleSize(title)}px/1.05 'Text', system-ui, sans-serif; letter-spacing: -.035em; max-width: 960px;
+  body { width: ${SIZE.width}px; height: ${SIZE.height}px; overflow: hidden; background: #11131c; position: relative;
+    font-family: 'Text', system-ui, sans-serif; color: #eceef5; }
+  .frame { position: absolute; inset: 60px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { display: flex; justify-content: space-between; align-items: baseline; font-size: 34px; font-weight: 700; font-stretch: 116%; letter-spacing: -.015em; }
+  .brand span { font-size: 26px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: #9ca4b8; }
+  .kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; font-size: 28px; color: #9ca4b8; }
+  .kicker svg { width: 26px; height: 26px; }
+  h1 { font-size: ${titleSize(title)}px; line-height: 1.06; font-weight: 700; font-stretch: 116%; letter-spacing: -.02em; max-width: 1040px; text-wrap: balance;
     display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .foot { display: flex; justify-content: space-between; align-items: center; font: 400 24px 'Text', system-ui, sans-serif; color: #9aa1af; }
-  .foot i { font-style: normal; border: 1px solid #353b49; border-radius: 99px; color: #a78bfa; padding: 4px 18px; font: 500 18px 'Mono', ui-monospace, monospace; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: #9ca4b8; }
+  .foot div { display: flex; gap: 14px; }
+  .foot svg { width: 30px; height: 30px; }
 </style></head><body>
   <div class="frame">
     <div class="brand">Guillaume Richard<span>grichard.eu</span></div>
-    <div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1></div>
-    <div class="foot"><span>Technicien informatique et systèmes numériques</span><i>guillaume@grichard.eu:~$</i></div>
+    <div><p class="kicker">${plug(PLUGS.find(([id]) => id === domain)?.[1] ?? '#9ca4b8')}${esc(kicker)}</p><h1>${esc(title)}</h1></div>
+    <div class="foot"><span>${lang === 'fr' ? 'Technicien informatique et systèmes numériques' : 'IT and digital systems technician'}</span><div>${PLUGS.map(([id, color]) => plug(!domain || id === domain ? color : '#39415f')).join('')}</div></div>
   </div>
 </body></html>`;
 
@@ -135,7 +157,13 @@ async function pageCards() {
   const file = join(DIST, 'og-cards.json');
   try {
     const cards = JSON.parse(await readFile(file, 'utf-8'));
-    return cards.map((c) => ({ slug: c.slug, lang: c.lang, title: c.title, kicker: c.kicker }));
+    return cards.map(({ slug, lang, title, kicker, domain }) => ({
+      slug,
+      lang,
+      title,
+      kicker,
+      domain,
+    }));
   } catch {
     return [];
   } finally {
@@ -154,9 +182,7 @@ async function ogImages() {
     return file ? `./_astro/${file}` : '';
   };
   const fonts = {
-    text: font(/^geist-latin-wght-normal\..*\.woff2$/),
-    textItalic: font(/^geist-latin-wght-normal\..*\.woff2$/),
-    mono: font(/^ibm-plex-mono-latin-500-normal\..*\.woff2$/),
+    text: font(/^archivo-latin-wdth-normal\..*\.woff2$/),
   };
   const tmp = join(DIST, '.og-render.html');
   let browser;

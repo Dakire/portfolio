@@ -1,5 +1,5 @@
-/* Accueil (ADR 0016) : hero à deux colonnes (texte, aperçu en ligne de commande), sections séparées par un filet.
- * Répartition : base sombre minimaliste (60 %), structure en sections (25 %), touche terminal (15 %, prompt et mono). */
+/* Accueil (ADR 0020) : nom et métier, baie de brassage (domaines reliés aux réalisations), puis articles, outils, présentation,
+ * parcours et contact. La baie est le seul élément marquant ; le reste est calme. */
 
 .hm-section {
   padding-top: var(--space-section);
@@ -10,112 +10,221 @@
 .hm-subhead {
   margin-bottom: var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 500;
+  font-stretch: 100%;
   letter-spacing: 0;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero : le nom et le métier sur toute la largeur, puis la phrase et les actions ---------- */
 .hm-hero {
   padding-block: var(--space-7) 0;
 }
-.hm-hero-grid {
+.hm-title {
   display: grid;
-  gap: var(--space-7);
-  align-items: center;
+  gap: var(--space-2);
+  max-width: none;
 }
 .hm-name {
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-}
-.hm-first,
-.hm-last {
-  display: inline;
+  font-size: clamp(2.375rem, 1.1rem + 5.4vw, 5.5rem);
+  line-height: 1;
 }
 .hm-role {
-  margin-top: var(--space-4);
-  color: var(--pen);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  color: var(--muted);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.hm-intro {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+  margin-top: var(--space-6);
 }
 .hm-pitch {
-  max-width: 52ch;
-  margin-top: var(--space-4);
-  color: var(--muted);
+  max-width: 44ch;
+  color: var(--body);
   font-size: var(--text-lg);
-  line-height: 1.55;
+  line-height: 1.5;
+}
+.hm-act {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
 }
 .hm-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-5);
 }
-.hm-social {
-  margin-top: var(--space-5);
+
+/* ---------- Baie de brassage (components/PatchPanel.astro) : la façade est sombre dans les deux thèmes ---------- */
+.hm-patch {
+  padding-top: var(--space-7);
 }
-.hm-prompt {
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: 1.9;
+.hm-patch .rubric {
+  margin-bottom: var(--space-4);
 }
-.hm-ps {
-  color: var(--muted);
-}
-.hm-ps b {
-  color: var(--accent);
-  font-weight: 500;
-}
-.hm-prompt ul {
-  margin: var(--space-1) 0 var(--space-3);
-  padding: 0;
-  list-style: none;
-}
-.hm-prompt li a {
+.hm-patch .rubric-meta {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.rack {
+  --d-network: var(--rack-network);
+  --d-messaging: var(--rack-messaging);
+  --d-support: var(--rack-support);
+  --d-dev: var(--rack-dev);
+  --d-security: var(--rack-security);
+  --focus: var(--rack-ink);
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--rack);
+  color: var(--rack-ink);
+}
+.rack-side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.rack-title {
+  padding-bottom: var(--space-3);
+  color: var(--rack-muted);
+  font-size: var(--text-label);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.rack-list {
+  display: grid;
+  grid-auto-rows: 1fr; /* rangées égales : les câbles tombent au milieu de chaque prise */
+}
+.rack-port {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-3);
-  min-height: var(--target);
   align-items: center;
-  margin-inline: calc(-1 * var(--space-2));
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-sm);
-  color: var(--ink);
+  height: 100%;
+  min-height: 3.5rem;
+  padding-block: var(--space-1);
+  color: var(--rack-ink);
   text-decoration: none;
-  transition: background var(--duration) var(--ease);
 }
-.hm-prompt li a:hover {
-  background: var(--raised);
+.rack-domains .rack-jack {
+  order: -1;
 }
-.hm-dim {
-  color: var(--muted);
-  text-align: right;
+.rack-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
 }
-.hm-caret {
-  display: inline-block;
-  width: 0.5rem;
-  height: 1.1em;
-  background: var(--accent);
-  vertical-align: -0.2em;
-  animation: hm-blink 1.1s steps(1) infinite;
+.rack-text b {
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration) var(--ease);
 }
-@keyframes hm-blink {
-  50% {
-    opacity: 0;
+.rack-port:is(:hover, :focus-visible) b {
+  text-decoration-color: var(--d);
+}
+.rack-sub {
+  color: var(--rack-muted);
+  font-size: var(--text-label);
+  line-height: 1.35;
+}
+/* Prise RJ45 : logement sombre, fiche du câble à la couleur du domaine */
+.rack-jack {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--rack-line);
+  border-radius: var(--radius-sm);
+  background: var(--rack-hole);
+}
+.rack-jack::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  background: var(--d);
+  clip-path: polygon(0 26%, 28% 26%, 28% 0, 72% 0, 72% 26%, 100% 26%, 100% 100%, 0 100%);
+}
+/* Réalisation à deux domaines : la fiche porte les deux couleurs */
+.rack-port[data-also='security'] {
+  --d-also: var(--d-security);
+}
+.rack-port[data-also] .rack-jack::before {
+  background: linear-gradient(90deg, var(--d) 50%, var(--d-also) 50%);
+}
+.rack-cables {
+  display: none;
+}
+@media (min-width: 60rem) {
+  .hm-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rack {
+    grid-template-columns: minmax(0, 6fr) minmax(8rem, 4fr) minmax(0, 6fr);
+    gap: 0;
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+  .rack-domains .rack-port {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rack-domains .rack-jack {
+    order: 0;
+  }
+  .rack-side:last-child .rack-title {
+    padding-left: calc(1.75rem + var(--space-3)); /* aligné sur le texte, après la prise */
+  }
+  .rack-cables {
+    display: block;
+    align-self: end;
+    width: 100%;
+    height: calc(100% - var(--rack-head));
+    overflow: visible;
+  }
+  .rack {
+    --rack-head: calc(var(--text-label) * 1.12 + var(--space-3)); /* hauteur du titre de colonne */
+  }
+  .rack-cables path {
+    fill: none;
+    stroke: var(--d);
+    stroke-width: 5;
+    stroke-linecap: butt;
+    vector-effect: non-scaling-stroke;
+    transition: opacity var(--duration) var(--ease);
+  }
+  /* Un domaine ou une réalisation désignés : seuls leurs câbles restent allumés */
+  .rack:has([data-d='network']:is(a:hover, a:focus-visible)) path:not([data-d='network']),
+  .rack:has([data-d='messaging']:is(a:hover, a:focus-visible)) path:not([data-d='messaging']),
+  .rack:has([data-d='support']:is(a:hover, a:focus-visible)) path:not([data-d='support']),
+  .rack:has([data-d='dev']:is(a:hover, a:focus-visible)) path:not([data-d='dev']),
+  .rack:has([data-d='security']:is(a:hover, a:focus-visible)) path:not([data-d='security']) {
+    opacity: 0.14;
   }
 }
-.hm-open {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  font-size: var(--text-label);
+/* À l'arrivée sur la page, les câbles se tirent une fois, de gauche à droite */
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .rack-cables {
+    --cable: 900; /* plus long que le plus long câble, en pixels (trait non mis à l'échelle) */
+  }
+  .rack-cables path {
+    stroke-dasharray: var(--cable);
+    animation: rack-patch 900ms var(--ease) 100ms backwards;
+  }
+  @keyframes rack-patch {
+    from {
+      stroke-dashoffset: var(--cable);
+    }
+  }
 }
 
 /* ---------- Présentation ---------- */
@@ -147,123 +256,12 @@
 }
 .hm-facts dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .hm-facts dd {
   margin: 0;
   max-width: var(--measure);
-}
-
-/* ---------- Compétences : grille à filets, technologies en pastilles ---------- */
-.hm-skillgrid {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-}
-.hm-skillgrid li {
-  border-bottom: 1px solid var(--line);
-}
-.hm-skillgrid li:last-child {
-  border-bottom: 0;
-}
-.hm-skillgrid a {
-  display: grid;
-  align-content: start; /* titre et texte restent groupés en haut quand la case est plus haute que son contenu */
-  gap: var(--space-1);
-  height: 100%;
-  padding: var(--space-5);
-  color: var(--ink);
-  text-decoration: none;
-  transition: background var(--duration) var(--ease);
-}
-.hm-skillgrid a:hover {
-  background: var(--surface);
-}
-.hm-skillgrid b {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.hm-skillgrid span {
-  color: var(--muted);
-  font-size: var(--text-sm);
-}
-.hm-techs {
-  margin-top: var(--space-6);
-}
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.chip-list .chip {
-  min-height: 0;
-  padding: 0.15rem 0.7rem;
-  border-radius: 99px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-}
-
-/* ---------- Projets sélectionnés ---------- */
-.hm-projects {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hm-project {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    border-color var(--duration) var(--ease),
-    transform var(--duration) var(--ease);
-}
-.hm-project:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
-}
-.hm-project h3 {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.hm-project p {
-  color: var(--muted);
-  font-size: var(--text-sm);
-}
-.hm-project-skill,
-.hm-project-tags {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-}
-.hm-project-skill {
-  color: var(--pen);
-}
-.hm-project-tags {
-  margin-top: auto;
-  padding-top: var(--space-2);
 }
 
 /* ---------- Frise du parcours (components/CareerTimeline.astro) : règle des années, un trait par poste ---------- */
@@ -285,12 +283,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 .timeline-years li {
   padding-bottom: var(--space-1);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
 }
@@ -365,11 +363,6 @@
   margin-top: var(--space-5);
 }
 
-/* ---------- Terminal (provisoire : passe sur la page /terminal au lot 6) ---------- */
-.hm-terminal {
-  max-width: 62rem;
-}
-
 /* ---------- Contact ---------- */
 .hm-contact {
   padding: clamp(var(--space-6), 4vw, var(--space-8));
@@ -398,45 +391,14 @@
 
 /* ---------- Écrans larges ---------- */
 @media (min-width: 40rem) {
-  .hm-toolgroups,
-  .hm-projects {
+  .hm-toolgroups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hm-skillgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hm-skillgrid li {
-    border-right: 1px solid var(--line);
-  }
-  /* Nombre impair de domaines : le dernier occupe la rangée entière au lieu de laisser une case vide. */
-  .hm-skillgrid li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 }
 @media (min-width: 64rem) {
-  .hm-hero {
-    padding-top: var(--space-8);
-  }
-  .hm-hero-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: var(--space-8);
-  }
   .hm-about {
     grid-template-columns: minmax(0, 1fr) 16rem;
     gap: var(--space-8);
-  }
-  .hm-skillgrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  /* Trois colonnes : la dernière rangée incomplète s'étire jusqu'au bord (pas de case vide). */
-  .hm-skillgrid li:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-  .hm-skillgrid li:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-  }
-  .hm-skillgrid li:last-child:nth-child(3n + 2) {
-    grid-column: span 2;
   }
   .hm-toolgroups {
     grid-template-columns: repeat(4, minmax(0, 1fr));

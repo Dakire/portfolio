@@ -1,5 +1,6 @@
 ---
 // Accueil « Cheatsheets » : la liste des cheatsheets. Pas de recherche globale (trop de résultats mélangés) : chaque cheatsheet a la sienne.
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import '../styles/reference.css';
@@ -58,7 +59,7 @@ const ld = cheatsheetsHubLd(
               <span class="ledger-sub">{r.card}</span>
             </span>
             <span class="ledger-arrow" aria-hidden="true">
-              →
+              <Icon name="arrow" size={18} />
             </span>
           </a>
         </li>

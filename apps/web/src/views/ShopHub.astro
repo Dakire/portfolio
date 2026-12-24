@@ -1,6 +1,7 @@
 ---
 // Accueil de la boutique (ADR 0017) : produits, tous les tarifs (exigé par la revue de Paddle) et conditions.
 // Masquée tant que SHOP_OPEN est faux : noindex, hors sitemap, hors menu, aucun bouton d'achat.
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { crumbs } from '../lib/crumbs';
@@ -56,7 +57,7 @@ const trail = crumbs(lang, [], { label: t.title, path: routes.hub });
                 <span class="ledger-sub">{product.summary}</span>
               </span>
               <span class="ledger-arrow" aria-hidden="true">
-                →
+                <Icon name="arrow" size={18} />
               </span>
             </a>
           </li>
@@ -112,7 +113,7 @@ const trail = crumbs(lang, [], { label: t.title, path: routes.hub });
                 <span class="ledger-sub">{SHOP_LEGAL[lang][page].lead}</span>
               </span>
               <span class="ledger-arrow" aria-hidden="true">
-                →
+                <Icon name="arrow" size={18} />
               </span>
             </a>
           </li>

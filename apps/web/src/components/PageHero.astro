@@ -1,6 +1,7 @@
 ---
-// En-tête de page intérieure : fil d'Ariane, ticket (facultatif), titre, chapeau. La feuille commence ici (ADR 0014).
+// En-tête de page intérieure : fil d'Ariane, domaine (facultatif), titre, chapeau.
 import Breadcrumb from '@grichard/ui/components/Breadcrumb.astro';
+import type { SkillId } from '../data/profile';
 import { frSpaces, titleSegments } from '../lib/typo';
 
 interface Props {
@@ -8,18 +9,24 @@ interface Props {
   path?: string;
   title: string;
   lead?: string;
-  /** Ligne de ticket au-dessus du titre (ex. « GR-R03 · Réseau & Systèmes »). */
+  /** Domaine de compétence de la page, au-dessus du titre (prise de couleur et nom écrit). */
   kicker?: string;
+  /** Identifiant du domaine, pour la couleur de la prise. */
+  domain?: SkillId;
   /** Fil d'Ariane (voir lib/crumbs.ts) ; absent : pas de fil. */
   crumbs?: { label: string; items: { label: string; href?: string }[] };
 }
-const { title, lead, kicker, crumbs } = Astro.props;
+const { title, lead, kicker, domain, crumbs } = Astro.props;
 ---
 
 <header class="page-hero">
   <div class="container">
     {crumbs && <Breadcrumb label={crumbs.label} items={crumbs.items} />}
-    {kicker && <p class="ticket page-kicker">{kicker}</p>}
+    {kicker && (
+      <p class="plug page-kicker" data-d={domain}>
+        {kicker}
+      </p>
+    )}
     <h1>
       {titleSegments(title).map((s) => (s.keep ? <span class="nobreak">{s.text}</span> : s.text))}
     </h1>

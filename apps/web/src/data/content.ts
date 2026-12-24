@@ -16,6 +16,7 @@ export interface Portfolio extends ProfileText {
     | 'pageIntro'
     | 'pageDescription'
     | 'siteName'
+    | 'pageTitle'
     | 'home'
     | 'by'
     | 'related'
@@ -120,6 +121,7 @@ const BASE_DATA: Record<Lang, Omit<Portfolio, keyof ProfileText>> = {
       pageDescription:
         'Notes techniques sur la messagerie (SPF, DKIM, DMARC), le DNS, les migrations Microsoft 365 / Google Workspace et le poste de travail.',
       siteName: 'Blog de Guillaume Richard',
+      pageTitle: 'Blog informatique : messagerie, DNS et sécurité',
       home: 'Accueil',
       by: 'Par',
       related: 'À lire aussi',
@@ -242,6 +244,7 @@ const BASE_DATA: Record<Lang, Omit<Portfolio, keyof ProfileText>> = {
       pageDescription:
         'Technical notes on email (SPF, DKIM, DMARC), DNS, Microsoft 365 / Google Workspace migrations and the workstation.',
       siteName: "Guillaume Richard's blog",
+      pageTitle: 'IT blog: email, DNS and security',
       home: 'Home',
       by: 'By',
       related: 'Further reading',

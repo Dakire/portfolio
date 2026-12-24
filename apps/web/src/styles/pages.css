@@ -1,4 +1,4 @@
-/* Pages intérieures (ADR 0014) : Parcours (journal de bord), À propos (fiche d'identité), Compétences (domaines cochés), Réalisations
+/* Pages intérieures (ADR 0020) : Parcours (journal de bord), À propos (fiche d'identité), Compétences (domaines cochés), Réalisations
  * (index), fiche de réalisation, Contact (demande d'intervention), pages légales, fiche introuvable.
  * Couleurs : tokens uniquement. Le CSS d'en-tête de page (.page-hero) est dans site.css. */
 
@@ -12,7 +12,7 @@
   padding-top: 0;
 }
 .page-nav {
-  padding-bottom: var(--space-6);
+  padding-bottom: var(--space-8);
 }
 .page-section .rubric {
   margin-bottom: var(--space-5);
@@ -29,13 +29,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .job {
   display: grid;
   gap: var(--space-4) var(--space-6);
   padding-block: var(--space-6);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .job-when {
   display: grid;
@@ -44,7 +44,7 @@
 }
 .job-date {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -57,7 +57,7 @@
 }
 .job-contract {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .job-stamp {
@@ -74,7 +74,7 @@
 }
 .job-duties {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .skill-tags {
@@ -92,56 +92,41 @@
   max-width: var(--measure);
 }
 
-/* ---------- À propos : texte à gauche, fiche d'identité à droite ---------- */
+/* ---------- À propos : présentation et avatar, puis les faits en lignes (terme, réponse) ---------- */
 .about-grid {
   display: grid;
   gap: var(--space-7) var(--space-8);
 }
 .about-lead {
   color: var(--ink);
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
-  font-weight: 450;
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  max-width: 38ch;
+  max-width: 56ch;
+  font-size: var(--text-xl);
+  line-height: 1.4;
 }
 .about-bio .prose {
   max-width: var(--measure);
 }
-.about-id {
-  display: grid;
-  gap: var(--space-5);
-  align-content: start;
-  justify-items: start;
-}
-.about-id > :not(.photo) {
-  justify-self: stretch;
-}
-.about-id-title {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-  font-size: var(--text-xl);
-}
 .about-facts,
 .facts {
   margin: 0;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .about-facts > div,
 .facts > div {
   display: grid;
   gap: var(--space-1) var(--space-4);
   padding-block: var(--space-3);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .about-facts dt,
 .facts dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .about-facts dd,
 .facts dd {
+  max-width: var(--measure);
   margin: 0;
   color: var(--ink);
   font-size: var(--text-base);
@@ -152,122 +137,52 @@
 }
 @media (min-width: 64rem) {
   .about-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+  }
+  .about-grid .photo {
+    width: 100%;
+  }
+  .about-facts > div {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-4);
   }
 }
 
-/* Photo d'identité : tirage sur papier, deux coins photo (components/AvatarPortrait.astro) */
-.photo {
-  width: 9.5rem;
-  margin: 0;
-  transform: rotate(-2deg);
-}
-.photo-print {
-  position: relative;
-  padding: 0.5rem 0.5rem 1.4rem;
-  background: var(--raised);
-  border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow-card);
-}
-.photo-print::before,
-.photo-print::after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid var(--margin-rule);
-  border-bottom: 0;
-}
-.photo-print::before {
-  left: -1px;
-  border-right: 0;
-}
-.photo-print::after {
-  right: -1px;
-  border-left: 0;
-}
-.photo-img {
-  width: 100%;
-  background: var(--sunk);
-}
-.avatar-sombre {
-  display: none;
-}
-:root[data-theme='dark'] .avatar-sombre {
-  display: block;
-}
-:root[data-theme='dark'] .avatar-clair {
-  display: none;
-}
-
-/* ---------- Domaines cochés comme sur une fiche ---------- */
+/* ---------- Domaines de compétence en lignes : prise à la couleur du domaine, nom, résumé ---------- */
 .checks {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .checks li {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .checks a {
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-1) var(--space-6);
   align-items: baseline;
   padding-block: var(--space-4);
-  color: inherit;
+  color: var(--muted);
   text-decoration: none;
 }
-.checks b {
-  grid-column: 2;
+.checks .plug {
   color: var(--ink);
   font-size: var(--text-lg);
-  font-weight: 650;
-}
-.checks a:hover b {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
-.checks a > span:not(.check-box) {
-  grid-column: 2;
-  color: var(--muted);
-  font-size: var(--text-sm);
-}
-/* Repère de ligne : invite de terminal en mono (remplace la case cochée du carnet, ADR 0016) */
-.check-box {
-  display: inline-block;
-  flex: none;
-  width: 1.25rem;
-  color: var(--accent);
-  font-family: var(--font-mono);
   font-weight: 600;
-  line-height: inherit;
 }
-.check-box::before {
-  content: '>';
-}
-.checks .check-box {
-  grid-row: 1 / span 2;
-  align-self: start;
-  /* même corps que le titre de la ligne (même interlignage hérité) : l'invite tombe sur sa ligne */
-  font-size: var(--text-lg);
+.checks a:hover .plug {
+  text-decoration: underline;
+  text-decoration-color: var(--u);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 @media (min-width: 56rem) {
   .checks a {
-    grid-template-columns: 1.5rem 16rem minmax(0, 1fr);
-  }
-  .checks b {
-    grid-column: 2;
-  }
-  .checks a > span:not(.check-box) {
-    grid-column: 3;
-  }
-  .checks .check-box {
-    grid-row: 1;
+    grid-template-columns: 20rem minmax(0, 1fr);
   }
 }
 
@@ -276,9 +191,8 @@
   scroll-margin-top: var(--space-5);
 }
 .skill .rubric h2 {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  color: var(--ink);
+  font-size: var(--text-2xl);
 }
 .skill-grid {
   display: grid;
@@ -301,7 +215,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .pindex-row {
   position: relative;
@@ -309,19 +223,8 @@
   grid-template-columns: minmax(0, 1fr) 1.5rem;
   gap: var(--space-2) var(--space-4);
   align-items: start;
-  padding: var(--space-5) var(--space-2);
-  border-bottom: 1px solid var(--line-strong);
-  transition: background-color var(--duration-fast) var(--ease);
-}
-.pindex-row:hover {
-  background: var(--surface);
-}
-.pindex-ref {
-  padding-top: 0.5em;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-variant-numeric: tabular-nums;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line);
 }
 .pindex-body {
   display: grid;
@@ -351,7 +254,7 @@
 }
 .pindex-tags {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .pindex-extra {
@@ -360,13 +263,13 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .pindex-skill {
   grid-column: 1;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .pindex-arrow {
@@ -386,8 +289,8 @@
   .pindex-skill {
     grid-column: 2;
     grid-row: 1;
+    justify-self: start;
     padding-top: 0.55em;
-    text-align: right;
   }
   .pindex-arrow {
     grid-column: 3;
@@ -427,7 +330,8 @@
   gap: var(--space-4);
   padding: 0 var(--space-5) var(--space-4);
   background: var(--raised);
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 .fiche-ref {
   display: flex;
@@ -435,7 +339,7 @@
   gap: var(--space-3);
   margin: 0 calc(var(--space-5) * -1);
   padding: var(--space-2) var(--space-5);
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -471,12 +375,12 @@
   padding: 0;
   list-style: none;
   counter-reset: step;
-  border-top: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .steps li {
   position: relative;
   padding: var(--space-4) 0 var(--space-4) 3.5rem;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
   counter-increment: step;
 }
 .steps li::before {
@@ -485,7 +389,7 @@
   left: 0;
   top: var(--space-4);
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-lg);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -516,7 +420,8 @@
 .form-sheet {
   padding: var(--space-5);
   background: var(--raised);
-  border: var(--stroke) solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 .contact-form .note {
   color: var(--muted);
@@ -601,7 +506,6 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--danger);
-  border-left-width: 6px;
   color: var(--danger);
   font-weight: 600;
 }
@@ -637,7 +541,7 @@
   display: block;
   margin-bottom: var(--space-1);
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
 }
@@ -664,7 +568,7 @@
 }
 .shop-facts dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--leading-body);
 }
@@ -691,7 +595,7 @@
 }
 .shop-plan-price {
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -743,91 +647,83 @@
   margin-block: var(--space-4);
 }
 .pgrid-list {
-  display: grid;
-  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-@media (min-width: 48rem) {
-  .pgrid-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  border-top: 1px solid var(--line);
 }
 .pcard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  transition: border-color var(--duration) var(--ease);
-}
-.pcard:hover,
-.pcard:focus-within {
-  border-color: var(--line-strong);
+  position: relative;
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line);
 }
 .pcard-kicker {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-content: start;
+  gap: var(--space-2) var(--space-3);
+  padding-top: 0.2em;
+}
+.pcard-body {
+  display: grid;
   gap: var(--space-2);
-  color: var(--pen);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
 }
 .pcard-title {
   font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
 }
 .pcard-title a {
   color: var(--ink);
-  text-decoration: none;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+}
+.pcard:hover .pcard-title a,
+.pcard-title a:focus-visible {
+  text-decoration-color: var(--u);
 }
 .pcard-title a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
-.pcard {
-  position: relative;
-}
 .pcard-desc {
-  color: var(--muted);
-  font-size: var(--text-sm);
+  max-width: var(--measure);
+  color: var(--body);
 }
 .pcard-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
-  margin: auto 0 0;
-  padding: var(--space-2) 0 0;
+  align-content: start;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
   list-style: none;
   color: var(--muted);
-  font-family: var(--font-mono);
   font-size: var(--text-label);
-}
-/* Technologies séparées par un point médian, comme sur l'accueil : « Windows Server · MDT » se lit sans ambiguïté */
-.pcard-tags li + li::before {
-  content: '·';
-  margin-right: var(--space-2);
 }
 .pcard-links {
   position: relative;
   z-index: 1;
-  font-family: var(--font-mono);
+  justify-self: start;
   font-size: var(--text-label);
+}
+@media (min-width: 56rem) {
+  .pcard {
+    grid-template-columns: 14rem minmax(0, 1fr) 13rem;
+  }
+  .pcard-tags {
+    display: grid;
+    gap: 0;
+    padding-top: 0.2em;
+  }
 }
 .pgrid-empty {
   color: var(--muted);
 }
 
-/* Aperçus des réalisations : capture réelle si fournie, sinon fenêtre de terminal générée à partir des données du projet */
-.pcard-shot,
+/* Capture d'une réalisation, si elle est fournie (page de détail) */
 .project-shot {
   display: block;
   width: 100%;
@@ -836,27 +732,4 @@
   border-radius: var(--radius-md);
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
-.pcard-shot {
-  margin-bottom: var(--space-2);
-}
-.pcard-preview {
-  margin-bottom: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--sunk);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  line-height: 1.6;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-.pcard-ps {
-  color: var(--accent);
-}
-.pcard-out::before {
-  content: '▸ ';
-  color: var(--pen);
 }

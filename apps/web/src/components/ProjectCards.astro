@@ -31,7 +31,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
           </a>
         </Heading>
         <p>{project.desc}</p>
-        <p class="pindex-tags">{project.tags.join(' · ')}</p>
+        <p class="pindex-tags">{project.tags.join(', ')}</p>
         {project.href && (
           <p>
             <a class="pindex-extra" href={project.href} rel="noopener">
@@ -40,7 +40,9 @@ const Heading = `h${level}` as 'h2' | 'h3';
           </p>
         )}
       </div>
-      <p class="pindex-skill">{skills.find((s) => s.id === project.skill)?.category}</p>
+      <p class="pindex-skill plug" data-d={project.skill}>
+        {skills.find((s) => s.id === project.skill)?.category}
+      </p>
       <span class="pindex-arrow" aria-hidden="true">
         <Icon name="arrow" size={20} />
       </span>

@@ -1,11 +1,10 @@
-/* Blog (ADR 0014) : « carnet de terrain ». Index en lignes de registre groupées par mois, article en fiche (ticket, sommaire à
+/* Blog (ADR 0020) : « carnet de terrain ». Index en lignes de registre groupées par mois, article (rubrique, sommaire à
  * gauche, texte, notes en marge à droite), schémas, code, tableaux, gravité, bloc auteur. Couleurs : tokens uniquement.
  * Contient aussi les petites règles utilitaires que le blog utilisait de site.css (.row, .meta). */
 
 /* ---------- Utilitaires du blog ---------- */
 .blog-page .row,
-.post .row,
-.post-card .row {
+.post .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -13,7 +12,7 @@
 }
 .meta {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
 }
 .post-meta {
@@ -46,7 +45,7 @@
 .chip-count {
   margin-left: var(--space-2);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
 }
@@ -71,108 +70,54 @@
   display: grid;
   gap: var(--space-1);
 }
-/* Ligne d'article : colonne de ticket à gauche (ticket, date, rubrique), titre et description à droite */
+/* Ligne d'article : titre et résumé sur le bord gauche de la page, rubrique, date et durée à droite */
 .post-row {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-7);
   align-items: start;
-  padding-block: var(--space-5);
-}
-.post-row-meta {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-}
-.post-row-meta .ticket b {
-  color: var(--ink);
-}
-.post-row-meta time {
-  color: var(--ink);
 }
 .post-row-body {
   display: grid;
-  gap: var(--space-2);
-  max-width: 52rem;
-  font-size: inherit;
-  text-decoration: none;
+  gap: var(--space-1);
 }
 .post-row-body h3 {
-  color: var(--ink);
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
+  font-size: var(--text-lg);
+  line-height: 1.25;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
-.post-row:hover .post-row-body h3,
-.post-row:focus-visible .post-row-body h3 {
-  text-decoration-color: var(--accent);
+.post-row:is(:hover, :focus-visible) .post-row-body h3 {
+  text-decoration-color: var(--u);
 }
-.post-row-body .ledger-sub {
-  font-weight: 400;
-  font-size: var(--text-base);
-  line-height: var(--leading-snug);
+.post-row-sub {
+  display: -webkit-box;
+  max-width: 72ch;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
-/* Téléphone : liste plus dense, une phrase d'aperçu suffit pour choisir */
-@media (max-width: 47.99rem) {
+.post-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 56rem) {
   .post-row {
-    padding-block: var(--space-4);
-  }
-  .post-row-body h3 {
-    font-size: var(--text-lg);
-  }
-  .post-row-body .ledger-sub {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: var(--text-sm);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-  .post-row-meta .ticket {
-    display: none;
-  }
-}
-@media (min-width: 48rem) {
-  .post-row {
-    grid-template-columns: 14rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 11rem;
   }
   .post-row-meta {
-    grid-column: 1;
     display: grid;
-    align-content: start;
+    padding-top: 0.15rem;
   }
-  .post-row-body {
-    grid-column: 2;
-  }
-  .post-row .ledger-arrow {
-    grid-column: 3;
-  }
-}
-
-/* Carte d'article hors du blog (page Ressources) */
-.post-card {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  height: 100%;
-  padding: var(--space-5);
-  background: var(--raised);
-  border: var(--stroke) solid var(--ink);
-}
-.post-card h3 {
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-}
-.post-card h3 a {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-}
-.post-card-text {
-  color: var(--body);
-  font-size: var(--text-sm);
 }
 
 /* ---------- Article : la fiche ---------- */
@@ -188,34 +133,20 @@
   margin-top: var(--space-4);
 }
 .post-head.stack > .sev {
-  margin-top: var(
-    --space-5
-  ); /* le double filet du tampon déborde de sa boîte : un cran de plus sous le titre */
+  margin-top: var(--space-5);
 }
 .post-head.stack > .art-meta {
   margin-top: var(--space-5);
 }
 .post-head h1 {
-  max-width: 20ch;
-  font-size: clamp(2rem, 1.3rem + 3.8vw, 4.5rem);
-  letter-spacing: var(--tracking-display);
-  line-height: 1;
+  max-width: 24ch;
+  font-size: var(--text-display);
 }
 .post-head .lead {
-  max-width: 54ch;
+  max-width: var(--measure);
   color: var(--body);
   font-size: var(--text-lg);
-  font-style: italic;
-  line-height: 1.4;
-}
-.post-ticket {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-.post-ticket b {
-  color: var(--accent);
-  font-size: var(--text-sm);
+  line-height: 1.45;
 }
 .art-meta {
   display: flex;
@@ -235,7 +166,7 @@
 .art-meta dd {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
 }
 .art-meta a {
@@ -260,16 +191,11 @@ article > footer .row a {
   justify-self: start;
   margin: 0;
   padding: 0.15em 0.7em;
-  border: 2px solid currentColor;
-  border-radius: var(--radius-md);
-  outline: 1px solid currentColor;
-  outline-offset: 2px;
-  font-family: var(--font-mono);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
 }
 .sev-critical {
   color: var(--danger);
@@ -324,27 +250,16 @@ article > footer .row a {
 }
 .toc #toc-title {
   padding-bottom: var(--space-2);
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 .toc ol[role='list'] {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: toc;
 }
 .toc li {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
   padding-block: var(--space-2);
   border-bottom: 1px solid var(--line-strong);
-  counter-increment: toc;
-}
-.toc li::before {
-  content: counter(toc, decimal-leading-zero);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.9;
 }
 .toc a {
   color: var(--body);
@@ -377,10 +292,9 @@ article > footer .row a {
     break-inside: avoid;
   }
 }
-/* Notes de marge : annotation au stylo bleu, liste à filets, comme un renvoi écrit dans la marge d'une fiche */
+/* Pour aller plus loin : liste à filets */
 .post-aside {
-  padding-left: var(--space-4);
-  border-left: 4px solid var(--pen);
+  padding-top: var(--space-2);
 }
 .post-aside #further-title {
   font-size: var(--text-base);
@@ -405,7 +319,6 @@ article > footer .row a {
   max-width: var(--measure);
   font-size: 1.125rem; /* texte long : un cran au-dessus du corps du site */
   line-height: 1.7;
-  counter-reset: part;
 }
 .post-body > * + * {
   margin-top: var(--space-4);
@@ -416,18 +329,6 @@ article > footer .row a {
   border-top: 1px solid var(--line-strong);
   font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
   line-height: var(--leading-tight);
-  counter-increment: part;
-}
-.post-body h2::before {
-  content: '§ ' counter(part);
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
 }
 .post-body h3 {
   margin-top: var(--space-6);
@@ -446,11 +347,11 @@ article > footer .row a {
 .post-body a:hover {
   background: color-mix(in srgb, var(--pen) 14%, transparent);
 }
-/* Encadré (citation) : filet d'encre, fond clair, trait rouge de marge à gauche */
+/* Encadré (citation) : filet fin, fond clair */
 .post-body blockquote {
   padding: var(--space-4) var(--space-5);
-  border: var(--stroke) solid var(--ink);
-  border-left: 6px solid var(--margin-rule);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: var(--raised);
   color: var(--body);
 }
@@ -467,8 +368,8 @@ article > footer .row a {
 /* Tableaux (enveloppés par lib/rehype-table-scroll.mjs) */
 .table-scroll {
   overflow-x: auto;
-  border-top: var(--stroke) solid var(--ink);
-  border-bottom: var(--stroke) solid var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
 }
 .post-body table {
   width: 100%;
@@ -486,9 +387,9 @@ article > footer .row a {
   border-bottom: 0;
 }
 .post-body thead th {
-  border-bottom: var(--stroke) solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
 }
@@ -502,8 +403,7 @@ article > footer .row a {
   padding: var(--space-4);
   overflow-x: auto;
   border: 1px solid var(--line-strong);
-  border-left: 4px solid var(--margin-rule);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background-color: var(--sunk);
   font-size: var(--text-sm);
   line-height: 1.55;
@@ -548,7 +448,7 @@ article > footer .row a {
   stroke-width: 1.5;
 }
 .diagram text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 .diagram .d-title text {
   fill: var(--ink);
@@ -562,7 +462,7 @@ article > footer .row a {
 .diagram figcaption {
   margin-top: var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
   line-height: 1.5;
 }
@@ -679,7 +579,7 @@ article > footer .row a {
   border-radius: var(--radius-sm);
   background: var(--raised);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   cursor: pointer;
 }

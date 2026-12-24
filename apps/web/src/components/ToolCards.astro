@@ -1,5 +1,5 @@
 ---
-// Outils du registre en lignes de registre : référence de bon de travail (BT-01…), nom, description, flèche ; toute la ligne
+// Outils du registre en lignes : nom, description, mode d'exécution, flèche ; toute la ligne
 // est cliquable (lien étiré). Page « Outils » (titres h2 ou h3 selon le contexte).
 import type { Lang } from '../lib/i18n';
 import Icon from './Icon.astro';
@@ -32,8 +32,6 @@ const haystack = (id: string, ui: ReturnType<typeof toolUi>) =>
       ...TOOL_TASKS.filter((t) => t.tool === id).map((t) => t[lang]),
     ].join(' '),
   );
-const ref = (id: string) =>
-  `BT-${String(TOOLS.findIndex((t) => t.id === id) + 1).padStart(2, '0')}`;
 ---
 
 <ul class="tool-rows" role="list">
@@ -41,9 +39,6 @@ const ref = (id: string) =>
     const ui = toolUi(tool, lang);
     return (
       <li class="tool-row" data-tool-search={haystack(tool.id, ui)}>
-        <span class="tool-row-ref" aria-hidden="true">
-          {ref(tool.id)}
-        </span>
         <Heading class="tool-row-title">
           <a class="tool-row-link" href={toolPath(tool, lang)}>
             {ui.name}

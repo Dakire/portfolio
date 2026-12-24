@@ -4,16 +4,16 @@ import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import AvatarPortrait from '../components/AvatarPortrait.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
-import Icon from '../components/Icon.astro';
+import PatchPanel from '../components/PatchPanel.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { PORTFOLIO_DATA, PROFILE } from '../data/content';
 import { SITE_TEXT } from '../data/site-text';
 import { CATEGORIES, getPosts, isoDate, postPath } from '../lib/blog';
 import { withBase } from '../lib/base';
 import { ROUTES, projectPath, routeAlternates, type Lang } from '../lib/i18n';
+import { categoryDomain, toolGroupDomain } from '../lib/domains';
 import { homeLd } from '../lib/seo';
 import { resourceLinks } from '../lib/sections';
-import { ticketOf } from '../lib/ticket';
 import { refsFor } from '../reference/refs';
 import { TOOL_GROUPS } from '../tools/hub';
 import { TOOLS, findTool, toolPath, toolUi } from '../tools/registry';
@@ -31,20 +31,12 @@ const posts = await getPosts(lang);
 const [lead, ...others] = posts;
 const reading = others.slice(0, 4);
 const demo = text.home.cheatDemo;
-const [firstName, ...rest] = PROFILE.name.split(' ');
-const lastName = rest.join(' ');
-const dayFmt = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-});
 const longFmt = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
   timeZone: 'UTC',
 });
-const skillName = (id: string) => t.skills.find((s) => s.id === id)?.category ?? '';
 const cheatsheets = resourceLinks(lang).find((l) => l.key === 'cheatsheets');
 // Outils rangés par catégorie, comme dans le menu : un seul groupe par outil (vérifié par tests/unit/tool-groups.test.ts)
 const toolGroups = TOOL_GROUPS.map((group) => ({
@@ -70,18 +62,13 @@ const statement = fr
       main: 'I have always tested things to see how they work.',
       sub: 'When a task keeps coming back, I write the tool that does it for me.',
     };
-// Technologies : étiquettes des réalisations, sans doublon (rien n'est saisi à la main)
-const technologies = [...new Set(t.projects.flatMap((p) => p.tags))];
-const featured = t.projects.slice(0, 4);
+// Les huit premières réalisations du profil (ordre choisi : du plus représentatif au plus personnel)
+const featured = t.projects.slice(0, 8);
 const labels = fr
   ? {
-      promptLabel: 'Aperçu en ligne de commande : domaines de compétence',
-      openTerminal: 'Essayer le terminal',
       about: 'Présentation',
-      skills: 'Compétences',
+      skills: 'Compétences et réalisations',
       allSkills: 'Toutes les compétences',
-      techs: 'Technologies',
-      projects: 'Projets sélectionnés',
       allProjects: `Les ${t.projects.length} réalisations`,
       career: 'Expériences',
       careerMore: 'Parcours détaillé, missions et formation',
@@ -95,13 +82,9 @@ const labels = fr
         'Le formulaire est le plus direct : je lis chaque message et je réponds moi-même. Mes profils et mes CV sont aussi à portée de clic.',
     }
   : {
-      promptLabel: 'Command-line preview: areas of expertise',
-      openTerminal: 'Try the terminal',
       about: 'About',
-      skills: 'Skills',
+      skills: 'Skills and projects',
       allSkills: 'All skills',
-      techs: 'Technologies',
-      projects: 'Selected projects',
       allProjects: `All ${t.projects.length} projects`,
       career: 'Experience',
       careerMore: 'Full career, duties and education',
@@ -125,49 +108,118 @@ const labels = fr
   ld={homeLd(lang, t.meta.title, t.hero.role)}
 >
   <header class="hm-hero">
-    <div class="container hm-hero-grid">
-      <div class="hm-hero-copy">
-        <h1 class="hm-name">
-          <span class="hm-first">{firstName}</span> <span class="hm-last">{lastName}</span>
-        </h1>
-        <p class="hm-role">{t.hero.role}</p>
+    <div class="container">
+      <h1 class="hm-title">
+        <span class="hm-name">{PROFILE.name}</span>
+        <span class="visually-hidden">, </span>
+        <span class="hm-role">{t.hero.role}</span>
+      </h1>
+      <div class="hm-intro">
         <p class="hm-pitch">{frSpaces(t.hero.pitch)}</p>
-        <p class="hm-actions">
-          <a class="btn btn-primary" href={routes.projects}>
-            {t.hero.projectsBtn}
-          </a>
-          <a class="btn" href={routes.blog}>
-            {t.nav.blog}
-          </a>
-          <a class="btn" href={routes.contact}>
-            {t.hero.contactBtn}
-          </a>
-        </p>
-        <SocialLinks lang={lang} cv class="hm-social" />
+        <div class="hm-act">
+          <p class="hm-actions">
+            <a class="btn btn-primary" href={routes.contact}>
+              {t.hero.contactBtn}
+            </a>
+            <a class="btn" href={routes.projects}>
+              {t.hero.projectsBtn}
+            </a>
+          </p>
+          <SocialLinks lang={lang} cv />
+        </div>
       </div>
-      <aside class="hm-prompt" aria-label={labels.promptLabel}>
-        <p class="hm-ps">
-          <b>guillaume@grichard.eu</b>:~$ ls competences/
-        </p>
-        <ul role="list">
-          {t.skills.map((skill) => (
-            <li>
-              <a href={`${routes.skills}#${skill.id}`}>
-                <span>{skill.id}/</span>
-                <span class="hm-dim">{skill.category}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="hm-ps">
-          <b>guillaume@grichard.eu</b>:~$ <span class="hm-caret" aria-hidden="true"></span>
-        </p>
-        <a class="hm-open" href={routes.terminal}>
-          {labels.openTerminal}
-        </a>
-      </aside>
     </div>
   </header>
+
+  <section class="hm-patch" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="rubric">
+        <h2 id="skills-title">{labels.skills}</h2>
+        <p class="rubric-meta">
+          <a href={routes.skills}>{labels.allSkills}</a>
+          <a href={routes.projects}>{labels.allProjects}</a>
+        </p>
+      </div>
+      <PatchPanel lang={lang} skills={t.skills} projects={featured} />
+    </div>
+  </section>
+
+  <section class="hm-section" aria-labelledby="reading-title">
+    <div class="container">
+      <div class="rubric">
+        <h2 id="reading-title">{labels.blog}</h2>
+        <p class="rubric-meta">
+          <a href={routes.blog}>{labels.allPosts}</a>
+        </p>
+      </div>
+      <ul class="ledger-list" role="list">
+        {[lead, ...reading].flatMap((post) =>
+          post
+            ? [
+                <li>
+                  <a class="ledger-row" href={postPath(lang, post.slug)}>
+                    <span class="ledger-meta">
+                      <time datetime={isoDate(post.data.date)}>
+                        {longFmt.format(post.data.date)}
+                      </time>
+                    </span>
+                    <span class="ledger-title">
+                      <TitleText text={post.data.title} />
+                    </span>
+                    <span class="plug" data-d={categoryDomain(post.data.category)}>
+                      {CATEGORIES[post.data.category]?.[lang]}
+                    </span>
+                  </a>
+                </li>,
+              ]
+            : [],
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hm-section" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="rubric">
+        <h2 id="tools-title">{labels.tools}</h2>
+        <p class="rubric-meta">
+          <a href={routes.tools}>{labels.allTools}</a>
+        </p>
+      </div>
+      <div class="hm-toolgroups">
+        {toolGroups.map((group) => (
+          <section class="hm-toolgroup" aria-labelledby={`tg-${group.id}`}>
+            <h3 id={`tg-${group.id}`} class="hm-subhead plug" data-d={toolGroupDomain(group.id)}>
+              {group.title}
+            </h3>
+            <ul role="list">
+              {group.tools.map((tool) => (
+                <li>
+                  <a href={tool.href}>{tool.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section class="hm-toolgroup" aria-labelledby="tg-cheatsheets">
+          <h3 id="tg-cheatsheets" class="hm-subhead plug">
+            {t.nav.cheatsheets}
+          </h3>
+          <ul role="list">
+            <li>
+              <a href={withBase(demo.href)}>{demo.title}</a>
+            </li>
+            {cheatsheets && (
+              <li>
+                <a href={cheatsheets.href}>{`${t.nav.cheatsheets} (${refsFor(lang).length})`}</a>
+              </li>
+            )}
+          </ul>
+        </section>
+      </div>
+      <p class="hm-tools-note note">{labels.toolsNote}</p>
+    </div>
+  </section>
 
   <section class="hm-section" aria-labelledby="about-title">
     <div class="container">
@@ -197,58 +249,6 @@ const labels = fr
     </div>
   </section>
 
-  <section class="hm-section" aria-labelledby="skills-title">
-    <div class="container">
-      <div class="rubric">
-        <h2 id="skills-title">{labels.skills}</h2>
-        <p class="rubric-meta">
-          <a href={routes.skills}>{labels.allSkills}</a>
-        </p>
-      </div>
-      <ul class="hm-skillgrid" role="list">
-        {t.skills.map((skill) => (
-          <li>
-            <a href={`${routes.skills}#${skill.id}`}>
-              <b>{skill.category}</b>
-              <span>{skill.short}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="hm-techs">
-        <h3 class="hm-subhead">{labels.techs}</h3>
-        <ul class="chip-list" role="list">
-          {technologies.map((tech) => (
-            <li class="chip">{tech}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="hm-section" aria-labelledby="projects-title">
-    <div class="container">
-      <div class="rubric">
-        <h2 id="projects-title">{labels.projects}</h2>
-        <p class="rubric-meta">
-          <a href={routes.projects}>{labels.allProjects}</a>
-        </p>
-      </div>
-      <ul class="hm-projects" role="list">
-        {featured.map((project) => (
-          <li>
-            <a class="hm-project" href={projectPath(lang, project.slug)}>
-              <span class="hm-project-skill">{skillName(project.skill)}</span>
-              <h3>{project.title}</h3>
-              <p>{project.desc}</p>
-              <span class="hm-project-tags">{project.tags.join(' · ')}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <section class="hm-section" aria-labelledby="career-title">
     <div class="container">
       <div class="rubric">
@@ -258,87 +258,6 @@ const labels = fr
         </p>
       </div>
       <CareerTimeline lang={lang} />
-    </div>
-  </section>
-
-  <section class="hm-section" aria-labelledby="reading-title">
-    <div class="container">
-      <div class="rubric">
-        <h2 id="reading-title">{labels.blog}</h2>
-        <p class="rubric-meta">
-          <a href={routes.blog}>{labels.allPosts}</a>
-        </p>
-      </div>
-      <ul class="ledger-list" role="list">
-        {[lead, ...reading].flatMap((post) =>
-          post
-            ? [
-                <li>
-                  <a class="ledger-row" href={postPath(lang, post.slug)}>
-                    <span class="ledger-meta">
-                      <time datetime={isoDate(post.data.date)}>
-                        {longFmt.format(post.data.date)}
-                      </time>
-                    </span>
-                    <span class="ledger-title">
-                      <TitleText text={post.data.title} />
-                      <span class="ledger-sub">
-                        {CATEGORIES[post.data.category]?.[lang]} ·{' '}
-                        {ticketOf(post.data.date, post.data.category)}
-                      </span>
-                    </span>
-                    <span class="ledger-arrow" aria-hidden="true">
-                      <Icon name="arrow" size={18} />
-                    </span>
-                  </a>
-                </li>,
-              ]
-            : [],
-        )}
-      </ul>
-    </div>
-  </section>
-
-  <section class="hm-section" aria-labelledby="tools-title">
-    <div class="container">
-      <div class="rubric">
-        <h2 id="tools-title">{labels.tools}</h2>
-        <p class="rubric-meta">
-          <a href={routes.tools}>{labels.allTools}</a>
-        </p>
-      </div>
-      <div class="hm-toolgroups">
-        {toolGroups.map((group) => (
-          <section class="hm-toolgroup" aria-labelledby={`tg-${group.id}`}>
-            <h3 id={`tg-${group.id}`} class="hm-subhead">
-              {group.title}
-            </h3>
-            <ul role="list">
-              {group.tools.map((tool) => (
-                <li>
-                  <a href={tool.href}>{tool.name}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <section class="hm-toolgroup" aria-labelledby="tg-cheatsheets">
-          <h3 id="tg-cheatsheets" class="hm-subhead">
-            {t.nav.cheatsheets}
-          </h3>
-          <ul role="list">
-            <li>
-              <a href={withBase(demo.href)}>{demo.title}</a>
-            </li>
-            {cheatsheets && (
-              <li>
-                <a href={cheatsheets.href}>{`${t.nav.cheatsheets} (${refsFor(lang).length})`}</a>
-              </li>
-            )}
-          </ul>
-        </section>
-      </div>
-      <p class="hm-tools-note note">{labels.toolsNote}</p>
     </div>
   </section>
 

@@ -17,7 +17,7 @@ const { id, eyebrow, title, more } = Astro.props;
     <h2 id={id}>{title}</h2>
     {more ? (
       <p class="rubric-meta">
-        <a href={more.href}>{more.label} →</a>
+        <a href={more.href}>{more.label}</a>
       </p>
     ) : (
       eyebrow && (

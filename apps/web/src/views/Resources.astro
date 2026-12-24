@@ -2,6 +2,8 @@
 // Page « Ressources » : présente le blog, les outils et les cheatsheets comme le prolongement du métier,
 // avec des situations concrètes (et des exemples à saisir) pour savoir laquelle ouvrir.
 import TitleText from '../components/TitleText.astro';
+import Icon from '../components/Icon.astro';
+import { frSpaces } from '../lib/typo';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import '../styles/reference.css';
@@ -13,7 +15,7 @@ import { crumbs } from '../lib/crumbs';
 import { collectionLd, ogImage } from '../lib/seo-pages';
 import { ROUTES, routeAlternates, type Lang } from '../lib/i18n';
 import { resourceLinks } from '../lib/sections';
-import { ticketOf } from '../lib/ticket';
+import { categoryDomain } from '../lib/domains';
 
 interface Props {
   lang: Lang;
@@ -73,25 +75,23 @@ const examples = (
   )}
 >
   <PageHero path={text.title} title={text.title} crumbs={trail}>
-    <p class="lead">{text.intro}</p>
+    <p class="lead">{frSpaces(text.intro)}</p>
   </PageHero>
   <div class="container res-page">
     <section class="res-section" aria-labelledby="sections">
-      <div class="rubric">
-        <h2 id="sections">{text.title}</h2>
-        <p class="rubric-meta">{cards.length}</p>
-      </div>
+      <h2 id="sections" class="visually-hidden">
+        {text.title}
+      </h2>
       <ul class="ledger-list" role="list">
         {cards.map((card) => (
           <li>
-            <a class="ledger-row" href={card.href}>
-              <span class="ledger-meta res-open">{text.open}</span>
+            <a class="ledger-row res-card" href={card.href}>
               <span class="ledger-title">
                 {card.title}
                 <span class="ledger-sub">{card.text}</span>
               </span>
               <span class="ledger-arrow" aria-hidden="true">
-                →
+                <Icon name="arrow" size={18} />
               </span>
             </a>
           </li>
@@ -119,7 +119,7 @@ const examples = (
                 )}
               </span>
               <span class="ledger-arrow" aria-hidden="true">
-                →
+                <Icon name="arrow" size={18} />
               </span>
             </a>
           </li>
@@ -132,23 +132,24 @@ const examples = (
         <div class="rubric">
           <h2 id="latest">{text.latest}</h2>
           <p class="rubric-meta">
-            <a href={routes.blog}>{t.blog.all} →</a>
+            <a href={routes.blog}>{t.blog.all}</a>
           </p>
         </div>
         <ul class="ledger-list" role="list">
           {posts.map((post) => (
             <li>
               <a class="ledger-row" href={postPath(lang, post.slug)}>
-                <span class="ledger-meta">{ticketOf(post.data.date, post.data.category)}</span>
+                <span class="ledger-meta plug" data-d={categoryDomain(post.data.category)}>
+                  {CATEGORIES[post.data.category]?.[lang]}
+                </span>
                 <span class="ledger-title">
                   <TitleText text={post.data.title} />
                   <span class="ledger-sub">
-                    {CATEGORIES[post.data.category]?.[lang]} ·{' '}
                     <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
                   </span>
                 </span>
                 <span class="ledger-arrow" aria-hidden="true">
-                  →
+                  <Icon name="arrow" size={18} />
                 </span>
               </a>
             </li>

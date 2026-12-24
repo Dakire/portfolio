@@ -44,8 +44,10 @@ test('exemple : mots modifiés, ligne ajoutée, espace insécable montrée, rien
       expect(await axe(page), `${view} ${scheme}`).toEqual([]);
     }
   }
-  // Seul le script du calcul est chargé, depuis le site ; aucun texte ne part
-  expect(requests.every((r) => /^GET .*\/_astro\/worker[^?]*\.js$/.test(r))).toBe(true);
+  // Seuls le script du calcul et les polices du site sont chargés ; aucun texte ne part
+  expect(
+    requests.filter((r) => !/^GET [^?]*\/_astro\/(worker[^?/]*\.js|[^?/]*\.woff2)$/.test(r)),
+  ).toEqual([]);
 });
 
 test('options, inversion et textes identiques', async ({ page }) => {

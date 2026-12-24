@@ -31,22 +31,40 @@ export const versioned = (src: string) => {
 
 const person = { '@type': 'Person', '@id': `${SITE}/#person`, name: PROFILE.name, url: `${SITE}/` };
 
-const KNOWS_ABOUT = [
-  'Systèmes informatiques',
-  'Réseaux informatiques',
-  'Google Workspace',
-  'Microsoft 365',
-  'Active Directory',
-  'Windows Server',
-  'DNS, SPF, DKIM, DMARC',
-  'Développement C#',
-  'Python',
-  'Java',
-  'PowerShell',
-  'Stormshield SNS',
-  'Sécurité informatique',
-  'Intelligence artificielle',
-];
+const KNOWS_ABOUT: Record<Lang, string[]> = {
+  fr: [
+    'Systèmes informatiques',
+    'Réseaux informatiques',
+    'Google Workspace',
+    'Microsoft 365',
+    'Active Directory',
+    'Windows Server',
+    'DNS, SPF, DKIM, DMARC',
+    'Développement C#',
+    'Python',
+    'Java',
+    'PowerShell',
+    'Stormshield SNS',
+    'Sécurité informatique',
+    'Intelligence artificielle',
+  ],
+  en: [
+    'IT systems',
+    'Computer networks',
+    'Google Workspace',
+    'Microsoft 365',
+    'Active Directory',
+    'Windows Server',
+    'DNS, SPF, DKIM, DMARC',
+    'C# development',
+    'Python',
+    'Java',
+    'PowerShell',
+    'Stormshield SNS',
+    'IT security',
+    'Artificial intelligence',
+  ],
+};
 
 const PERSON_DESCRIPTION: Record<Lang, string> = {
   fr: 'Technicien Informatique et Systèmes Numériques. Systèmes, réseau, migrations Cloud (Google Workspace, M365) et automatisation.',
@@ -62,6 +80,7 @@ export function personNode(lang: Lang, role: string) {
     jobTitle: role,
     description: PERSON_DESCRIPTION[lang],
     email: PROFILE.email,
+    image: `${SITE}${withBase('/icon-512.png')}`,
     homeLocation: {
       '@type': 'Place',
       address: { '@type': 'PostalAddress', addressCountry: 'FR' },
@@ -78,7 +97,7 @@ export function personNode(lang: Lang, role: string) {
       name: 'Le Mans Université',
       address: { '@type': 'PostalAddress', addressLocality: 'Le Mans', addressCountry: 'FR' },
     },
-    knowsAbout: KNOWS_ABOUT,
+    knowsAbout: KNOWS_ABOUT[lang],
   };
 }
 
@@ -164,12 +183,12 @@ export const postLd = (p: PostLdInput) => ({
   ],
 });
 
+/** Nœud Blog, à poser dans un « @graph » avec le fil d'Ariane de la page. */
 export const blogLd = (
   lang: Lang,
   name: string,
   posts: { title: string; path: string; date: Date }[],
 ) => ({
-  '@context': 'https://schema.org',
   '@type': 'Blog',
   '@id': `${SITE}${ROUTES[lang].blog}#blog`,
   url: `${SITE}${ROUTES[lang].blog}`,

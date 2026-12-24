@@ -1,6 +1,6 @@
 /*
- * Tokens du design system grichard.eu (ADR 0016, « console d'ingénieur ») : la seule source des couleurs, de la typographie,
- * des espacements, des rayons et du mouvement. Remplace l'ADR 0014 (carnet d'interventions) pour l'apparence.
+ * Tokens du design system grichard.eu (ADR 0020, « la baie de brassage ») : la seule source des couleurs, de la typographie,
+ * des espacements, des rayons et du mouvement. Remplace l'ADR 0016 pour l'apparence.
  *
  * Thème : clair par défaut (<html data-theme="light"> posé statiquement, quel que soit le système) ; sombre = choix
  * explicite du visiteur, posé avant le premier rendu par /js/theme.js. Le bloc :root porte les valeurs sombres (repli si
@@ -14,20 +14,21 @@
 :root {
   color-scheme: dark;
 
-  /* Typographie : deux familles, Geist (titres et texte) et IBM Plex Mono (annotations, champs, code, terminal) */
-  --font-display: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Typographie : Archivo pour tout ce qui se lit (titres élargis par --wide), IBM Plex Mono pour ce qui se tape ou se recopie */
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: var(--font-display);
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --wide: 116%; /* largeur des titres (axe wdth d'Archivo) */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
-  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
-  --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem);
+  --text-lg: clamp(1.1875rem, 1.12rem + 0.25vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.6vw, 1.6875rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --text-display: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
   --text-hero: clamp(3.75rem, 0.6rem + 15vw, 14rem);
-  --text-label: 0.8125rem; /* annotations en mono */
-  --tracking-display: -0.035em;
+  --text-label: 0.875rem; /* annotations, métadonnées */
+  --tracking-display: -0.025em;
   --tracking-hero: -0.045em;
   --leading-display: 1.02;
   --leading-tight: 1.12;
@@ -46,13 +47,13 @@
   --space-9: 6rem;
   --space-section: clamp(var(--space-7), 2rem + 5vw, var(--space-9));
 
-  /* Formes : la feuille reste carrée ; boutons, champs, étiquettes et menus ont des coins doux (6 à 12 px) */
-  --radius-sm: 6px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
-  --radius-btn: 10px;
-  --radius-card: 14px;
-  --radius-tile: 14px;
+  /* Formes : coins courts, comme une façade d'équipement (4 à 10 px selon la taille de l'élément) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-tile: 8px;
   --stroke: 1px; /* épaisseur des filets d'encre */
 
   /* Profondeur : aucune ombre sur les cartes ; une ombre diffuse seulement pour la palette de recherche et les modales */
@@ -74,42 +75,59 @@
   --z-banner: 50;
   --z-skip: 100;
 
-  /* Mise en page : la feuille (colonne de la page) et sa marge de classeur */
+  /* Mise en page : la page occupe toute la largeur, son contenu tient dans --container, sur un seul bord gauche */
   --sheet: 82rem;
   --container: 72rem;
-  --measure: 54ch; /* environ 80 caractères : le « 0 » de Geist est bien plus large que sa lettre moyenne */
+  --measure: 62ch; /* environ 75 caractères */
   --sticky-top: 1.5rem; /* décalage des blocs collants et des ancres ; 6rem sous l'en-tête fixe (site.css) */
   --gutter: clamp(1rem, 0.4rem + 2.8vw, 2.5rem);
-  --margin: 0rem; /* marge de classeur : seulement sur grand écran (base.css) */
   --target: 2.75rem; /* cible tactile minimale : 44 px */
 
   /* Couleurs : thème sombre (défaut). Fond neutre légèrement bleuté, jamais un noir pur. */
-  --desk: #0f1115; /* arrière-plan de la page */
-  --canvas: #0f1115; /* fond de la colonne de contenu */
-  --surface: #151820; /* encadré, champ, carte */
-  --raised: #1b1f29; /* surface élevée */
-  --sunk: #0b0d11; /* zone en creux : code, terminal */
-  --line: #262b36; /* filets décoratifs */
-  --line-strong: #727a8c; /* bordures de champs, boutons, tableaux : >= 3:1 */
-  --ink: #e8eaee;
-  --body: #d3d7de;
-  --muted: #9aa1af;
-  --accent: #a78bfa;
-  --accent-strong: #a78bfa; /* fond des boutons pleins */
+  --desk: #11131c; /* arrière-plan de la page */
+  --canvas: #11131c; /* fond de la colonne de contenu */
+  --surface: #181b27; /* encadré, champ, carte */
+  --raised: #202432; /* surface élevée */
+  --sunk: #0c0e15; /* zone en creux : code, terminal */
+  --line: #2a2f40; /* filets décoratifs */
+  --line-strong: #737c93; /* bordures de champs, boutons, tableaux : >= 3:1 */
+  --ink: #eceef5;
+  --body: #d2d6e2;
+  --muted: #9ca4b8;
+  --accent: #ab91fb;
+  --accent-strong: #ab91fb; /* fond des boutons pleins */
   --accent-ink: #14102a;
-  --u: #a78bfa; /* soulignés, barre de lecture : jamais du texte */
+  --u: #ab91fb; /* soulignés, barre de lecture : jamais du texte */
   --u-ink: #14102a;
-  --pen: #7fa6d6; /* secondaire : focus, annotations */
-  --link: #e8eaee;
+  --pen: #84aee6; /* secondaire : focus, annotations */
+  --link: #eceef5;
   --ok: #4cb782;
   --warn: #e5b53d;
   --danger: #e5645f;
-  --focus: #7fa6d6;
+  --focus: #84aee6;
   --selection: rgb(127 166 214 / 0.3);
-  --margin-rule: #353b49; /* filet de marge (décoratif, retiré au lot 2) */
+
+  /* Domaines (ADR 0020) : une couleur de câble par domaine de compétence, la même partout, toujours avec son nom écrit */
+  --d-network: #7eb0ff;
+  --d-messaging: #f58ac0;
+  --d-support: #4fcabb;
+  --d-dev: #ab91fb;
+  --d-security: #efb04d;
+
+  /* Baie de brassage de l'accueil : façade sombre dans les deux thèmes, câbles aux couleurs vives du bloc ci-dessus */
+  --rack: #1b2036;
+  --rack-line: #39415f;
+  --rack-ink: #eceef5;
+  --rack-muted: #b0b8cd;
+  --rack-hole: #0c0e15;
+  --rack-network: #7eb0ff;
+  --rack-messaging: #f58ac0;
+  --rack-support: #4fcabb;
+  --rack-dev: #ab91fb;
+  --rack-security: #efb04d;
 
   /* Bandeau inversé (en-tête d'article, contact) : surface claire sur thème sombre */
-  --band: #e8eaee;
+  --band: #e9ebf3;
   --band-ink: #15181f;
   --band-muted: #444b5a;
   --band-accent: #6d3fd6;
@@ -120,32 +138,37 @@
   color-scheme: light;
   --shadow-lg: 0 24px 60px -24px rgb(20 24 34 / 0.35);
 
-  --desk: #f1f1ec;
-  --canvas: #fafaf7;
+  --desk: #f5f6fa;
+  --canvas: #f5f6fa;
   --surface: #ffffff;
   --raised: #ffffff;
-  --sunk: #f0f0ea;
-  --line: #dcdcd3;
-  --line-strong: #7b8190;
-  --ink: #1b1d22;
-  --body: #2b2e36;
-  --muted: #596070;
+  --sunk: #e9ecf3;
+  --line: #d6dbe6;
+  --line-strong: #737c93;
+  --ink: #151a2d;
+  --body: #2d3448;
+  --muted: #566079;
   --accent: #6d3fd6;
   --accent-strong: #6d3fd6;
   --accent-ink: #ffffff;
   --u: #7c4dff;
-  --u-ink: #1b1d22;
-  --pen: #2c5a94;
-  --link: #1b1d22;
+  --u-ink: #151a2d;
+  --pen: #28579a;
+  --link: #151a2d;
   --ok: #25704a;
   --warn: #8a5a00;
   --danger: #b0262b;
-  --focus: #2c5a94;
+  --focus: #28579a;
   --selection: rgb(44 90 148 / 0.22);
-  --margin-rule: #c9c9bf;
 
-  --band: #15181f;
-  --band-ink: #e8eaee;
+  --d-network: #1f5fd0;
+  --d-messaging: #b5266f;
+  --d-support: #0a756c;
+  --d-dev: #6d3fd6;
+  --d-security: #965300;
+
+  --band: #1b2036;
+  --band-ink: #eceef5;
   --band-muted: #b4bac6;
   --band-accent: #b9a2ff;
 }
@@ -155,6 +178,5 @@
   :root {
     --line: CanvasText;
     --line-strong: CanvasText;
-    --margin-rule: CanvasText;
   }
 }
