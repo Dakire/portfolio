@@ -107,9 +107,14 @@ connect() {
 
 # Liste de la dernière livraison (absente la première fois, ou après une livraison interrompue)
 { connect; echo "get \"$list_remote/$list\" -o \"$tmp/ancienne.json\""; echo "bye"; } >"$tmp/liste.lftp"
-lftp -f "$tmp/liste.lftp" 2>/dev/null || echo "Pas de liste de la livraison précédente : tout le serveur est comparé."
+lftp -f "$tmp/liste.lftp" 2>/dev/null || true
 state="$(node "$(dirname "$0")/changes.mjs" "$release" "$tmp/ancienne.json" "$tmp/$list" "$tmp/changements" "$app_prefix")"
-[ "$state" = "complet" ] && full=true || full=false
+if [ "$state" = "complet" ]; then
+  full=true
+  echo "Liste de la livraison précédente absente ou refusée : tout le serveur est comparé (plusieurs minutes)."
+else
+  full=false
+fi
 
 full_transfer() {
   # 1. Code PHP (remplacé en entier : vendor/ doit correspondre au composer.lock livré)
