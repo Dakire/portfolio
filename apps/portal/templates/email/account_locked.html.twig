@@ -1,0 +1,10 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Connexion bloquée pendant une heure{% endblock %}
+{% block preview %}Trop d'essais avec un mot de passe ou un code faux.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">La connexion au compte <strong>{{ email }}</strong> sur l'espace client de grichard.eu est bloquée pendant une heure, après une série d'essais avec un mot de passe ou un code faux. Pendant ce temps, même le bon mot de passe est refusé.</p>
+<p class="body" style="{{ p }}"><strong>Si c'était vous</strong>, attendez une heure, ou choisissez tout de suite un nouveau mot de passe depuis la page de connexion («&nbsp;Mot de passe oublié&nbsp;?&nbsp;») : le blocage est alors levé.</p>
+<p class="body" style="{{ p }}"><strong>Si ce n'était pas vous</strong>, choisissez un nouveau mot de passe par prudence&nbsp;: ces essais ont échoué, mais si c'est le code qui était faux, quelqu'un connaît votre mot de passe actuel.</p>
+{% endblock %}
+{% block reassurance %}Un mot de passe long, utilisé nulle part ailleurs, et la double authentification (page «&nbsp;Compte&nbsp;») protègent bien votre compte.{% endblock %}

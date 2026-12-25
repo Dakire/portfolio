@@ -1,0 +1,11 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Choisissez un nouveau mot de passe{% endblock %}
+{% block preview %}Le lien est valable une heure et ne sert qu'une fois.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">Un nouveau mot de passe a été demandé pour votre compte <strong>{{ email }}</strong> sur l'espace client de grichard.eu.</p>
+{% endblock %}
+{% block action %}
+{{ include('email/_button.html.twig', {link: link, label: 'Choisir un mot de passe', validity: "Le lien est valable une heure, ne sert qu'une fois et remplace les précédents."}) }}
+{% endblock %}
+{% block reassurance %}Vous n'avez rien demandé&nbsp;? Ignorez cet e-mail&nbsp;: votre mot de passe actuel reste valable.{% endblock %}

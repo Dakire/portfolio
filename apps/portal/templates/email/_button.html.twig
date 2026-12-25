@@ -1,0 +1,7 @@
+{# Bouton, durée de validité, puis l'adresse en clair : utile si le bouton est bloqué, et pour voir où il mène avant de cliquer. #}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px;"><tr>
+<td class="btn" bgcolor="#6d3fd6" style="background-color:#6d3fd6;border-radius:6px;"><a href="{{ link }}" style="display:inline-block;padding:14px 24px;font-family:{{ font }};font-size:16px;line-height:1.25;font-weight:600;color:#ffffff;text-decoration:none;">{{ label }}</a></td>
+</tr></table>
+{% if validity is defined %}<p class="body" style="{{ p }}">{{ validity }}</p>
+{% endif %}
+<p class="muted" style="{{ small }}">Si le bouton ne s'ouvre pas, copiez cette adresse dans votre navigateur&nbsp;:<br><a class="link" href="{{ link }}" style="color:#6d3fd6;word-break:break-all;">{{ link }}</a></p>

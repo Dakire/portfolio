@@ -1,0 +1,12 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Vous avez déjà un compte{% endblock %}
+{% block preview %}Connectez-vous, ou choisissez un nouveau mot de passe.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">Quelqu'un (peut-être vous) a demandé à créer un compte avec l'adresse <strong>{{ email }}</strong>, qui a déjà un compte sur l'espace client de grichard.eu.</p>
+<p class="body" style="{{ p }}">Mot de passe oublié&nbsp;? <a class="link" href="{{ reset_link }}" style="color:#6d3fd6;">Choisissez-en un nouveau</a>.</p>
+{% endblock %}
+{% block action %}
+{{ include('email/_button.html.twig', {link: login_link, label: 'Me connecter'}) }}
+{% endblock %}
+{% block reassurance %}Vous n'êtes pas à l'origine de cette demande&nbsp;? Ignorez cet e-mail&nbsp;: votre compte n'a pas changé.{% endblock %}

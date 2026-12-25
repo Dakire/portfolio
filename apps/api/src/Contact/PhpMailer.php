@@ -15,22 +15,22 @@ final readonly class PhpMailer implements Mailer
     public function send(ContactMessage $message): bool
     {
         $subject = mb_encode_mimeheader('Nouveau contact Portfolio : ' . $message->name, 'UTF-8');
-        $body = "Nouveau message depuis le portfolio.\n\nNom : {$message->name}\nEmail : {$message->email}\n\nMessage :\n{$message->message}\n";
+        $boundary = 'grichard-' . bin2hex(random_bytes(16));
 
-        return $this->deliver($subject, $body, $this->headers($message));
+        return $this->deliver($subject, new ContactMail($message)->mime($boundary), $this->headers($message, $boundary));
     }
 
     /**
      * Le nom (nettoyé) n'apparaît que dans le sujet encodé ; Reply-To est une adresse déjà validée sans espace,
      * guillemet ni caractère de contrôle : aucun CR/LF ne peut atteindre les en-têtes.
      */
-    public function headers(ContactMessage $message): string
+    public function headers(ContactMessage $message, string $boundary): string
     {
         return implode("\r\n", [
             'From: ' . $this->from,
             'Reply-To: ' . $message->email,
             'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
         ]);
     }
 

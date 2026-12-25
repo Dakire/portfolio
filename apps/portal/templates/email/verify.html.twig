@@ -1,0 +1,11 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Confirmez votre adresse e-mail{% endblock %}
+{% block preview %}Dernière étape pour activer votre compte. Lien valable 48 heures.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">Il reste une étape pour activer votre compte sur l'espace client de grichard.eu&nbsp;: confirmer que cette adresse est bien la vôtre.</p>
+{% endblock %}
+{% block action %}
+{{ include('email/_button.html.twig', {link: link, label: 'Confirmer mon adresse', validity: "Le lien est valable 48 heures, ne sert qu'une fois et remplace les précédents."}) }}
+{% endblock %}
+{% block reassurance %}Vous n'avez pas créé de compte&nbsp;? Ignorez cet e-mail&nbsp;: aucun compte ne sera activé.{% endblock %}

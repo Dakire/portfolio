@@ -1,0 +1,11 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Activez votre accès à l'espace client{% endblock %}
+{% block preview %}Choisissez votre mot de passe. Lien valable 7 jours.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">Un compte vient d'être créé pour <strong>{{ email }}</strong> sur l'espace client de grichard.eu. Pour l'activer, choisissez votre mot de passe.</p>
+{% endblock %}
+{% block action %}
+{{ include('email/_button.html.twig', {link: link, label: 'Activer mon compte', validity: "Le lien est valable 7 jours, ne sert qu'une fois et remplace les précédents."}) }}
+{% endblock %}
+{% block reassurance %}Vous n'attendiez pas cette invitation&nbsp;? Ignorez cet e-mail&nbsp;: le compte ne sera pas activé.{% endblock %}
