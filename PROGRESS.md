@@ -7,7 +7,8 @@ Décision et règles : [ADR 0020](docs/adr/0020-baie-de-brassage.md).
 - Accueil refait autour d'une baie de brassage : cinq domaines reliés par des câbles aux réalisations. Une couleur par domaine, reprise dans tout le site.
 - Archivo remplace Geist ; un seul bord gauche ; numéros, tickets, sur-titres et filets épais décoratifs retirés.
 - Blog en lignes compactes (12 700 → 8 500 px de haut à 1440 px) ; Outils : catégories juste sous la recherche ; téléphone : en-tête sur une ligne.
-- Espace client : même apparence, pages simples en carte centrée. **Reste à livrer** (workflow `Déploiement`, cible portail).
+- Espace client : même apparence, pages simples en carte centrée. Livré le 25 décembre 2026.
+- Livraisons plus rapides : seuls les fichiers dont le contenu a changé sont envoyés, avec reprise après une coupure ([docs/deploiement.md](docs/deploiement.md)).
 - Partage et SEO : images de partage refaites, dont `/og-image.png` qui datait d'un ancien thème ; titre de la page Blog explicite ; fil d'Ariane structuré sur l'index du blog ; domaines d'expertise en anglais sur les pages anglaises.
 
 ## 23 décembre 2026 : menu allégé

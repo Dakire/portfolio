@@ -27,5 +27,5 @@ Thème clair par défaut, sombre en choix explicite, réglages dans le pied de p
 
 - Polices : `@fontsource-variable/geist` est remplacé par `@fontsource-variable/archivo` ; une seule police préchargée au lieu de deux.
 - `font-size-adjust: from-font` sur `body` limite le décalage pendant le chargement de la police.
-- L'espace client reçoit la nouvelle apparence à sa prochaine livraison (workflow `Déploiement`, cible portail) ; d'ici là il garde la précédente.
+- L'espace client garde sa copie générée des styles : tout changement de `packages/ui` n'y arrive qu'à la livraison suivante du portail (workflow `Déploiement`, cible portail).
 - Un domaine ajouté demande : une couleur dans les deux thèmes et sur la baie, une règle `[data-d]`, `DOMAIN_NAME`, la table de `postbuild.mjs`, et le test de contraste.
