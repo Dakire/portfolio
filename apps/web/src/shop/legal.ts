@@ -79,7 +79,7 @@ export const SHOP_LEGAL: Record<Lang, Record<LegalKey, LegalPage>> = {
         {
           h: 'Mises à jour et assistance',
           p: [
-            'La durée des mises à jour et de l’assistance dépend de la formule achetée et figure sur la fiche du produit. L’assistance se fait par e-mail, via la page de contact.',
+            'La durée des mises à jour et de l’assistance dépend de la formule achetée et figure sur la fiche du produit. L’assistance se fait depuis l’espace client (page Support), ou via la page de contact si vous n’avez pas de compte.',
           ],
         },
         {
@@ -230,7 +230,7 @@ export const SHOP_LEGAL: Record<Lang, Record<LegalKey, LegalPage>> = {
         {
           h: 'Updates and support',
           p: [
-            'The length of updates and support depends on the plan purchased and is shown on the product page. Support is by email, through the contact page.',
+            'The length of updates and support depends on the plan purchased and is shown on the product page. Support is provided in the customer area (Support page), or through the contact page if you have no account.',
           ],
         },
         {

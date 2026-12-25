@@ -9,6 +9,8 @@ use Grichard\Portal\Account\TokenService;
 use Grichard\Portal\Audit\AuditAction;
 use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\Licence;
+use Grichard\Portal\Entity\SupportMessage;
+use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Entity\UserToken;
 use Grichard\Portal\Entity\WebhookEvent;
@@ -46,6 +48,8 @@ final class MySqlSwitchTest extends PortalTestCase
         $em->persist(new Licence($customer, 'josé@example.org', 'produit', 'annuel'));
         $em->persist(new Licence(null, 'sans-compte@example.org', 'produit', 'perpetuel'));
         $em->persist(new WebhookEvent('evt_1', 'transaction.completed'));
+        $em->persist($ticket = new SupportTicket($customer, 'Clé refusée'));
+        $em->persist(new SupportMessage($ticket, SupportMessage::CUSTOMER, "Deux lignes,\ndont une avec un émoji 🙂"));
         $gone = $this->createUser('parti@example.org');
         $goneId = (int) $gone->getId();
         $em->remove($gone);
@@ -59,11 +63,11 @@ final class MySqlSwitchTest extends PortalTestCase
         $client->submitForm('Copier les données et passer à MySQL');
         self::assertResponseRedirects('/admin/maintenance');
         $client->followRedirect();
-        self::assertSelectorTextContains('[role=status]', 'Lignes copiées et comparées : 8');
+        self::assertSelectorTextContains('[role=status]', 'Lignes copiées et comparées : 10');
         self::assertFileExists($this->marker());
 
         $mysql = $this->mysql();
-        self::assertEquals([3, 2, 1, 1, 1], array_map(static fn(string $t): mixed => $mysql->fetchOne('SELECT COUNT(*) FROM ' . $t), ['app_user', 'licence', 'user_token', 'webhook_event', 'audit_event']));
+        self::assertEquals([3, 2, 1, 1, 1, 1, 1], array_map(static fn(string $t): mixed => $mysql->fetchOne('SELECT COUNT(*) FROM ' . $t), ['app_user', 'licence', 'user_token', 'webhook_event', 'audit_event', 'support_ticket', 'support_message']));
         self::assertSame($customer->getPassword(), $mysql->fetchOne('SELECT password FROM app_user WHERE email = ?', ['josé@example.org']));
         self::assertEquals($customer->getId(), $mysql->fetchOne('SELECT user_id FROM licence WHERE email = ?', ['josé@example.org']));
 

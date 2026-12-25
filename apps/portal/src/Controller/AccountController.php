@@ -13,9 +13,13 @@ use Grichard\Portal\Account\PasswordPolicy;
 use Grichard\Portal\Audit\AuditAction;
 use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\AuditEvent;
+use Grichard\Portal\Entity\SupportMessage;
+use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\AuditEventRepository;
 use Grichard\Portal\Repository\LicenceRepository;
+use Grichard\Portal\Repository\SupportMessageRepository;
+use Grichard\Portal\Repository\SupportTicketRepository;
 use Grichard\Portal\Repository\UserRepository;
 use OTPHP\TOTP;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface;
@@ -151,8 +155,13 @@ final class AccountController extends AbstractController
 
     /** Portabilité (RGPD, article 20) : tout ce que l'espace client sait du compte, en JSON. Jamais de secret ni d'empreinte. */
     #[Route('/export', name: 'app_account_export', methods: ['POST'])]
-    public function export(Request $request, LicenceRepository $licences, AuditEventRepository $events): Response
-    {
+    public function export(
+        Request $request,
+        LicenceRepository $licences,
+        AuditEventRepository $events,
+        SupportTicketRepository $tickets,
+        SupportMessageRepository $messages,
+    ): Response {
         $user = $this->user();
         $this->requireCsrf('account_export', $request);
         $ownLicences = array_map(static fn(\Grichard\Portal\Entity\Licence $l): array => [
@@ -174,6 +183,18 @@ final class AccountController extends AbstractController
                 'double_authentification' => $user->isTotpAuthenticationEnabled(),
             ],
             'licences' => $ownLicences,
+            'support' => array_map(static fn(SupportTicket $t): array => [
+                'numero' => $t->getId(),
+                'sujet' => $t->getSubject(),
+                'concerne' => $t->getAbout(),
+                'etat' => $t->getStatus()->customerLabel(),
+                'creee_le' => $t->getCreatedAt()->format(\DATE_ATOM),
+                'messages' => array_map(static fn(SupportMessage $m): array => [
+                    'date' => $m->getCreatedAt()->format(\DATE_ATOM),
+                    'auteur' => SupportMessage::CUSTOMER === $m->getKind() ? 'vous' : 'support',
+                    'texte' => $m->getBody(),
+                ], $messages->visibleToCustomer($t)),
+            ], $tickets->forUser($user)),
             'journal' => array_map(static fn(AuditEvent $e): array => [
                 'date' => $e->getCreatedAt()->format(\DATE_ATOM),
                 'action' => $e->getLabel(),
@@ -188,8 +209,13 @@ final class AccountController extends AbstractController
     }
 
     #[Route('/supprimer', name: 'app_account_delete', methods: ['GET', 'POST'])]
-    public function delete(Request $request, UserRepository $users, LicenceRepository $licences, TokenStorageInterface $tokenStorage): Response
-    {
+    public function delete(
+        Request $request,
+        UserRepository $users,
+        LicenceRepository $licences,
+        SupportTicketRepository $tickets,
+        TokenStorageInterface $tokenStorage,
+    ): Response {
         $user = $this->user();
         $error = null;
         if ($request->isMethod('POST')) {
@@ -204,6 +230,7 @@ final class AccountController extends AbstractController
                 $id = (int) $user->getId();
                 $this->entityManager->getConnection()->executeStatement('DELETE FROM user_token WHERE user_id = ?', [$id]);
                 $licences->detachAll($user);
+                $tickets->deleteFor($user);
                 $this->entityManager->remove($user);
                 $this->entityManager->flush();
                 $tokenStorage->setToken(null);

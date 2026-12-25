@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+{% block title %}Support (administration){% endblock %}
+{% block body %}
+  <div class="portal-head">
+    <h1>Demandes de support</h1>
+    <p class="portal-lede">Celles qui attendent votre réponse sont en tête.</p>
+  </div>
+  <nav class="ticket-filters" aria-label="Filtrer par statut">
+    <a class="chip" href="{{ path('app_admin_support') }}"{% if not status %} aria-current="page"{% endif %}>Toutes</a>
+    {% for case in statuses %}
+      <a class="chip" href="{{ path('app_admin_support', {statut: case.value}) }}"{% if case == status %} aria-current="page"{% endif %}>{{ case.adminLabel|capitalize }} ({{ counts[case.value] }})</a>
+    {% endfor %}
+  </nav>
+  <section class="stack" aria-labelledby="liste">
+    <div class="rubric">
+      <h2 id="liste">{{ status ? status.adminLabel|capitalize : 'Toutes les demandes' }}</h2>
+      <p class="rubric-meta">{{ total }}</p>
+    </div>
+    {% if tickets is empty %}
+      <p>Aucune demande.</p>
+    {% else %}
+      <div class="table-wrap" role="region" aria-label="Tableau des demandes" tabindex="0">
+        <table class="table">
+          <thead>
+            <tr><th scope="col">N°</th><th scope="col">Statut</th><th scope="col">Sujet</th><th scope="col">Client</th><th scope="col">Dernier message</th></tr>
+          </thead>
+          <tbody>
+            {% for ticket in tickets %}
+              <tr>
+                <td>{{ ticket.id }}</td>
+                <td class="portal-nowrap">{{ ticket.status.adminLabel }}</td>
+                <td><a href="{{ path('app_admin_support_show', {id: ticket.id}) }}">{{ ticket.subject }}</a></td>
+                <td>{{ ticket.user.email }}</td>
+                <td class="portal-nowrap"><time datetime="{{ ticket.updatedAt|date('c') }}">{{ ticket.updatedAt|date('d/m/Y H:i', 'Europe/Paris') }}</time></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if pages > 1 %}
+      {% set filter = {statut: status ? status.value : null} %}
+      <nav class="portal-actions" aria-label="Pages de la liste">
+        {% if page > 1 %}<a class="btn" href="{{ path('app_admin_support', filter|merge({page: page - 1})) }}">Page précédente</a>{% endif %}
+        <p>Page {{ page }} sur {{ pages }}</p>
+        {% if page < pages %}<a class="btn" href="{{ path('app_admin_support', filter|merge({page: page + 1})) }}">Page suivante</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}{{ new ? 'Nouvelle demande de support' : 'Un client a répondu' }}{% endblock %}
+{% block preview %}Demande n° {{ ticket.id }}, à lire dans l'espace client.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}"><strong>{{ ticket.user.email }}</strong> {{ new ? 'vient d\'ouvrir la' : 'vient de répondre à la' }} demande n°&nbsp;{{ ticket.id }}&nbsp;: «&nbsp;{{ ticket.subject }}&nbsp;».</p>
+{% endblock %}
+{% block action %}{{ include('email/_button.html.twig', {link: link, label: 'Lire et répondre'}) }}{% endblock %}
+{% block reassurance %}Vous recevez cet e-mail comme administrateur de l'espace client. Répondez depuis l'espace client&nbsp;: une réponse à cet e-mail ne serait pas lue.{% endblock %}

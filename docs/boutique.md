@@ -79,5 +79,5 @@ Les offres gratuites changent : vérifier la liste exacte des fonctions au momen
 ## Questions ouvertes
 
 - Les apps Shopify : produits payants par l'App Store, ou seulement des apps sur mesure pour des clients ?
-- Support client : par e-mail seulement, ou par l'espace client ?
+- Support client : décidé le 25 décembre 2026, par l'espace client (demandes et notifications par e-mail, voir [portail.md](portail.md)) ; page Contact pour qui n'a pas de compte.
 - Rappel avant renouvellement d'un abonnement annuel : à vérifier dans les e-mails de Paddle (les CGV l'annoncent).

@@ -313,6 +313,62 @@ div.portal-narrow .portal-form .btn {
   }
 }
 
+/* ---------- Support : échange (chaque message nommé et daté, jamais distingué par la seule couleur), formulaires, filtres ---------- */
+.ticket-form {
+  max-width: var(--measure);
+}
+.ticket-form textarea {
+  min-height: 7rem;
+}
+.ticket-title {
+  overflow-wrap: anywhere;
+}
+.ticket-form + .portal-form {
+  margin-top: var(--space-6);
+}
+.ticket-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ticket-thread {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  padding: 0;
+  list-style: none;
+}
+.ticket-message {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.ticket-support {
+  background: var(--surface);
+}
+.ticket-note {
+  border: 1px dashed var(--line-strong);
+  background: var(--sunk);
+}
+.ticket-author {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.ticket-author strong {
+  color: var(--ink);
+}
+.ticket-text {
+  max-width: var(--measure);
+  color: var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Pied ---------- */
 .portal-foot {
   border-top: 1px solid var(--line);

@@ -7,10 +7,12 @@ namespace Grichard\Portal\Controller;
 use Grichard\Portal\Audit\AuditAction;
 use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\User;
+use Grichard\Portal\Repository\SupportTicketRepository;
 use Grichard\Portal\Repository\UserRepository;
 use Grichard\Portal\Setup\MigrationRunner;
 use Grichard\Portal\Setup\MySqlSwitch;
 use Grichard\Portal\Setup\SwitchRefused;
+use Grichard\Portal\Support\TicketStatus;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,9 +25,12 @@ use Symfony\Component\Routing\Attribute\Route;
 final class AdminController extends AbstractController
 {
     #[Route('/admin', name: 'app_admin', methods: ['GET'])]
-    public function index(UserRepository $users): Response
+    public function index(UserRepository $users, SupportTicketRepository $tickets): Response
     {
-        return $this->render('admin/index.html.twig', ['userCount' => $users->countAll()]);
+        return $this->render('admin/index.html.twig', [
+            'userCount' => $users->countAll(),
+            'openTickets' => $tickets->countByStatus(TicketStatus::Open),
+        ]);
     }
 
     #[Route('/admin/maintenance', name: 'app_admin_maintenance', methods: ['GET', 'POST'])]

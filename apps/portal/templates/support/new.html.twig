@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvelle demande de support{% endblock %}
+{% block body %}
+  <div class="portal-head">
+    <h1>Nouvelle demande</h1>
+    <p class="portal-lede">Décrivez ce que vous vouliez faire, ce qui s'est passé et la version utilisée. N'envoyez jamais de mot de passe.</p>
+  </div>
+  {% if errors %}
+    <div class="alert alert-danger" role="alert"><p class="alert-title">Demande non envoyée</p>{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>
+  {% endif %}
+  <form method="post" class="portal-form ticket-form">
+    <div class="field">
+      <label for="subject">Sujet</label>
+      <input id="subject" name="subject" type="text" value="{{ subject }}" minlength="3" maxlength="{{ subject_max }}" required{% if errors.subject is defined %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="field">
+      <label for="about">Produit ou licence concernés (facultatif)</label>
+      <select id="about" name="about">
+        <option value="">Question générale</option>
+        {% for value, label in topics %}<option value="{{ value }}"{% if value == about %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="body">Message</label>
+      <textarea id="body" name="body" rows="10" maxlength="{{ body_max }}" required aria-describedby="body-hint"{% if errors.body is defined %} aria-invalid="true"{% endif %}>{{ body }}</textarea>
+      <p class="field-hint" id="body-hint">{{ body_max }} caractères au plus.</p>
+    </div>
+    <input type="hidden" name="_token" value="{{ csrf_token('support_new') }}">
+    <div class="portal-actions">
+      <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+      <a class="btn" href="{{ path('app_support') }}">Annuler</a>
+    </div>
+  </form>
+{% endblock %}

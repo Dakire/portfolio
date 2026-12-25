@@ -64,7 +64,13 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     /** Administrateurs qui peuvent se connecter : il doit toujours en rester un. */
     public function countActiveAdmins(): int
     {
-        return \count(array_filter($this->findAll(), static fn(User $u): bool => $u->isAdmin() && !$u->isDisabled()));
+        return \count($this->activeAdmins());
+    }
+
+    /** @return list<User> */
+    public function activeAdmins(): array
+    {
+        return array_values(array_filter($this->findAll(), static fn(User $u): bool => $u->isAdmin() && !$u->isDisabled()));
     }
 
     /**

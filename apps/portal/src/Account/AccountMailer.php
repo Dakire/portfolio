@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Grichard\Portal\Account;
 
+use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\MailerInterface;
@@ -58,6 +59,19 @@ final readonly class AccountMailer
     public function accountLocked(User $user): void
     {
         $this->send($user, 'Connexion bloquée pendant une heure', 'account_locked', []);
+    }
+
+    /** Un client a écrit : prévient un administrateur. Le texte du message reste dans l'espace client. */
+    public function supportRequest(User $admin, SupportTicket $ticket, string $link, bool $new): void
+    {
+        $subject = \sprintf($new ? 'Nouvelle demande de support n° %d' : 'Réponse du client, demande n° %d', $ticket->getId());
+        $this->send($admin, $subject, 'support_request', ['link' => $link, 'ticket' => $ticket, 'new' => $new]);
+    }
+
+    /** Le support a répondu : prévient le client. */
+    public function supportReply(SupportTicket $ticket, string $link): void
+    {
+        $this->send($ticket->getUser(), \sprintf('Réponse à votre demande n° %d', $ticket->getId()), 'support_reply', ['link' => $link, 'ticket' => $ticket]);
     }
 
     /** @param array<string, mixed> $context */

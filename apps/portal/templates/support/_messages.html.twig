@@ -1,0 +1,9 @@
+{# Échange d'une demande. authors : nom affiché par nature de message (customer, support, note). Le texte est échappé, jamais du HTML. #}
+<ol class="ticket-thread" role="list">
+  {% for message in messages %}
+    <li class="ticket-message ticket-{{ message.kind }}">
+      <p class="ticket-author"><strong>{{ authors[message.kind] }}</strong> <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('d/m/Y à H:i', 'Europe/Paris') }}</time></p>
+      <p class="ticket-text">{{ message.body }}</p>
+    </li>
+  {% endfor %}
+</ol>

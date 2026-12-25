@@ -21,7 +21,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class MySqlSwitch
 {
     /** Ordre imposé par les clés étrangères. */
-    private const TABLES = ['app_user', 'licence', 'user_token', 'webhook_event', 'audit_event'];
+    private const TABLES = ['app_user', 'licence', 'user_token', 'webhook_event', 'audit_event', 'support_ticket', 'support_message'];
     private const JSON_COLUMNS = ['roles', 'backup_codes'];
 
     public function __construct(

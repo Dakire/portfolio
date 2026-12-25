@@ -35,6 +35,11 @@ framework:
       policy: sliding_window
       limit: 120
       interval: '1 hour'
+    # Support : messages écrits par un même client (chacun envoie un e-mail aux administrateurs)
+    support_message:
+      policy: sliding_window
+      limit: 10
+      interval: '1 hour'
   # Transport : private/portal.php (mailer_dsn) ; sur l'hébergement, la fonction mail() de PHP par défaut (native://default)
   mailer:
     dsn: '%env(PORTAL_MAILER_DSN)%'

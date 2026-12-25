@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}Demande n° {{ ticket.id }}{% endblock %}
+{% block body %}
+  <div class="portal-head">
+    <p><a href="{{ path('app_support') }}">Toutes vos demandes</a></p>
+    <h1 class="ticket-title">{{ ticket.subject }}</h1>
+    <dl class="kv">
+      <dt>Demande</dt><dd>n° {{ ticket.id }}, ouverte le {{ ticket.createdAt|date('d/m/Y', 'Europe/Paris') }}</dd>
+      <dt>Concerne</dt><dd>{{ ticket.about ?? 'question générale' }}</dd>
+      <dt>État</dt><dd>{{ ticket.status.customerLabel }}</dd>
+    </dl>
+  </div>
+  <section class="stack" aria-labelledby="echange">
+    <div class="rubric"><h2 id="echange">Échange</h2></div>
+    {{ include('support/_messages.html.twig', {messages: messages, authors: {customer: 'Vous', support: 'Support'}}, with_context = false) }}
+  </section>
+  <section class="stack" aria-labelledby="repondre">
+    <div class="rubric"><h2 id="repondre">{{ ticket.status.value == 'resolved' ? 'Rouvrir la demande' : 'Répondre' }}</h2></div>
+    {% if error %}<div class="alert alert-danger" role="alert"><p class="alert-title">Réponse non envoyée</p><p>{{ error }}</p></div>{% endif %}
+    <form method="post" class="portal-form ticket-form">
+      <div class="field">
+        <label for="body">Votre message</label>
+        <textarea id="body" name="body" rows="7" maxlength="{{ body_max }}" required{% if error %} aria-invalid="true"{% endif %}>{{ body }}</textarea>
+      </div>
+      <input type="hidden" name="_token" value="{{ csrf_token('support_reply_' ~ ticket.id) }}">
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+    {% if ticket.status.value != 'resolved' %}
+      <form method="post" action="{{ path('app_support_resolve', {id: ticket.id}) }}" class="portal-form">
+        <p>Problème réglé ? Vous pourrez toujours rouvrir la demande en y répondant.</p>
+        <input type="hidden" name="_token" value="{{ csrf_token('support_resolve_' ~ ticket.id) }}">
+        <button type="submit" class="btn">Marquer comme résolue</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

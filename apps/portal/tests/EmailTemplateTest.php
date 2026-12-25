@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Grichard\Portal\Tests;
 
 use Grichard\Portal\Account\AccountMailer;
+use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -24,6 +25,9 @@ final class EmailTemplateTest extends KernelTestCase
         yield 'reset' => [static fn(AccountMailer $m, User $u) => $m->passwordReset($u, self::LINK), [self::LINK]];
         yield 'invitation' => [static fn(AccountMailer $m, User $u) => $m->invitation($u, self::LINK), [self::LINK]];
         yield 'password_changed' => [static fn(AccountMailer $m, User $u) => $m->passwordChanged($u), []];
+        yield 'support_request' => [static fn(AccountMailer $m, User $u) => $m->supportRequest($u, new SupportTicket($u, 'Clé <refusée>'), self::LINK, true), [self::LINK]];
+        yield 'support_answer' => [static fn(AccountMailer $m, User $u) => $m->supportRequest($u, new SupportTicket($u, 'Clé <refusée>'), self::LINK, false), [self::LINK]];
+        yield 'support_reply' => [static fn(AccountMailer $m, User $u) => $m->supportReply(new SupportTicket($u, 'Clé <refusée>'), self::LINK), [self::LINK]];
         yield 'account_locked' => [static fn(AccountMailer $m, User $u) => $m->accountLocked($u), []];
     }
 
@@ -50,6 +54,7 @@ final class EmailTemplateTest extends KernelTestCase
         self::assertSame(1, substr_count($html, '<h1'));
         self::assertStringNotContainsString('d\'arc&co', $html, 'adresse échappée');
         self::assertDoesNotMatchRegularExpression('/<img|<script|<link|src=|url\(|@import/i', $html, 'aucune ressource distante');
+        self::assertStringNotContainsString('<refusée>', $html, 'sujet échappé');
         $dir = getenv('EMAIL_PREVIEW_DIR');
         if (\is_string($dir) && '' !== $dir) {
             file_put_contents($dir . '/' . $this->dataName() . '.html', $html);

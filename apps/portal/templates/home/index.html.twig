@@ -11,12 +11,15 @@
     <li><a class="ledger-row portal-door" href="{{ path('app_shop') }}">
       <span class="ledger-title">Boutique</span><span class="portal-door-text">Les logiciels proposés, leurs conditions et leur disponibilité.</span>
     </a></li>
+    <li><a class="ledger-row portal-door" href="{{ path('app_support') }}">
+      <span class="ledger-title">Support</span><span class="portal-door-text">Poser une question, signaler un problème et suivre les réponses.</span>
+    </a></li>
     <li><a class="ledger-row portal-door" href="{{ path('app_account') }}">
       <span class="ledger-title">Compte et sécurité</span><span class="portal-door-text">Mot de passe, double authentification, export ou suppression de vos données.</span>
     </a></li>
     {% if is_granted('ROLE_ADMIN') %}
       <li><a class="ledger-row portal-door" href="{{ path('app_admin') }}">
-        <span class="ledger-title">Administration</span><span class="portal-door-text">Comptes, licences, journal de sécurité et maintenance.</span>
+        <span class="ledger-title">Administration</span><span class="portal-door-text">Comptes, licences, support, journal de sécurité et maintenance.</span>
       </a></li>
     {% endif %}
   </ul>

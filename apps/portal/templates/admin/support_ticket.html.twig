@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% block title %}Demande n° {{ ticket.id }} (administration){% endblock %}
+{% block body %}
+  {% set customer = ticket.user %}
+  <div class="portal-head">
+    <p><a href="{{ path('app_admin_support') }}">Toutes les demandes</a></p>
+    <h1 class="ticket-title">{{ ticket.subject }}</h1>
+    <dl class="kv">
+      <dt>Demande</dt><dd>n° {{ ticket.id }}, ouverte le {{ ticket.createdAt|date('d/m/Y à H:i', 'Europe/Paris') }}</dd>
+      <dt>Concerne</dt><dd>{{ ticket.about ?? 'question générale' }}</dd>
+      <dt>Statut</dt><dd>{{ ticket.status.adminLabel }}</dd>
+      <dt>Client</dt><dd><a href="{{ path('app_admin_audit', {compte: customer.id}) }}">{{ customer.email }}<span class="visually-hidden"> : journal du compte</span></a>{{ customer.disabled ? ' (compte désactivé : il ne reçoit pas les réponses)' : '' }}, compte créé le {{ customer.createdAt|date('d/m/Y') }}</dd>
+      <dt>Licences</dt><dd>{% for licence in licences %}{{ licence.product }} / {{ licence.plan }}, <code>{{ licence.key }}</code>{{ licence.usable ? '' : ' (inactive)' }}{% if not loop.last %}<br>{% endif %}{% else %}aucune{% endfor %}</dd>
+    </dl>
+  </div>
+  <section class="stack" aria-labelledby="echange">
+    <div class="rubric"><h2 id="echange">Échange</h2></div>
+    {{ include('support/_messages.html.twig', {messages: messages, authors: {customer: 'Client', support: 'Support', note: 'Note interne'}}, with_context = false) }}
+  </section>
+  <section class="stack" aria-labelledby="repondre">
+    <div class="rubric"><h2 id="repondre">Répondre au client</h2></div>
+    {% if reply_error %}<div class="alert alert-danger" role="alert"><p class="alert-title">Réponse non envoyée</p><p>{{ reply_error }}</p></div>{% endif %}
+    <form method="post" action="{{ path('app_admin_support_show', {id: ticket.id}) }}" class="portal-form ticket-form">
+      <div class="field">
+        <label for="reply">Réponse</label>
+        <textarea id="reply" name="body" rows="8" maxlength="{{ body_max }}" required{% if reply_error %} aria-invalid="true"{% endif %}>{{ reply }}</textarea>
+      </div>
+      <input type="hidden" name="last" value="{{ last }}">
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_support_reply_' ~ ticket.id) }}">
+      <div class="portal-actions">
+        <button type="submit" name="action" value="reply" class="btn btn-primary">Envoyer</button>
+        <button type="submit" name="action" value="resolve" class="btn">Envoyer et marquer résolue</button>
+      </div>
+    </form>
+  </section>
+  <section class="stack" aria-labelledby="note-titre">
+    <div class="rubric"><h2 id="note-titre">Note interne</h2></div>
+    {% if note_error %}<div class="alert alert-danger" role="alert"><p class="alert-title">Note non ajoutée</p><p>{{ note_error }}</p></div>{% endif %}
+    <form method="post" action="{{ path('app_admin_support_note', {id: ticket.id}) }}" class="portal-form ticket-form">
+      <div class="field">
+        <label for="note">Note</label>
+        <textarea id="note" name="body" rows="4" maxlength="{{ body_max }}" required aria-describedby="note-hint"{% if note_error %} aria-invalid="true"{% endif %}>{{ note }}</textarea>
+        <p class="field-hint" id="note-hint">Invisible du client et absente de son export. Restez factuel : il peut demander à la lire (RGPD).</p>
+      </div>
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_support_note_' ~ ticket.id) }}">
+      <button type="submit" class="btn">Ajouter la note</button>
+    </form>
+  </section>
+  <section class="stack" aria-labelledby="statut-titre">
+    <div class="rubric"><h2 id="statut-titre">Statut</h2></div>
+    <form method="post" action="{{ path('app_admin_support_status', {id: ticket.id}) }}" class="portal-form portal-inline">
+      <div class="field">
+        <label for="status">Changer sans écrire au client</label>
+        <select id="status" name="status">
+          {% for case in statuses %}<option value="{{ case.value }}"{% if case == ticket.status %} selected{% endif %}>{{ case.adminLabel }}</option>{% endfor %}
+        </select>
+      </div>
+      <input type="hidden" name="_token" value="{{ csrf_token('admin_support_status_' ~ ticket.id) }}">
+      <button type="submit" class="btn">Changer le statut</button>
+    </form>
+  </section>
+{% endblock %}

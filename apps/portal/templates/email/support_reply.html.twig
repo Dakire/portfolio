@@ -1,0 +1,9 @@
+{% extends 'email/layout.html.twig' %}
+{% block title %}Une réponse à votre demande{% endblock %}
+{% block preview %}Demande n° {{ ticket.id }}, à lire dans l'espace client.{% endblock %}
+{% block content %}
+<p class="body" style="{{ p }}">Bonjour,</p>
+<p class="body" style="{{ p }}">Vous avez reçu une réponse à votre demande n°&nbsp;{{ ticket.id }}&nbsp;: «&nbsp;{{ ticket.subject }}&nbsp;». Connectez-vous pour la lire et poursuivre l'échange.</p>
+{% endblock %}
+{% block action %}{{ include('email/_button.html.twig', {link: link, label: 'Lire la réponse'}) }}{% endblock %}
+{% block reassurance %}Répondez depuis l'espace client&nbsp;: une réponse à cet e-mail ne serait pas lue.{% endblock %}

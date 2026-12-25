@@ -6,8 +6,10 @@
   </div>
   <dl class="kv">
     <dt>Utilisateurs</dt><dd>{{ userCount }}</dd>
+    <dt>Support</dt><dd>{{ openTickets }} {{ openTickets > 1 ? 'demandes' : 'demande' }} à traiter</dd>
   </dl>
   <div class="portal-actions">
+    <a class="btn" href="{{ path('app_admin_support') }}">Support</a>
     <a class="btn" href="{{ path('app_admin_users') }}">Utilisateurs</a>
     <a class="btn" href="{{ path('app_admin_licences') }}">Licences</a>
     <a class="btn" href="{{ path('app_admin_audit') }}">Journal d'audit</a>
