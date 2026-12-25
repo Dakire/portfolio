@@ -92,7 +92,7 @@ Voir l'[ADR 0019](adr/0019-portail-mysql.md). À faire une fois, après la livra
 
 Revenir à SQLite : supprimer `private/portal/base-mysql` par FTP. Ce qui a été enregistré depuis la bascule reste dans MySQL et n'apparaît plus. Pour refaire la bascule ensuite, vider d'abord la base MySQL (phpMyAdmin).
 
-Sauvegarde : exporter la base depuis l'espace client OVH ou phpMyAdmin. Le fichier `private/portal.sqlite` n'est plus à jour après la bascule ; le garder quelques semaines, puis le supprimer : il contient des données personnelles.
+Sauvegarde : dans l'espace client OVH, onglet « Bases de données », bouton ⁝ de la base : « Restaurer une sauvegarde » ouvre l'historique (dates, téléchargement, restauration) sans rien modifier tant qu'une restauration n'est pas validée ; « Créer une sauvegarde » en ajoute une. OVH laisse la stratégie de sauvegarde à la charge du client : garder une copie hors d'OVH, dans un endroit sûr (données personnelles). Le fichier `private/portal.sqlite` n'est plus à jour après la bascule ; il a été supprimé en production le 25 décembre 2026.
 
 ### Délivrabilité des e-mails
 
