@@ -1,9 +1,4 @@
-import type {
-  AccessibleInputHTMLAttributes,
-  ComponentChildren,
-  Ref,
-  TextareaHTMLAttributes,
-} from 'preact';
+import type { ComponentChildren, InputHTMLAttributes, Ref, TextareaHTMLAttributes } from 'preact';
 import { cx } from './cx';
 
 interface BaseProps {
@@ -20,7 +15,7 @@ interface BaseProps {
 }
 
 type InputProps = BaseProps &
-  Omit<AccessibleInputHTMLAttributes<HTMLInputElement>, 'id' | 'class' | 'size' | 'required'> & {
+  Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'class' | 'size' | 'required'> & {
     as?: 'input';
   };
 type TextareaProps = BaseProps &
@@ -70,7 +65,7 @@ export default function Field(props: InputProps | TextareaProps) {
       ) : (
         <input
           {...common}
-          {...(rest as AccessibleInputHTMLAttributes<HTMLInputElement>)}
+          {...(rest as InputHTMLAttributes<HTMLInputElement>)}
           ref={fieldRef as Ref<HTMLInputElement>}
         />
       )}
