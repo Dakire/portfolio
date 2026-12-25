@@ -210,7 +210,7 @@ const BASE_DATA: Record<Lang, Omit<Portfolio, keyof ProfileText>> = {
     meta: {
       title: 'Guillaume Richard | IT & Digital Systems Technician',
       description:
-        'Portfolio of Guillaume Richard, IT technician: networks, security (Stormshield), Microsoft 365, Google Workspace, DNS, AI and GDPR training.',
+        'Portfolio of Guillaume Richard, IT technician: networks, security (Stormshield), Microsoft 365, Google Workspace, DNS.',
     },
     ui: {
       skip: 'Skip to main content',

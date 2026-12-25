@@ -130,7 +130,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
     aboutFacts: [
       [
         'Poste actuel',
-        'Technicien informatique et systèmes numériques chez TIXIA Services numériques, depuis août 2023.',
+        'Technicien informatique et systèmes numériques chez TIXIA Services numériques, depuis septembre 2023.',
       ],
       [
         'Au quotidien',
@@ -334,7 +334,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         tags: ['JavaScript', 'React', 'Web'],
         image: {
           src: '/img/projets/creation-web.png',
-          alt: "Capture de l'accueil de ce portfolio en thème sombre : nom, présentation et aperçu du terminal",
+          alt: "Capture de l'accueil de ce portfolio : nom, présentation et schéma reliant les compétences aux réalisations",
         },
       },
       {
@@ -487,7 +487,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
     aboutFacts: [
       [
         'Current role',
-        'IT and digital systems technician at TIXIA Services numériques, since August 2023.',
+        'IT and digital systems technician at TIXIA Services numériques, since September 2023.',
       ],
       [
         'Day to day',
@@ -691,7 +691,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         tags: ['JavaScript', 'React', 'Web'],
         image: {
           src: '/img/projets/creation-web.png',
-          alt: 'Screenshot of this portfolio home page in dark theme: name, introduction and terminal preview',
+          alt: 'Screenshot of this portfolio home page: name, introduction and a diagram linking skills to projects',
         },
       },
       {
