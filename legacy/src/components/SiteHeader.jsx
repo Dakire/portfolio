@@ -23,7 +23,7 @@ export default function SiteHeader({ t, lang, onHome = false, current, switchHre
   return (
     <header className="site-header">
       <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-4">
-        <a href={onHome ? '#home' : home} aria-label={ui.home} className="flex min-h-11 items-center gap-2.5 rounded-xl pr-2 text-ink">
+        <a href={onHome ? '#home' : home} aria-label={`${ui.logo} — ${ui.home}`} className="flex min-h-11 items-center gap-2.5 rounded-xl pr-2 text-ink">
           <span className="icon-tile h-9 w-9" aria-hidden="true">
             <Terminal className="h-5 w-5" />
           </span>
@@ -42,7 +42,7 @@ export default function SiteHeader({ t, lang, onHome = false, current, switchHre
             hrefLang={other}
             lang={other}
             data-lang-switch
-            aria-label={ui.switchLang}
+            aria-label={`${other.toUpperCase()} — ${ui.switchLang}`}
             className="btn btn-secondary gap-1.5 px-3"
           >
             <Globe className="h-4 w-4 text-brand" aria-hidden="true" />
