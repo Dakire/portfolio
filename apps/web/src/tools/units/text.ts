@@ -1,11 +1,28 @@
 // Textes du convertisseur d'unités informatiques (FR/EN) : tailles, débits et temps de transfert, bases numériques.
+
+/** Tailles les plus recherchées (Search Console, décembre 2026), en Go. */
+const COMMON_GB = [
+  0.6, 1, 2, 4, 5, 6, 8, 10, 12, 15, 16, 20, 30, 32, 40, 50, 60, 64, 100, 128, 200, 256, 400, 500,
+  512, 1000, 1024,
+];
+
+/** Lignes « taille en Go, en Mo, en Gio » (ou Go, Gio, Mo en anglais), calculées et non recopiées. */
+function sizeRows(locale: string, unit: Record<'gb' | 'mb' | 'gib', string>, gibFirst: boolean) {
+  const format = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 });
+  return COMMON_GB.map((gb) => {
+    const mb = `${format(gb * 1000)} ${unit.mb}`;
+    const gib = `${format((gb * 1e9) / 1024 ** 3)} ${unit.gib}`;
+    return [`${format(gb)} ${unit.gb}`, ...(gibFirst ? [gib, mb] : [mb, gib])];
+  });
+}
+
 export const UNITS_TOOL = {
   fr: {
     ui: {
       meta: {
-        title: 'Convertisseur Go/Gio, Mo/Go et temps de téléchargement | Guillaume Richard',
+        title: 'Convertisseur Go en Mo, Go en Gio et téléchargement | Guillaume Richard',
         description:
-          "Convertissez Go en Gio, Mo en Go, Mbit/s en Mo/s, ou calculez le temps de téléchargement d'un fichier et la bande passante nécessaire. Gratuit.",
+          "Convertissez Go en Mo, Go en Gio, Mbit/s en Mo/s, ou calculez le temps de téléchargement d'un fichier et la bande passante nécessaire. Gratuit.",
         appDescription:
           'Calculateur gratuit du temps de téléchargement et de la bande passante nécessaire, avec conversion des tailles (Go/Gio), des débits (Mbit/s, Mo/s) et des bases numériques.',
       },
@@ -13,7 +30,7 @@ export const UNITS_TOOL = {
       card: 'Temps de téléchargement d’un fichier, bande passante nécessaire, conversions Go/Gio, Mbit/s, hexadécimal et binaire.',
       keywords:
         'calcul temps de telechargement bande passante necessaire duree transfert fichier debit mbit convertisseur octet go gio mo mio hexadecimal binaire octal decimal base bit byte',
-      h1: 'Convertisseur Go en Gio et temps de téléchargement',
+      h1: 'Convertisseur Go en Mo, Go en Gio et temps de téléchargement',
       intro:
         "Combien de temps pour télécharger ou copier un fichier ? Saisissez sa taille et votre débit : la durée s'affiche aussitôt. Dans l'autre sens, indiquez la taille et le temps que vous voulez y consacrer pour connaître la bande passante nécessaire. L'outil convertit aussi les tailles (Go, Gio) et les bases numériques.",
       tabs: {
@@ -140,6 +157,13 @@ export const UNITS_TOOL = {
             'La virgule ou le point décimal, les espaces et les soulignés dans les nombres sont acceptés ; les valeurs invalides, négatives ou démesurées sont refusées avec un message.',
           ],
         ],
+        table: {
+          title: 'Go en Mo et en Gio : tableau des tailles courantes',
+          intro:
+            'Pour passer de Go en Mo, multipliez par 1000 ; de Mo en Go, divisez par 1000. Pour passer de Go en Gio, divisez par 1,073741824. Valeurs en Gio arrondies à deux décimales.',
+          head: ['Go', 'Mo', 'Gio'],
+          rows: sizeRows('fr-FR', { gb: 'Go', mb: 'Mo', gib: 'Gio' }, false),
+        },
         howTitle: 'Comment l’utiliser',
         how: "Choisissez l'onglet (temps de téléchargement, bande passante nécessaire, tailles ou bases), saisissez la valeur et l'unité : le résultat est immédiat et chaque ligne se copie. Pour une durée de transfert, gardez un rendement de 90 à 95 % afin d'approcher la réalité d'un réseau local : l'estimation reste théorique, car elle ne tient compte ni de la latence, ni des petits fichiers, ni de la charge du réseau, du disque ou du processeur. Les tailles utilisent des nombres à virgule flottante (15 chiffres significatifs), de quoi couvrir jusqu'à plusieurs exaoctets.",
         faq: [
@@ -162,6 +186,10 @@ export const UNITS_TOOL = {
           [
             'Pourquoi mon téléchargement est-il plus lent que le débit annoncé ?',
             'Le débit annoncé est un maximum théorique, en bits : les en-têtes réseau, le Wi-Fi, la charge du serveur distant, la latence, le disque et le nombre de petits fichiers réduisent le débit utile. Comptez 85 à 95 % sur un réseau câblé, moins en Wi-Fi ou sur une liaison partagée.',
+          ],
+          [
+            'Combien de Mo dans 1 Go : 1000 ou 1024 ?',
+            '1 Go vaut 1000 Mo dans le système international, celui des fabricants de disques et des opérateurs. Le nombre 1024 vaut pour les unités binaires : 1 Gio contient 1024 Mio. Windows compte en binaire mais écrit « Go » et « Mo », d’où la confusion.',
           ],
           [
             'Quelle différence entre Go et Gio ?',
@@ -321,6 +349,13 @@ export const UNITS_TOOL = {
             'A decimal comma or point, spaces and underscores inside numbers are accepted; invalid, negative or oversized values are rejected with a message.',
           ],
         ],
+        table: {
+          title: 'GB to GiB and MB: common sizes',
+          intro:
+            'To convert GB to GiB, divide by 1.073741824. To convert GB to MB, multiply by 1,000. GiB values are rounded to two decimals.',
+          head: ['GB', 'GiB', 'MB'],
+          rows: sizeRows('en-US', { gb: 'GB', mb: 'MB', gib: 'GiB' }, true),
+        },
         howTitle: 'How to use it',
         how: 'Pick the tab (download time, bandwidth needed, sizes or bases), enter the value and the unit: the result is immediate and each line can be copied. For a transfer time, keep a useful throughput of 90 to 95% to get close to a local network in practice: the estimate stays theoretical, as it ignores latency, small files and the load on the network, disk or processor. Sizes use floating-point numbers (15 significant digits), enough to cover several exabytes.',
         faq: [

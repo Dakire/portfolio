@@ -154,6 +154,34 @@ const ld = {
       {toolId === 'qr' && <QrGenerator client:visible lang={lang} />}
     </div>
 
+    {ui.seo.table && (
+      <section aria-labelledby="table-title" class="tool-section tool-block">
+        <h2 id="table-title">{ui.seo.table.title}</h2>
+        <p>{frSpaces(ui.seo.table.intro)}</p>
+        <div class="table-wrap" role="region" aria-labelledby="table-title" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                {ui.seo.table.head.map((label) => (
+                  <th scope="col">{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ui.seo.table.rows.map(([first, ...cells]) => (
+                <tr>
+                  <th scope="row">{first}</th>
+                  {cells.map((cell) => (
+                    <td>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
     <section aria-labelledby="what-title" class="tool-block">
       <h2 id="what-title">{ui.seo.whatTitle}</h2>
       <ul class="tool-what" role="list">

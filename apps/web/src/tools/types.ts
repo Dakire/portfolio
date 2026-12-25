@@ -7,6 +7,8 @@ export interface ToolSeo {
   howTitle: string;
   how: string;
   faq: string[][];
+  /** Tableau de valeurs courantes, affiché juste sous l'outil. La première colonne sert d'en-tête de ligne. */
+  table?: { title: string; intro: string; head: string[]; rows: string[][] };
   privacy?: string;
 }
 
