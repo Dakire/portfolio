@@ -39,7 +39,7 @@ Le fichier est lu et découpé dans votre navigateur : il reste sur votre ordina
 
 Chaque fichier s'importe séparément. Dans Google Agenda, l'import se fait depuis la version web sur ordinateur, dans les paramètres. Si l'export est une archive ZIP, extrayez d'abord les fichiers `.ics` : un par calendrier.
 
-Avant d'importer, choisissez bien le calendrier de destination. Pour retrouver les événements d'un calendrier source absents d'un calendrier de destination, il y a l'[outil de comparaison ICS](/outils/ics-comparer/).
+Avant d'importer, choisissez bien le calendrier de destination. Pour retrouver les événements d'un calendrier source absents d'un calendrier de destination, il y a l'[outil de comparaison ICS](/outils/ics-comparer/). Pour l'opération inverse, réunir plusieurs exports en un seul fichier, il y a la [fusion de fichiers ICS](/outils/ics-fusionner/).
 
 ## À faire, dans l'ordre
 

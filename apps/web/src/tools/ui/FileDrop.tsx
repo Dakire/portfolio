@@ -13,7 +13,11 @@ interface Props {
   accept: string;
   file: { name: string; size: number } | null;
   error?: string | undefined;
-  onFile: (file: File) => void;
+  /** Un seul fichier (le premier si plusieurs sont déposés). */
+  onFile?: (file: File) => void;
+  /** Plusieurs fichiers à la fois : `onFiles` les reçoit tous. */
+  multiple?: boolean;
+  onFiles?: (files: File[]) => void;
 }
 
 /**
@@ -31,6 +35,8 @@ export default function FileDrop({
   file,
   error,
   onFile,
+  multiple = false,
+  onFiles,
 }: Props) {
   const [over, setOver] = useState(false);
   const describedBy =
@@ -38,7 +44,9 @@ export default function FileDrop({
 
   const take = (list: FileList | null | undefined) => {
     const first = list?.[0];
-    if (first) onFile(first);
+    if (!list || !first) return;
+    onFile?.(first);
+    onFiles?.([...list]);
   };
 
   return (
@@ -74,6 +82,7 @@ export default function FileDrop({
           id={id}
           type="file"
           accept={accept}
+          multiple={multiple}
           aria-describedby={describedBy}
           class="visually-hidden file-input"
           onChange={(event) => {

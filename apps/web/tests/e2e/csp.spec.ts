@@ -27,6 +27,7 @@ const PAGES = [
   '/outils/propagation-dns/',
   '/outils/ics-decouper/',
   '/outils/ics-comparer/',
+  '/outils/ics-fusionner/',
   '/outils/en-tetes-email/',
   '/outils/calculateur-reseau/',
   '/outils/encodeur-decodeur/',

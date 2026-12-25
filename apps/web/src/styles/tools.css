@@ -325,6 +325,8 @@ legend {
 /* ---------- Tableaux d'outils ---------- */
 /* Tableau plus large que l'écran : il défile dans son cadre, jamais la page */
 .table-scroll {
+  /* Ancre les textes masqués du tableau : sinon ils élargissent la page */
+  position: relative;
   overflow-x: auto;
 }
 .data-table {

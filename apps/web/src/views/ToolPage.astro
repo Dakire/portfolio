@@ -19,6 +19,7 @@ import TextDiffTool from '../tools/text-diff/Tool';
 import BlocklistChecker from '../tools/blocklist/Tool';
 import EmailHeaders from '../tools/email-headers/Tool';
 import IcsCompare from '../tools/ics-compare/Tool';
+import IcsMerge from '../tools/ics-merge/Tool';
 import IcsSplit from '../tools/ics-split/Tool';
 import JsonFormatter from '../tools/json/Tool';
 import MailRecords from '../tools/mail-records/Tool';
@@ -53,6 +54,7 @@ const PRIVACY_NOTE = [
   'password-strength',
   'encoder',
   'ics-split',
+  'ics-merge',
   'ics-compare',
   'seo',
   'sitemap',
@@ -150,6 +152,9 @@ const ld = {
       {toolId === 'dns' && <DnsChecker client:load lang={lang} />}
       {toolId === 'email-headers' && (
         <EmailHeaders client:load lang={lang} dnsPath={toolPath(findTool('dns')!, lang)} />
+      )}
+      {toolId === 'ics-merge' && (
+        <IcsMerge client:load lang={lang} splitPath={toolPath(findTool('ics-split')!, lang)} />
       )}
       {toolId === 'ics-compare' && <IcsCompare client:load lang={lang} />}
       {toolId === 'ics-split' && <IcsSplit client:load lang={german ? 'de' : lang} />}

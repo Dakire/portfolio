@@ -175,6 +175,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/ics-fusionner/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/ics-merge/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/ics-comparer/",
       "type": "text/html"
     },

@@ -33,6 +33,7 @@ export type ToolIcon =
   | 'network'
   | 'scissors'
   | 'diff'
+  | 'merge'
   | 'mail'
   | 'mail-check'
   | 'shield-x'

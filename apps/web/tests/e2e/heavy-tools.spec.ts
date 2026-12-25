@@ -110,6 +110,24 @@ test('comparateur ICS : fichier refusé signalé seul, puis remplacé', async ({
   await expect(page.locator('#ics-source-error')).toHaveCount(0);
 });
 
+test('fusion ICS : 20 000 événements dont 5 000 doublons', async ({ page }) => {
+  await open(page, '/outils/ics-fusionner/');
+  const [a, b] = [test.info().outputPath('a.ics'), test.info().outputPath('b.ics')];
+  await writeFile(a, calendar(0, 10_000));
+  await writeFile(b, calendar(5000, 15_000));
+  await reset(page);
+  await page.locator('#ics-merge-files').setInputFiles([a, b]);
+  await expect(page.locator('.tool h2 + p')).toHaveText(
+    '15000 événements, à partir de 2 fichiers',
+    {
+      timeout: 20_000,
+    },
+  );
+  const file = await downloaded(page, 'Télécharger');
+  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(15_000);
+  expect(await longest(page)).toBeLessThan(1000);
+});
+
 test('découpeur ICS : 20 000 événements, modes, fichier seul et archive', async ({ page }) => {
   await open(page, '/outils/ics-decouper/');
   const path = test.info().outputPath('gros.ics');

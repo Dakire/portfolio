@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { mailZone, stubDoh } from './helpers/doh';
 
@@ -114,6 +115,50 @@ test.describe('outils ICS', () => {
     await page.locator('#search-input').fill('splitter');
     await expect(page.locator('#search-results a[href*="/en/tools/ics-splitter/"]')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  });
+
+  test('fusionne plusieurs calendriers, signale un fichier illisible et retire les doublons', async ({
+    page,
+  }) => {
+    await ready(page, '/outils/ics-fusionner/');
+    const ics = (name: string, body: string) => ({
+      name,
+      mimeType: 'text/calendar',
+      buffer: Buffer.from(body),
+    });
+    const input = page.locator('#ics-merge-files');
+    await input.setInputFiles(
+      ics('a.ics', calendar(event('A', 'Evt A', '20250101'), event('B', 'Evt B', '20250102'))),
+    );
+    await expect(page.getByText('Ajoutez au moins deux calendriers')).toBeVisible();
+    await input.setInputFiles([
+      ics('b.ics', calendar(event('B', 'Evt B', '20250102'), event('C', 'Evt C', '20250103'))),
+      ics('note.ics', 'pas un calendrier'),
+    ]);
+    await expect(
+      page.locator('.tool h2 + p', { hasText: '3 événements, à partir de 2 fichiers' }),
+    ).toBeVisible();
+    await expect(page.getByText('1 doublon identique retiré.')).toBeVisible();
+    await expect(page.getByText('1 fichier illisible n’est pas dans le résultat.')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Retirer note.ics' }).click();
+    await expect(input).toBeFocused();
+    await expect(page.getByText('illisible')).toHaveCount(0);
+
+    await page.getByLabel('Nom du calendrier').fill('Équipe, 2025');
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /^Télécharger/ }).click(),
+    ]);
+    expect(file.suggestedFilename()).toMatch(/\.ics$/);
+    const text = await readFile(await file.path(), 'utf-8');
+    expect(text.match(/BEGIN:VCALENDAR/g)).toHaveLength(1);
+    expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(3);
+
+    await page.getByLabel('Retirer les doublons').uncheck();
+    await expect(
+      page.locator('.tool h2 + p', { hasText: '4 événements, à partir de 2 fichiers' }),
+    ).toBeVisible();
   });
 
   test('compare deux calendriers (source moins destination)', async ({ page }) => {

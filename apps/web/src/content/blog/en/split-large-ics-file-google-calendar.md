@@ -40,7 +40,7 @@ The file is read and split in your browser: it stays on your computer.
 
 Each file is imported separately. In Google Calendar, import is done from the web version on a computer, in the settings. If the export is a ZIP archive, extract the `.ics` files first: one per calendar.
 
-Before importing, choose the destination calendar carefully. To find the events of a source calendar that are missing from a destination calendar, there is the [ICS comparison tool](/en/tools/ics-compare/).
+Before importing, choose the destination calendar carefully. To find the events of a source calendar that are missing from a destination calendar, there is the [ICS comparison tool](/en/tools/ics-compare/). To do the opposite and combine several exports into one file, use the [ICS merge tool](/en/tools/ics-merge/).
 
 ## What to do, in order
 

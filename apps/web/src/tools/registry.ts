@@ -7,6 +7,7 @@ import { DNS_TOOL } from './dns/text';
 import { EMAIL_HEADERS } from './email-headers/text';
 import { ENCODER } from './encoder/text';
 import { ICS_COMPARE } from './ics-compare/text';
+import { ICS_MERGE } from './ics-merge/text';
 import { ICS_SPLIT } from './ics-split/text';
 import { JSON_TOOL } from './json/text';
 import { MAIL_RECORDS } from './mail-records/text';
@@ -52,6 +53,12 @@ export const TOOLS = [
     slug: { fr: 'ics-decouper', en: 'ics-splitter' },
     icon: 'scissors',
     text: ICS_SPLIT,
+  },
+  {
+    id: 'ics-merge',
+    slug: { fr: 'ics-fusionner', en: 'ics-merge' },
+    icon: 'merge',
+    text: ICS_MERGE,
   },
   {
     id: 'ics-compare',

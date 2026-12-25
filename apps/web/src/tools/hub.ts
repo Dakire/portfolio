@@ -86,14 +86,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'calendars',
-    tools: ['ics-split', 'ics-compare'],
+    tools: ['ics-split', 'ics-merge', 'ics-compare'],
     fr: {
       title: 'Calendriers (ICS)',
-      text: 'Découper un export trop lourd pour être importé, vérifier qu’une migration n’a rien perdu.',
+      text: 'Découper un export trop lourd pour être importé, réunir plusieurs calendriers en un seul, vérifier qu’une migration n’a rien perdu.',
     },
     en: {
       title: 'Calendars (ICS)',
-      text: 'Split an export too large to import, check that a migration lost nothing.',
+      text: 'Split an export too large to import, combine several calendars into one, check that a migration lost nothing.',
     },
   },
   {
@@ -212,6 +212,11 @@ export const TOOL_TASKS = [
     tool: 'ics-split',
     fr: 'Importer un calendrier trop gros dans Outlook ou Google',
     en: 'Import a calendar too large for Outlook or Google',
+  },
+  {
+    tool: 'ics-merge',
+    fr: 'Réunir plusieurs agendas en un seul fichier',
+    en: 'Combine several calendars into one file',
   },
   {
     tool: 'ics-compare',
