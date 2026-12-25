@@ -56,6 +56,14 @@ La disposition ci-dessus suppose que le FTP s'ouvre dans le dossier personnel (p
 
 Une CI rouge ne livre rien. Un seul déploiement tourne à la fois ; si plusieurs pushes s'enchaînent, seule la dernière livraison en attente part.
 
+## Seuls les changements partent
+
+Le build et composer redatent tous les fichiers ; `lftp`, qui compare taille et date, renvoyait donc tout (4 800 fichiers et 10 minutes pour l'espace client). `scripts/deploy/dates.mjs` compare l'empreinte de chaque fichier à celle de la dernière livraison et rend leur date aux fichiers inchangés.
+
+- La liste vit sur le serveur, hors de la racine web : `app/livraison-production.json` et `app/livraison-portal.json`. La supprimer est sans danger : la livraison suivante renvoie tout.
+- Elle est retirée au début du transfert et reposée à la fin : après une livraison interrompue, la suivante renvoie tout.
+- Coupure réseau pendant le transfert : `deploy.sh` reprend où il en était, trois essais au plus.
+
 ## Ordre des transferts
 
 Un visiteur ne doit jamais voir une page qui référence un fichier pas encore arrivé :
