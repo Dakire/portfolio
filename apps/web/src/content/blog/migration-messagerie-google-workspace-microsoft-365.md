@@ -1,7 +1,9 @@
 ---
 title: 'Migrer vers Microsoft 365 ou Google Workspace : checklist'
-description: "Inventaire, méthode de migration, TTL, bascule des MX et vérifications : les étapes qui évitent les mails perdus lors d'un changement de messagerie."
+seoTitle: 'Migration Gmail, G Suite vers Office 365 : checklist'
+description: 'Migrer de Gmail ou Google Workspace vers Microsoft 365 : ce qui est repris, prérequis, TTL, bascule des MX et vérifications pour ne perdre aucun mail.'
 date: 2026-10-03
+updated: 2026-12-25
 category: migration
 tags: ['Microsoft 365', 'Google Workspace', 'IMAP']
 ---
@@ -62,6 +64,39 @@ La plus grande partie du volume est copiée **avant** le changement de MX, en t�
 - **Attendre avant de nettoyer** : Microsoft recommande de patienter jusqu'à 72 heures après le changement de MX avant de supprimer le lot de migration, le temps que tous les expéditeurs aient pris en compte la nouvelle destination.
 - **Conserver l'ancien serveur** en lecture seule le temps de valider (au moins quelques semaines) avant de le décommissionner.
 
+## Migrer de Gmail ou G Suite vers Office 365
+
+Les noms ont changé, pas le projet : **G Suite** s'appelle aujourd'hui **Google Workspace**, et les offres **Office 365** pour entreprises sont devenues pour la plupart **Microsoft 365**. Dans ce sens, Microsoft fournit une migration dédiée, plus complète qu'une copie IMAP.
+
+### Ce qui est repris, et ce qui ne l'est pas
+
+| Élément                     | Migration Google Workspace                                   | Migration IMAP                         |
+| --------------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| Messages                    | Oui, 35 Mo par message par défaut                            | Oui, 35 Mo et 500 000 éléments au plus |
+| Agenda                      | Oui, sauf agendas partagés et couleurs                       | Non                                    |
+| Contacts                    | Oui, trois adresses e-mail par contact au plus               | Non                                    |
+| Filtres Gmail               | Oui, en règles désactivées : à vérifier avant de les activer | Non                                    |
+| Réponse automatique, congés | Non                                                          | Non                                    |
+| Réservations de salles      | Non                                                          | Non                                    |
+
+La migration IMAP reste utile quand on n'administre pas l'espace Google, par exemple pour des comptes Gmail isolés.
+
+### Les prérequis
+
+- **Côté Google** : un compte autorisé à créer un projet et un compte de service, avec les API Gmail, Calendar et Contacts activées.
+- **Côté Microsoft** : au minimum le groupe de rôles « Recipient Management », et un utilisateur de messagerie créé pour chaque personne à migrer.
+- **Deux sous-domaines de routage**, l'un vers Microsoft 365, l'autre vers Google Workspace, pour que le courrier suive pendant la coexistence. Prévoyez jusqu'à 24 heures pour leur prise en compte.
+
+### Les étapes
+
+1. Dans le centre d'administration Exchange, ouvrir **Migration**, puis **Ajouter un lot de migration** et choisir la migration vers Exchange Online.
+2. Sélectionner le type **Google Workspace (Gmail)**, puis autoriser l'accès dans la console d'administration Google avec l'identifiant client et les étendues affichés.
+3. Importer un fichier CSV avec une colonne `EmailAddress`, en commençant par le **lot pilote**.
+4. Contrôler le résultat avec les utilisateurs pilotes : dossiers, agenda, contacts, règles.
+5. Migrer les autres lots, basculer les MX (étape 5 ci-dessus), puis terminer les lots.
+
+Au-delà de 100 Go par boîte, Microsoft prévoit une procédure à part. Cette migration ne concerne que la messagerie, l'agenda et les contacts : les fichiers de **Google Drive** sont un chantier distinct.
+
 ## Les pièges classiques
 
 - **TTL non abaissé** : la bascule met des heures à se propager, avec des mails répartis entre deux serveurs.
@@ -77,6 +112,10 @@ Une migration réussie repose surtout sur la préparation : inventaire complet, 
 
 ## Sources
 
+- [Microsoft : migrer depuis Google Workspace](https://learn.microsoft.com/en-us/exchange/mailbox-migration/perform-g-suite-migration) (éléments repris, limites)
+- [Microsoft : prérequis de la migration Google Workspace](https://learn.microsoft.com/en-us/exchange/mailbox-migration/google-workspace-migration-prerequisites)
+- [Microsoft : migration automatisée dans le centre d'administration Exchange](https://learn.microsoft.com/en-us/exchange/mailbox-migration/automated-migration-neweac)
+- [Microsoft : migration IMAP](https://learn.microsoft.com/en-us/exchange/mailbox-migration/migrating-imap-mailboxes/migrating-imap-mailboxes)
 - [Microsoft : migration « cutover » vers Exchange Online](https://learn.microsoft.com/en-us/exchange/mailbox-migration/cutover-migration-to-office-365) (limites, TTL, délai de 72 heures)
 - [Microsoft : ajouter des enregistrements DNS pour connecter votre domaine](https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider)
 - [Google : service de migration de données](https://support.google.com/a/answer/6351475)
