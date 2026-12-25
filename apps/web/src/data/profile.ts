@@ -138,7 +138,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
       ],
       [
         'Auparavant',
-        "Dépannage informatique de proximité pour des particuliers (AlloVoisin, depuis 2021), webmaster d'un site e-commerce PrestaShop (avril à juin 2022), technicien de maintenance IT chez Tibco, groupe Lactalis (janvier 2019).",
+        "Dépannage informatique de proximité pour des particuliers (AlloVoisin, depuis 2021), webmaster d'un site e-commerce PrestaShop (avril à juin 2022), stage de trois jours en maintenance informatique chez Tibco, groupe Lactalis (mars 2019).",
       ],
       ['Réseau et sécurité', 'LAN et WLAN, pare-feu Stormshield, VPN, FTP et SFTP.'],
       [
@@ -250,14 +250,15 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         skills: ['PrestaShop', 'SEO', 'DNS'],
       },
       {
-        role: 'Technicien de maintenance IT',
+        role: 'Stage en maintenance informatique',
         company: 'Tibco (groupe Lactalis)',
         location: 'France',
-        contract: 'CDD',
-        date: 'Mars 2019 (1 mois)',
+        contract: 'Stage de première',
+        date: '27 au 29 mars 2019',
         start: '2019-03',
         end: '2019-03',
         points: [
+          'Trois jours sur le terrain, entre pratique et observation.',
           'Préparation et masterisation de nouveaux ordinateurs pour Lactalis.',
           "Réparation d'ordinateurs dans différentes usines : diagnostic de pannes matérielles et télé-assistance.",
           'Helpdesk et logistique.',
@@ -449,9 +450,9 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         projects: ['star-seeker', 'nurikabe', 'jettracker'],
       },
       {
-        title: "Baccalauréat scientifique, Sciences de l'ingénieur",
+        title: "Baccalauréat scientifique, Sciences de l'ingénieur, spécialité ISN",
         school: 'Lycée Immaculée Conception',
-        date: 'Déc. 2017 - janv. 2020',
+        date: 'Sept. 2017 - juin 2020',
         endYear: 2020,
       },
     ],
@@ -495,7 +496,7 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
       ],
       [
         'Before that',
-        'On-site computer repair for individuals (AlloVoisin, since 2021), webmaster of a PrestaShop e-commerce site (April to June 2022), IT maintenance technician at Tibco, Lactalis group (January 2019).',
+        'On-site computer repair for individuals (AlloVoisin, since 2021), webmaster of a PrestaShop e-commerce site (April to June 2022), three-day IT maintenance internship at Tibco, Lactalis group (March 2019).',
       ],
       ['Network and security', 'LAN and WLAN, Stormshield firewalls, VPN, FTP and SFTP.'],
       [
@@ -607,14 +608,15 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         skills: ['PrestaShop', 'SEO', 'DNS'],
       },
       {
-        role: 'IT maintenance technician',
+        role: 'IT maintenance internship',
         company: 'Tibco (Lactalis Group)',
         location: 'France',
-        contract: 'Fixed-term contract',
-        date: 'March 2019 (1 month)',
+        contract: 'High school internship',
+        date: '27-29 March 2019',
         start: '2019-03',
         end: '2019-03',
         points: [
+          'Three days in the field, part hands-on, part observation.',
           'Preparation and imaging of new computers for Lactalis.',
           'Computer repair in several factories: hardware fault diagnosis and remote assistance.',
           'Helpdesk and logistics.',
@@ -806,9 +808,9 @@ export const PROFILE_TEXT: Record<Lang, ProfileText> = {
         projects: ['star-seeker', 'nurikabe', 'jettracker'],
       },
       {
-        title: 'French Scientific Baccalauréat (Engineering Sciences)',
+        title: 'French Scientific Baccalauréat (Engineering Sciences, computer science option)',
         school: 'Lycée Immaculée Conception',
-        date: 'Dec. 2017 - Jan. 2020',
+        date: 'Sept. 2017 - June 2020',
         endYear: 2020,
       },
     ],
