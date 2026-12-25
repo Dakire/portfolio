@@ -155,6 +155,7 @@ export default function CsvJsonTool({ lang }: { lang: Lang }) {
     <div class="stack">
       <div class="tool">
         <TextSource
+          lang={lang}
           id="cj-input"
           fileId="cj-file"
           label={f.input}

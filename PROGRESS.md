@@ -9,6 +9,7 @@ Décision et règles : [ADR 0020](docs/adr/0020-baie-de-brassage.md).
 - Blog en lignes compactes (12 700 → 8 500 px de haut à 1440 px) ; Outils : catégories juste sous la recherche ; téléphone : en-tête sur une ligne.
 - Espace client : même apparence, pages simples en carte centrée. Livré le 25 décembre 2026.
 - Livraisons plus rapides : seuls les fichiers dont le contenu a changé sont envoyés, avec reprise après une coupure ([docs/deploiement.md](docs/deploiement.md)).
+- Gros fichiers (convertisseur CSV/JSON, comparateur de textes, beautifier) : au-delà de 3 000 lignes ou 250 000 caractères, seul le début du fichier ouvert est affiché, en lecture seule ; il est traité en entier. Chromium 161 figeait la page 18 s sur 40 000 lignes, contre 0,1 s désormais.
 - Partage et SEO : images de partage refaites, dont `/og-image.png` qui datait d'un ancien thème ; titre de la page Blog explicite ; fil d'Ariane structuré sur l'index du blog ; domaines d'expertise en anglais sur les pages anglaises.
 
 ## 23 décembre 2026 : menu allégé

@@ -368,6 +368,7 @@ export default function TextDiffTool({ lang }: { lang: Lang }) {
         <div class="split-2">
           {(['a', 'b'] as const).map((id) => (
             <TextSource
+              lang={lang}
               key={id}
               id={`td-${id}`}
               fileId={`td-file-${id}`}

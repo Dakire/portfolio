@@ -1,8 +1,11 @@
 import { decodeText, eolOf, type Encoding, type Eol } from '@grichard/tools-core/text-file';
 import { FolderOpen } from 'lucide-preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Lang } from '../../lib/i18n';
+import { frSpaces } from '../../lib/typo';
 import { cx } from './cx';
 import Field from './Field';
+import { startOf } from './longText';
 
 export type FileError = 'size' | 'binary' | 'read';
 export interface Source {
@@ -13,8 +16,18 @@ export interface Source {
 }
 export const EMPTY_SOURCE: Source = { text: '', file: null, error: null };
 const MAX_BYTES = 5 * 1024 * 1024;
+const SHOWN_CHARS = 250_000;
+const CUT_NOTE: Record<Lang, string> = {
+  fr: 'Gros fichier : seul le début est affiché, en lecture seule, pour garder la page fluide. Le fichier est traité en entier.',
+  en: 'Large file: only the beginning is shown, read-only, to keep the page smooth. The whole file is processed.',
+};
+
+/** Partie affichée d'une source. Seul un fichier est coupé : un texte tapé ou collé reste modifiable. */
+export const shownText = ({ text, file }: Source): string =>
+  file ? startOf(text, SHOWN_CHARS) : text;
 
 interface Props {
+  lang: Lang;
   id: string;
   fileId: string;
   label: string;
@@ -34,6 +47,7 @@ interface Props {
 
 /** Texte à coller, ou fichier à ouvrir ou déposer (lu dans le navigateur, encodage reconnu). */
 export default function TextSource({
+  lang,
   id,
   fileId,
   label,
@@ -51,6 +65,8 @@ export default function TextSource({
   const own = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const ref = fieldRef ?? own;
   const [over, setOver] = useState(false);
+  const shown = useMemo(() => shownText(value), [value]);
+  const cut = shown.length < value.text.length;
   // Au premier rendu, la zone n'est pas encore pilotée : sinon l'hydratation effacerait ce qui y est déjà collé
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -101,7 +117,9 @@ export default function TextSource({
         label={label}
         rows={rows}
         class="mono"
-        {...(ready && { value: value.text })}
+        {...(ready && { value: shown })}
+        readOnly={cut}
+        hint={cut ? frSpaces(CUT_NOTE[lang]) : undefined}
         onInput={(e) => onChange({ ...EMPTY_SOURCE, text: e.currentTarget.value })}
         placeholder={placeholder}
         autoComplete="off"

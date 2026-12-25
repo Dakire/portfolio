@@ -16,7 +16,7 @@ import { downloadBlob } from '../ui/download';
 import { SelectField } from '../ui/Field';
 import ResultArea from '../ui/ResultArea';
 import { showPosition } from '../ui/showPosition';
-import TextSource, { EMPTY_SOURCE, type Source } from '../ui/TextSource';
+import TextSource, { EMPTY_SOURCE, shownText, type Source } from '../ui/TextSource';
 import { useWorkerJob } from '../ui/useWorkerJob';
 import type { BeautifyError, BeautifyRequest, BeautifyResult } from './format';
 import { habits } from './habits';
@@ -129,6 +129,9 @@ export default function Beautifier({ lang }: { lang: Lang }) {
     error && error.line !== null && error.column !== null
       ? { line: error.line, column: error.column }
       : null;
+  // Dans un gros fichier affiché en partie, l'erreur peut se trouver après la fin de l'extrait : rien à y montrer
+  const at = position && positionOf(source.text, position.line, position.column);
+  const reachable = at !== null && at < shownText(source).length;
   const message = failed
     ? ui.errors.timeout
     : problem && error
@@ -174,6 +177,7 @@ export default function Beautifier({ lang }: { lang: Lang }) {
     <div class="stack">
       <div class="tool">
         <TextSource
+          lang={lang}
           id="cb-input"
           fileId="cb-file"
           label={f.input}
@@ -195,12 +199,10 @@ export default function Beautifier({ lang }: { lang: Lang }) {
           </p>
         )}
         <div class="row-actions">
-          {position && (
+          {position && reachable && (
             <Button
               onClick={() => {
-                const { line, column } = position;
-                if (areaRef.current)
-                  showPosition(areaRef.current, positionOf(source.text, line, column), line);
+                if (areaRef.current) showPosition(areaRef.current, at, position.line);
               }}
             >
               {f.goto}

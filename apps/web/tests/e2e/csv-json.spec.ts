@@ -147,4 +147,18 @@ test('gros fichier : 40 000 lignes sans figer la page', async ({ page }) => {
   const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
   test.info().annotations.push({ type: 'longtask', description: `${longest} ms` });
   expect(longest).toBeLessThan(2000);
+
+  // Le fichier n'est affiché qu'en partie, en lecture seule ; effacer rend la zone modifiable
+  const input = page.locator('#cj-input');
+  await expect(input).toHaveAttribute('readonly');
+  await expect(input).toHaveAccessibleDescription(/^Gros fichier.: seul le début est affiché/);
+  expect((await input.inputValue()).split('\n')).toHaveLength(3000);
+  // Depuis le haut : une case à moitié sous l'en-tête fixe serait comptée comme une cible trop petite
+  await page.evaluate(() => scrollTo(0, 0));
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Effacer' }).click();
+  await expect(input).toBeEditable();
+  await expect(input).toHaveAccessibleDescription('');
+  await input.fill('a;b\n1;2');
+  await expect(status(page)).toContainText('1 ligne, 2 colonnes');
 });

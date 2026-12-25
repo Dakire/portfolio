@@ -163,3 +163,21 @@ test('gros script minifié : la page reste fluide, le résultat est complet', as
   const all = await readFile(await (await save).path(), 'utf8');
   expect(all.match(/function f/g)).toHaveLength(4000);
 });
+
+test('gros fichier : « Aller à l’erreur » seulement si la ligne est affichée', async ({ page }) => {
+  await ready(page);
+  const open = async (bad: number) => {
+    const rows = Array.from({ length: 5000 }, (_, i) => (i === bad ? '  oups,' : `  ${i},`));
+    const path = test.info().outputPath(`erreur-${bad}.json`);
+    await writeFile(path, `[\n${rows.join('\n')}\n  0\n]\n`);
+    await page.locator('#cb-file').setInputFiles(path);
+  };
+  const go = page.getByRole('button', { name: /Aller à l.erreur/ });
+  await open(10);
+  await expect(page.locator('#cb-input-error')).toContainText('ligne 12');
+  await go.click();
+  await expect(input(page)).toBeFocused();
+  await open(4500);
+  await expect(page.locator('#cb-input-error')).toContainText('ligne 4502');
+  await expect(go).toHaveCount(0);
+});

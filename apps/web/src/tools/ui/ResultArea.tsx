@@ -1,14 +1,7 @@
 import { useMemo } from 'preact/hooks';
+import { startOf } from './longText';
 
-/** Au-delà, le navigateur met des secondes à mettre en page une zone de texte : seul le début est affiché. */
 const SHOWN_CHARS = 100_000;
-
-/** Début d'un résultat, coupé en fin de ligne si possible. */
-function head(text: string): string {
-  if (text.length <= SHOWN_CHARS) return text;
-  const end = text.lastIndexOf('\n', SHOWN_CHARS);
-  return text.slice(0, end > 0 ? end : SHOWN_CHARS);
-}
 
 /** Résultat en lecture seule ; `cutNote` prévient quand il est trop long pour être affiché en entier. */
 export default function ResultArea({
@@ -20,7 +13,7 @@ export default function ResultArea({
   value: string;
   cutNote: string;
 }) {
-  const shown = useMemo(() => head(value), [value]);
+  const shown = useMemo(() => startOf(value, SHOWN_CHARS), [value]);
   const cut = shown.length < value.length;
   return (
     <>
