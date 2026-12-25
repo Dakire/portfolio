@@ -145,9 +145,9 @@ describe('site construit', () => {
   it('titres et descriptions des pages indexables tiennent dans les résultats de recherche', () => {
     const decode = (s: string) =>
       s
-        .replace(/&amp;/g, '&')
         .replace(/&#39;|&#x27;/g, "'")
-        .replace(/&quot;/g, '"');
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, '&'); // en dernier : « &amp;quot; » doit rester « &quot; »
     for (const p of pages) {
       if (p.url === '/404.html' || /noindex/.test(p.html.slice(0, p.html.indexOf('</head>'))))
         continue;

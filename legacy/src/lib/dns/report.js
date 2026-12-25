@@ -2,7 +2,7 @@
 import { describeFinding, DNS_TOOL } from '../../data/dns-tool.js';
 
 const MARK = { ok: '✅', info: 'ℹ️', warn: '⚠️', error: '❌' };
-const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 export function buildMarkdown(report, lang, { url } = {}) {
   const ui = DNS_TOOL[lang].ui;

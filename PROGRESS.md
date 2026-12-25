@@ -40,6 +40,7 @@ Feuille de route : [docs/boutique.md](docs/boutique.md).
 - Gros fichiers (convertisseur CSV/JSON, comparateur de textes, beautifier) : au-delà de 3 000 lignes ou 250 000 caractères, seul le début du fichier ouvert est affiché, en lecture seule ; il est traité en entier. Chromium 161 figeait la page 18 s sur 40 000 lignes, contre 0,1 s désormais ; vérifié en ligne.
 - Dépendances à jour : Astro 7.5, Preact 11.3, Vite 8.4, IBM Plex Mono ; Doctrine DBAL 4.6, ORM 3.8 et DoctrineBundle 3.4 ; PHPUnit 13.5.5 ; actions GitHub (setup-node 7.2, setup-php 2.41, CodeQL 4.39.7) ; Playwright 1.66, Lucide 1.95 et outils de l'ancien site ; lefthook 2 ; SDK Claude 1.x (générateur d'articles, essayé avec des réponses simulées, sans appel réel).
 - Build passé de Node 22 à Node 24 (maintenu jusqu'en avril 2028) : `.nvmrc`, `node-version` des workflows et `@types/node` se changent ensemble ; Dependabot ne propose plus de version majeure de `@types/node` seule.
+- Onze alertes CodeQL d'octobre et novembre corrigées (tests, scripts de fabrication et ancien site ; rien dans les pages en ligne) : textes nettoyés et échappés plus strictement, fichiers générés inchangés.
 - Ancien site (référence, hors ligne) : noms accessibles du logo et du choix de langue corrigés.
 
 ## 24 décembre 2026 : nouvelle direction artistique, « la baie de brassage »

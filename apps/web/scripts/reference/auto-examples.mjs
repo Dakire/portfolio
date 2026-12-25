@@ -136,7 +136,7 @@ function required(token) {
 function simpleOption(token) {
   if (!token.startsWith('[') || !token.endsWith(']')) return null;
   const inner = token.slice(1, -1);
-  if (/[[\]()]/.test(inner.replace(/<[^>]*>/g, ''))) return null; // imbriqué : trop incertain
+  if (inner.split(/<[^>]*>/).some((part) => /[[\]()]/.test(part))) return null; // imbriqué : trop incertain
   const words = [];
   for (const t of splitTop(inner)) {
     const first = splitAlt(t)[0];

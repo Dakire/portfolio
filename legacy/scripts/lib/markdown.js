@@ -33,12 +33,22 @@ export function parseFrontMatter(raw, name) {
   return { meta, body: m[2] };
 }
 
+function withoutTags(html) {
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]+>/g, '');
+  } while (text !== previous);
+  return text;
+}
+
 // Ajoute des ancres aux h2 (sommaire, liens profonds) et rend les tableaux et blocs de code défilables au clavier.
 export function enhance(html, tableLabel) {
   const toc = [];
   const used = new Set();
   const withIds = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
-    const text = inner.replace(/<[^>]+>/g, '');
+    const text = withoutTags(inner);
     const base = slugify(text) || 'section';
     let id = base;
     for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;

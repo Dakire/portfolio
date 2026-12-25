@@ -48,11 +48,18 @@ const CATEGORY_RULES = [
 ];
 const categoryOf = (file) => CATEGORY_RULES.find(([, re]) => re.test(file))?.[0] ?? 'services';
 
+/** Balises HTML retirées jusqu'à stabilité ; les valeurs du wiki (« <UserItem> ») écrites en un mot le sont aussi, comme avant. */
+function withoutTags(s) {
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]+>/g, (m) => (/^<\/?[a-z]+>$/i.test(m) ? '' : m));
+  } while (s !== previous);
+  return s;
+}
+
 const plain = (md) =>
-  md
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, (m) => (/^<\/?[a-z]+>$/i.test(m) ? '' : m))
+  withoutTags(md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'))
     .replace(/[`*_]/g, '')
     .replace(/\s+/g, ' ')
     .trim();

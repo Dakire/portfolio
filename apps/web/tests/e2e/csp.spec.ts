@@ -68,6 +68,9 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// Bloqueur de publicités du poste de développement : ses scripts injectés ne sont pas une ressource du site (voir plus bas).
+const ADGUARD = /https?:\/\/local\.adguard\.org(?![\w.-])/;
+
 for (const path of PAGES) {
   for (const scheme of ['dark', 'light'] as const) {
     test(`${path} respecte la CSP (${scheme})`, async ({ page }) => {
@@ -77,7 +80,7 @@ for (const path of PAGES) {
         if (
           msg.type() === 'error' &&
           /Content Security Policy|CSP/i.test(msg.text()) &&
-          !msg.text().includes('local.adguard.org') // bloqueur de publicités du poste de développement, voir plus bas
+          !ADGUARD.test(msg.text())
         )
           consoleErrors.push(msg.text());
       });
@@ -90,7 +93,7 @@ for (const path of PAGES) {
       const reported = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
       // Un bloqueur de publicités installé sur le poste de développement (AdGuard) injecte ses scripts depuis local.adguard.org :
       // ce n'est pas une ressource du site, la CSP les bloque à juste titre.
-      const violations = reported.filter((entry) => !entry.includes('local.adguard.org'));
+      const violations = reported.filter((entry) => !ADGUARD.test(entry));
       expect(violations).toEqual([]);
       expect(consoleErrors).toEqual([]);
     });

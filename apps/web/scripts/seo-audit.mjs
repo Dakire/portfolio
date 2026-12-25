@@ -12,16 +12,20 @@ const SITE = 'https://grichard.eu';
 
 const decode = (s) =>
   s
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&#x27;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
-    .replace(/&nbsp;|&#160;/g, ' ');
-const strip = (s) =>
-  decode(s.replace(/<[^>]+>/g, ''))
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&amp;/g, '&'); // en dernier : « &amp;lt; » doit rester « &lt; »
+function strip(s) {
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]+>/g, '');
+  } while (s !== previous);
+  return decode(s).replace(/\s+/g, ' ').trim();
+}
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 
 const sitemap = readFileSync(join(DIST, 'root-access.xml'), 'utf8');
@@ -100,7 +104,7 @@ if (process.argv.includes('--json')) {
   process.exit(0);
 }
 
-const cell = (s) => String(s).replace(/\|/g, '\\|');
+const cell = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 const titleCount = new Map();
 for (const p of pages) titleCount.set(p.title, (titleCount.get(p.title) ?? 0) + 1);
 

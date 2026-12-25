@@ -437,7 +437,7 @@ test.describe('contenu produit (dist/)', () => {
     // le résolveur DoH de DNS Lookup (partagé avec la propagation) et la liste des résolveurs de la propagation ne sont chargés que sur leurs pages
     expect(read(entry)).not.toContain('cloudflare-dns.com');
     expect(read(entry)).not.toContain('doh.dns.sb');
-    expect(files.some((f) => read(f).includes('cloudflare-dns.com')), 'résolveur Cloudflare dans un chunk').toBe(true);
+    expect(files.some((f) => /cloudflare-dns\.com/.test(read(f))), 'résolveur Cloudflare dans un chunk').toBe(true);
     expect(files.some((f) => /^propagation-.*.js$/.test(f) && read(f).includes('doh.dns.sb')), 'résolveurs de la propagation').toBe(true);
   });
 
