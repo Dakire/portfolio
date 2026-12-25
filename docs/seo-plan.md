@@ -118,3 +118,16 @@ Constat : **beaucoup d'impressions, presque aucun clic**, avec des positions moy
 **Visibilité dans les réponses d'IA** (pages les plus citées) : surtout les pages **anglaises** (fin de support Windows 10, ICS splitter, dépannage DNS, convertisseur d'unités). Conséquence : garder les versions anglaises aussi complètes que les françaises, avec réponse courte en tête, dates (`updated`) et FAQ.
 
 **Ce que le code ne peut pas faire** : obtenir des liens entrants (backlinks). Pistes : partager les outils sur LinkedIn et GitHub (README), les proposer à des annuaires d'outils, répondre à des questions sur les forums en citant l'outil. Sans liens, les positions 30 à 60 évolueront lentement.
+
+## 5. Données Search Console (3 mois au 23 décembre 2026) et actions
+
+192 clics, environ 27 500 impressions. Position moyenne quotidienne passée d'environ 40 (mi-octobre) à 12 (fin décembre).
+
+| Pages (FR + EN)        | Clics | Impressions | Position (FR / EN)    | Action                                                                             |
+| ---------------------- | ----- | ----------- | --------------------- | ---------------------------------------------------------------------------------- |
+| Outils ICS             | 135   | 1 168       | 7,1 / 6,6 (découpeur) | priorité : h1 anglais « ICS Splitter » ; liens entrants ; outil de fusion envisagé |
+| Convertisseur d'unités | 19    | 7 566       | 10,0 / 9,5            | tableau « Go en Mo / GB to GiB » des tailles recherchées, titre et h1 « Go en Mo » |
+| Migration              | 0     | 1 612       | 37,4 / 15,1           | partie « Gmail ou G Suite vers Office 365 », `seoTitle` et description             |
+| Fin de Windows 10      | 3     | 3 488       | 11,6 / 9,4            | rien pour l'instant : première page, mais presque aucun clic                       |
+| SPF, DKIM, DMARC       | 0     | 1 901       | 18,8 / 23,4           | rien pour l'instant : requêtes très générales                                      |
+| Rapport SEO            | 1     | 6 356       | 36,1 / 67,1           | ne plus y investir : concurrence très forte                                        |
