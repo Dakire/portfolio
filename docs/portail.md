@@ -92,7 +92,11 @@ Voir l'[ADR 0019](adr/0019-portail-mysql.md). À faire une fois, après la livra
 
 Revenir à SQLite : supprimer `private/portal/base-mysql` par FTP. Ce qui a été enregistré depuis la bascule reste dans MySQL et n'apparaît plus. Pour refaire la bascule ensuite, vider d'abord la base MySQL (phpMyAdmin).
 
-Sauvegarde : dans l'espace client OVH, onglet « Bases de données », bouton ⁝ de la base : « Restaurer une sauvegarde » ouvre l'historique (dates, téléchargement, restauration) sans rien modifier tant qu'une restauration n'est pas validée ; « Créer une sauvegarde » en ajoute une. OVH laisse la stratégie de sauvegarde à la charge du client : garder une copie hors d'OVH, dans un endroit sûr (données personnelles). Le fichier `private/portal.sqlite` n'est plus à jour après la bascule ; il a été supprimé en production le 25 décembre 2026.
+Sauvegarde : OVH en fait une chaque jour à 4 h 45 (constaté le 25 décembre 2026). Dans l'espace client OVH, onglet « Bases de données », bouton ⁝ de la base : « Restaurer une sauvegarde » ouvre l'historique (dates, téléchargement, restauration) sans rien modifier tant qu'une restauration n'est pas validée ; « Créer une sauvegarde » en ajoute une. OVH laisse la stratégie de sauvegarde à la charge du client : garder une copie hors d'OVH, dans un endroit sûr (données personnelles). Le fichier `private/portal.sqlite` n'est plus à jour après la bascule ; il a été supprimé en production le 25 décembre 2026.
+
+### Apparence des e-mails
+
+Chaque e-mail existe en deux versions qui doivent dire la même chose : `templates/email/<nom>.html.twig` (habillage commun dans `layout.html.twig`) et `<nom>.txt.twig`. Couleurs prises dans les jetons de `packages/ui`, aucune image ni ressource distante : `tests/EmailTemplateTest.php` le vérifie. Aperçu : `EMAIL_PREVIEW_DIR=<dossier> vendor/bin/phpunit --filter EmailTemplate`, puis ouvrir les fichiers produits.
 
 ### Délivrabilité des e-mails
 

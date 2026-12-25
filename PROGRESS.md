@@ -4,10 +4,6 @@ Journal des changements, du plus récent au plus ancien, précédé de ce qui re
 
 ## Reste à faire
 
-### Guillaume, bientôt
-
-- Base MySQL : ouvrir l'historique des sauvegardes chez OVH (Bases de données, « Restaurer une sauvegarde »), vérifier qu'il contient des sauvegardes récentes et en télécharger une ([docs/portail.md](docs/portail.md)).
-
 ### Guillaume, pour ouvrir la boutique
 
 - Créer la micro-entreprise début janvier 2027 (gratuit, formalites.entreprise.gouv.fr) ; ouvrir Abby ou Tiime (formule gratuite).
@@ -36,6 +32,8 @@ Feuille de route : [docs/boutique.md](docs/boutique.md).
 - Espace client livré avec la nouvelle apparence, puis avec ses mises à jour et la nouvelle police.
 - Gros fichiers (convertisseur CSV/JSON, comparateur de textes, beautifier) : au-delà de 3 000 lignes ou 250 000 caractères, seul le début du fichier ouvert est affiché, en lecture seule ; il est traité en entier. Chromium 161 figeait la page 18 s sur 40 000 lignes, contre 0,1 s désormais ; vérifié en ligne.
 - Espace client contrôlé par Guillaume : connexion, SPF, DKIM et DMARC valides sur un e-mail reçu ; ancienne base SQLite supprimée.
+- E-mails mis en forme aux couleurs du site (six de l'espace client, un du formulaire de contact), avec leur version texte, sans image ni suivi ; affirmations comparées au code et corrigées.
+- Base MySQL sauvegardée par OVH chaque jour à 4 h 45 (constaté par Guillaume).
 - Dépendances à jour : Astro 7.5, Preact 11.3, Vite 8.4, IBM Plex Mono ; Doctrine DBAL 4.6, ORM 3.8 et DoctrineBundle 3.4 ; PHPUnit 13.5.5 ; actions GitHub (setup-node 7.2, setup-php 2.41, CodeQL 4.39.7) ; Playwright 1.66, Lucide 1.95 et outils de l'ancien site ; lefthook 2 ; SDK Claude 1.x (générateur d'articles, essayé avec des réponses simulées, sans appel réel).
 - Build passé de Node 22 à Node 24 (maintenu jusqu'en avril 2028) : `.nvmrc`, `node-version` des workflows et `@types/node` se changent ensemble ; Dependabot ne propose plus de version majeure de `@types/node` seule.
 - Onze alertes CodeQL d'octobre et novembre corrigées (tests, scripts de fabrication et ancien site ; rien dans les pages en ligne) : textes nettoyés et échappés plus strictement, fichiers générés inchangés.
