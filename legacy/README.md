@@ -121,7 +121,7 @@ Beaucoup de briques sont **écrites à la main** plutôt qu'importées (voir la 
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) | 0.x | Client de l'API Claude, utilisé par `scripts/generate-article.js` dans le workflow hebdomadaire uniquement |
+| [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) | 1.x | Client de l'API Claude, utilisé par `scripts/generate-article.js` dans le workflow hebdomadaire uniquement |
 
 ### Plateforme
 
