@@ -4,6 +4,13 @@
     <li class="ticket-message ticket-{{ message.kind }}">
       <p class="ticket-author"><strong>{{ authors[message.kind] }}</strong> <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('d/m/Y à H:i', 'Europe/Paris') }}</time></p>
       <p class="ticket-text">{{ message.body }}</p>
+      {% if attachments[message.id] is defined %}
+        <ul class="ticket-files" role="list" aria-label="Pièces jointes">
+          {% for file in attachments[message.id] %}
+            <li><a href="{{ path('app_support_file', {id: file.id}) }}">{{ file.name }}</a> ({{ (file.size / 1024)|round(0, 'ceil')|number_format(0, ',', ' ') }} Ko)</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </li>
   {% endfor %}
 </ol>

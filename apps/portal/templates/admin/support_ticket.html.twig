@@ -15,16 +15,17 @@
   </div>
   <section class="stack" aria-labelledby="echange">
     <div class="rubric"><h2 id="echange">Échange</h2></div>
-    {{ include('support/_messages.html.twig', {messages: messages, authors: {customer: 'Client', support: 'Support', note: 'Note interne'}}, with_context = false) }}
+    {{ include('support/_messages.html.twig', {messages: messages, attachments: attachments, authors: {customer: 'Client', support: 'Support', note: 'Note interne'}}, with_context = false) }}
   </section>
   <section class="stack" aria-labelledby="repondre">
     <div class="rubric"><h2 id="repondre">Répondre au client</h2></div>
-    {% if reply_error %}<div class="alert alert-danger" role="alert"><p class="alert-title">Réponse non envoyée</p><p>{{ reply_error }}</p></div>{% endif %}
-    <form method="post" action="{{ path('app_admin_support_show', {id: ticket.id}) }}" class="portal-form ticket-form">
+    {% if reply_error %}<div class="alert alert-danger" role="alert"><p class="alert-title">Réponse non envoyée</p><p>{{ reply_error }}</p>{% if lost_files %}<p>Vos fichiers n'ont pas été gardés : joignez-les à nouveau.</p>{% endif %}</div>{% endif %}
+    <form method="post" action="{{ path('app_admin_support_show', {id: ticket.id}) }}" enctype="multipart/form-data" class="portal-form ticket-form">
       <div class="field">
         <label for="reply">Réponse</label>
         <textarea id="reply" name="body" rows="8" maxlength="{{ body_max }}" required{% if reply_error %} aria-invalid="true"{% endif %}>{{ reply }}</textarea>
       </div>
+      {{ include('support/_files.html.twig', {files: files}, with_context = false) }}
       <input type="hidden" name="last" value="{{ last }}">
       <input type="hidden" name="_token" value="{{ csrf_token('admin_support_reply_' ~ ticket.id) }}">
       <div class="portal-actions">

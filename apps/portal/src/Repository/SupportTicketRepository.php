@@ -52,10 +52,11 @@ final class SupportTicketRepository extends ServiceEntityRepository
         return $this->count(null === $status ? [] : ['status' => $status]);
     }
 
-    /** Compte supprimé : ses demandes le sont aussi, messages et notes compris (SQLite n'applique pas les suppressions en cascade). */
+    /** Compte supprimé : ses demandes le sont aussi, messages, notes et pièces jointes compris (les fichiers : Support\Attachments::remove ; SQLite n'applique pas les suppressions en cascade). */
     public function deleteFor(User $user): void
     {
         $connection = $this->getEntityManager()->getConnection();
+        $connection->executeStatement('DELETE FROM support_attachment WHERE message_id IN (SELECT m.id FROM support_message m JOIN support_ticket t ON t.id = m.ticket_id WHERE t.user_id = ?)', [$user->getId()]);
         $connection->executeStatement('DELETE FROM support_message WHERE ticket_id IN (SELECT id FROM support_ticket WHERE user_id = ?)', [$user->getId()]);
         $connection->executeStatement('DELETE FROM support_ticket WHERE user_id = ?', [$user->getId()]);
     }

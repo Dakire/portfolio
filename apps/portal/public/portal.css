@@ -369,6 +369,33 @@ div.portal-narrow .portal-form .btn {
   overflow-wrap: anywhere;
 }
 
+.ticket-files {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.ticket-files a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+/* Champ de fichiers : bouton du navigateur au dessin des boutons du site */
+.field input[type='file'] {
+  padding: var(--space-2);
+}
+.field input[type='file']::file-selector-button {
+  margin-right: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: inherit;
+}
+
 /* ---------- Pied ---------- */
 .portal-foot {
   border-top: 1px solid var(--line);

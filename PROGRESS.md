@@ -28,7 +28,7 @@ Feuille de route : [docs/boutique.md](docs/boutique.md).
 
 ## 25 décembre 2026 : livraisons rapides, mises à jour et gros fichiers
 
-- Demandes de support dans l'espace client : page « Support » pour les clients, `/admin/support` pour y répondre (statuts, notes internes), e-mail à chaque message dans les deux sens ([docs/portail.md](docs/portail.md)). Pas de pièce jointe ni de réponse par e-mail dans cette première version.
+- Demandes de support dans l'espace client : page « Support » pour les clients, `/admin/support` pour y répondre (statuts, notes internes), e-mail à chaque message dans les deux sens ([docs/portail.md](docs/portail.md)). Pièces jointes : images, PDF et textes, 3 par message, 5 Mo chacune. Pas de réponse par e-mail.
 - Livraisons plus rapides : seuls les fichiers dont le contenu a changé sont envoyés, avec reprise après une coupure ([docs/deploiement.md](docs/deploiement.md)). Espace client : 10 minutes pour la première livraison, qui crée la liste, puis 16 à 32 s. Site : 7 à 17 s d'ordinaire, 3 min 24 s quand Astro ou Preact change (660 fichiers).
 - Espace client livré avec la nouvelle apparence, puis avec ses mises à jour et la nouvelle police.
 - Gros fichiers (convertisseur CSV/JSON, comparateur de textes, beautifier) : au-delà de 3 000 lignes ou 250 000 caractères, seul le début du fichier ouvert est affiché, en lecture seule ; il est traité en entier. Chromium 161 figeait la page 18 s sur 40 000 lignes, contre 0,1 s désormais ; vérifié en ligne.

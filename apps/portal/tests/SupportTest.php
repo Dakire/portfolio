@@ -6,11 +6,14 @@ namespace Grichard\Portal\Tests;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Entity\Licence;
+use Grichard\Portal\Entity\SupportAttachment;
 use Grichard\Portal\Entity\SupportMessage;
 use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\SupportTicketRepository;
+use Grichard\Portal\Support\Attachments;
 use Grichard\Portal\Support\TicketStatus;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Mime\Email;
 
 /** Demandes de support : échange, notifications des deux côtés, cloisonnement entre clients, notes internes, RGPD. */
@@ -209,6 +212,126 @@ final class SupportTest extends PortalTestCase
         $connection = $this->service(EntityManagerInterface::class)->getConnection();
         self::assertEquals([$other->getId()], $connection->fetchFirstColumn('SELECT id FROM support_ticket'));
         self::assertEquals([$other->getId()], $connection->fetchFirstColumn('SELECT ticket_id FROM support_message'));
+    }
+
+    public function testAttachmentsTravelBothWaysAndStayPrivate(): void
+    {
+        $client = $this->migratedClient();
+        $customer = $this->createUser('client@example.org');
+        $admin = $this->createUser('admin@example.org', ['ROLE_ADMIN']);
+        $client->loginUser($customer);
+        $crawler = $client->request('GET', '/support/nouvelle');
+        $form = $crawler->selectButton('Envoyer la demande')->form(['subject' => 'Capture', 'body' => 'Voir le fichier.']);
+        $png = "\x89PNG\r\n\x1a\ncontenu";
+        $client->request('POST', '/support/nouvelle', $form->getPhpValues(), ['files' => [$this->upload('écran.png', $png), $this->upload('../../journal.log', "ligne 1\n")]]);
+        self::assertResponseRedirects('/support/1');
+        $client->followRedirect();
+        self::assertSelectorTextContains('.ticket-files', 'écran.png');
+        self::assertSelectorTextContains('.ticket-files', 'journal.log');
+        self::assertSelectorTextNotContains('.ticket-files', '..');
+        self::assertCount(2, $this->storedFiles());
+
+        $client->clickLink('écran.png');
+        self::assertResponseIsSuccessful();
+        self::assertSame($png, $client->getInternalResponse()->getContent());
+        self::assertResponseHeaderSame('Content-Type', 'application/octet-stream');
+        self::assertResponseHeaderSame('X-Content-Type-Options', 'nosniff');
+        self::assertStringStartsWith('attachment;', (string) $client->getResponse()->headers->get('Content-Disposition'));
+
+        $client->loginUser($this->createUser('autre@example.org'));
+        $client->request('GET', '/support/piece/1');
+        self::assertResponseStatusCodeSame(404, 'le fichier d\'un autre client n\'existe pas');
+
+        $client->loginUser($admin);
+        $client->request('GET', '/support/piece/1');
+        self::assertResponseIsSuccessful();
+        $crawler = $client->request('GET', '/admin/support/1');
+        $form = $crawler->selectButton('Envoyer')->form(['body' => 'Le guide.']);
+        $client->request('POST', '/admin/support/1', $form->getPhpValues(), ['files' => [$this->upload('guide.pdf', '%PDF-1.7 x')]]);
+        self::assertResponseRedirects('/admin/support/1');
+
+        $client->loginUser($customer);
+        $client->request('GET', '/support/1');
+        $client->clickLink('guide.pdf');
+        self::assertResponseIsSuccessful();
+
+        $client->request('GET', '/compte');
+        $client->submitForm('Télécharger mes données (JSON)');
+        self::assertStringContainsString('écran.png', (string) $client->getResponse()->getContent());
+        $client->request('GET', '/compte/supprimer');
+        $client->submitForm('Supprimer définitivement', ['current_password' => self::PASSWORD, 'confirm' => '1']);
+        self::assertResponseRedirects('/login');
+        self::assertSame([], $this->storedFiles(), 'fichiers effacés avec le compte');
+        self::assertEquals(0, $this->service(EntityManagerInterface::class)->getConnection()->fetchOne('SELECT COUNT(*) FROM support_attachment'));
+    }
+
+    public function testDangerousOversizedOrTooManyFilesAreRefused(): void
+    {
+        $client = $this->migratedClient();
+        $customer = $this->createUser('client@example.org');
+        $this->newTicket($customer);
+        $client->loginUser($customer);
+        $form = $client->request('GET', '/support/1')->selectButton('Envoyer')->form(['body' => 'texte gardé']);
+        $cases = [
+            'page.html' => ['<script>', 'accepté'],
+            'dessin.svg' => ['<svg/>', 'accepté'],
+            'virus.exe' => ['MZ', 'accepté'],
+            'faux.png' => ["MZ\0\0", 'accepté'],
+            'faux.txt' => ["MZ\0\0", 'accepté'],
+            'vide.txt' => ['', 'accepté'],
+            'gros.txt' => [str_repeat('a', Attachments::maxBytes() + 1), 'dépasse'],
+        ];
+        foreach ($cases as $name => [$content, $message]) {
+            $client->request('POST', '/support/1', $form->getPhpValues(), ['files' => [$this->upload($name, $content)]]);
+            self::assertResponseStatusCodeSame(422, $name);
+            self::assertSelectorTextContains('[role=alert]', $message, $name);
+            self::assertSelectorTextContains('[role=alert]', 'joignez-les à nouveau');
+            self::assertSelectorTextContains('textarea', 'texte gardé');
+        }
+        $client->request('POST', '/support/1', $form->getPhpValues(), ['files' => array_map(fn(int $i) => $this->upload("$i.txt", 'x'), range(1, 4))]);
+        self::assertSelectorTextContains('[role=alert]', '3 fichiers au plus');
+
+        // Formulaire jeté par PHP (post_max_size) : un message clair, pas « jeton invalide »
+        foreach (['/support/1', '/support/nouvelle'] as $url) {
+            $client->request('POST', $url, server: ['CONTENT_LENGTH' => '999999999']);
+            self::assertResponseStatusCodeSame(422);
+            self::assertSelectorTextContains('[role=alert]', 'Envoi trop lourd');
+        }
+
+        // Place totale du client atteinte
+        $em = $this->service(EntityManagerInterface::class);
+        $message = $em->getRepository(SupportMessage::class)->find(1);
+        self::assertInstanceOf(SupportMessage::class, $message);
+        $em->persist(new SupportAttachment($message, 'ancien.png', str_repeat('a', 32), Attachments::QUOTA_BYTES));
+        $em->flush();
+        $client->request('POST', '/support/1', $form->getPhpValues(), ['files' => [$this->upload('a.txt', 'x')]]);
+        self::assertSelectorTextContains('[role=alert]', '50 Mo au total');
+        self::assertSame([], $this->storedFiles());
+        self::assertEmailCount(0);
+    }
+
+    public function testFileNamesAreCleaned(): void
+    {
+        self::assertSame('a.png', Attachments::cleanName('C:\\dossier\\a.png'));
+        self::assertSame('photogpj.exe', Attachments::cleanName("photo\u{202E}gpj.exe"));
+        self::assertSame('fichier', Attachments::cleanName("\0"));
+        $long = Attachments::cleanName(str_repeat('é', 300) . '.pdf');
+        self::assertSame(120, mb_strlen($long));
+        self::assertStringEndsWith('.pdf', $long);
+    }
+
+    private function upload(string $name, string $content): UploadedFile
+    {
+        $path = (string) tempnam(sys_get_temp_dir(), 'piece');
+        file_put_contents($path, $content);
+
+        return new UploadedFile($path, $name, test: true);
+    }
+
+    /** @return list<string> */
+    private function storedFiles(): array
+    {
+        return glob($_SERVER['PORTAL_VAR_DIR'] . '/attachments/*') ?: [];
     }
 
     private function newTicket(User $user, string $subject = 'Clé refusée'): SupportTicket

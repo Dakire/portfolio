@@ -8,8 +8,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Grichard\Portal\Entity\SupportMessage;
 use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Repository\LicenceRepository;
+use Grichard\Portal\Repository\SupportAttachmentRepository;
 use Grichard\Portal\Repository\SupportMessageRepository;
 use Grichard\Portal\Repository\SupportTicketRepository;
+use Grichard\Portal\Support\Attachments;
 use Grichard\Portal\Support\SupportNotifier;
 use Grichard\Portal\Support\TicketStatus;
 use Grichard\Portal\Support\TicketText;
@@ -29,6 +31,8 @@ final class AdminSupportController extends AbstractController
         private readonly SupportTicketRepository $tickets,
         private readonly SupportMessageRepository $messages,
         private readonly LicenceRepository $licences,
+        private readonly Attachments $attachments,
+        private readonly SupportAttachmentRepository $files,
     ) {}
 
     #[Route('', name: 'app_admin_support', methods: ['GET'])]
@@ -61,20 +65,23 @@ final class AdminSupportController extends AbstractController
         if (!$request->isMethod('POST')) {
             return $this->page($ticket);
         }
+        if (Attachments::isTruncated($request)) {
+            return $this->page($ticket, replyError: 'Envoi trop lourd : rien n\'est arrivé. Réduisez les pièces jointes et recommencez.');
+        }
         $this->requireCsrf('admin_support_reply_' . $id, $request);
+        $files = Attachments::from($request);
         $body = TicketText::clean($request->request->getString('body'));
         $visible = $this->messages->visibleToCustomer($ticket);
         $last = [] !== $visible ? (string) end($visible)->getId() : '';
-        $error = TicketText::bodyError($body);
+        $error = TicketText::bodyError($body) ?? $this->attachments->error($files, null);
         if (null === $error && $last !== $request->request->getString('last')) {
             $error = 'Un message est arrivé pendant que vous écriviez. Relisez l\'échange, puis envoyez votre réponse : elle est restée ci-dessous.';
         }
         if (null !== $error) {
-            return $this->page($ticket, reply: $body, replyError: $error);
+            return $this->page($ticket, reply: $body, replyError: $error, lostFiles: [] !== $files);
         }
         $ticket->supportReplied('resolve' === $request->request->getString('action'));
-        $this->entityManager->persist(new SupportMessage($ticket, SupportMessage::SUPPORT, $body));
-        $this->entityManager->flush();
+        $this->attachments->save(new SupportMessage($ticket, SupportMessage::SUPPORT, $body), $files);
         if ($notifier->supportReplied($ticket)) {
             $this->addFlash('success', 'Réponse envoyée, le client est prévenu par e-mail.');
         } else {
@@ -115,13 +122,14 @@ final class AdminSupportController extends AbstractController
         return $this->redirectToRoute('app_admin_support_show', ['id' => $id]);
     }
 
-    private function page(SupportTicket $ticket, string $reply = '', ?string $replyError = null, string $note = '', ?string $noteError = null): Response
+    private function page(SupportTicket $ticket, string $reply = '', ?string $replyError = null, string $note = '', ?string $noteError = null, bool $lostFiles = false): Response
     {
         $visible = $this->messages->visibleToCustomer($ticket);
 
         return $this->render('admin/support_ticket.html.twig', [
             'ticket' => $ticket,
-            'messages' => $this->messages->all($ticket),
+            'messages' => $all = $this->messages->all($ticket),
+            'attachments' => $this->files->byMessage($all),
             'last' => [] !== $visible ? end($visible)->getId() : '',
             'licences' => $this->licences->forUser($ticket->getUser()),
             'statuses' => TicketStatus::cases(),
@@ -130,6 +138,8 @@ final class AdminSupportController extends AbstractController
             'note' => $note,
             'note_error' => $noteError,
             'body_max' => TicketText::BODY_MAX,
+            'files' => Attachments::limits(),
+            'lost_files' => $lostFiles,
         ], new Response(status: null !== $replyError || null !== $noteError ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
     }
 

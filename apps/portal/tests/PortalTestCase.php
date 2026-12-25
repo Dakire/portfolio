@@ -41,6 +41,11 @@ abstract class PortalTestCase extends WebTestCase
         if (is_dir($pools)) {
             $this->removeTree($pools);
         }
+        // Pièces jointes des demandes de support
+        $attachments = (string) $_SERVER['PORTAL_VAR_DIR'] . '/attachments';
+        if (is_dir($attachments)) {
+            $this->removeTree($attachments);
+        }
     }
 
     protected function mysql(): Connection

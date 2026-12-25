@@ -1,0 +1,6 @@
+{# Champ des pièces jointes, commun au client et à l'administrateur (limites : Support\Attachments) #}
+<div class="field">
+  <label for="files">Pièces jointes (facultatif)</label>
+  <input id="files" name="files[]" type="file" multiple accept="{{ files.accept }}" aria-describedby="files-hint">
+  <p class="field-hint" id="files-hint">{{ files.count }} fichiers au plus, {{ files.megabytes }} Mo chacun : images PNG, JPEG ou WebP, PDF, textes TXT, LOG, CSV ou JSON. Masquez les mots de passe et les clés avant l'envoi.</p>
+</div>

@@ -10,14 +10,18 @@ use Grichard\Portal\Entity\SupportMessage;
 use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\LicenceRepository;
+use Grichard\Portal\Repository\SupportAttachmentRepository;
 use Grichard\Portal\Repository\SupportMessageRepository;
 use Grichard\Portal\Repository\SupportTicketRepository;
+use Grichard\Portal\Support\Attachments;
 use Grichard\Portal\Support\SupportNotifier;
 use Grichard\Portal\Support\TicketStatus;
 use Grichard\Portal\Support\TicketText;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -25,12 +29,15 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/support')]
 final class SupportController extends AbstractController
 {
+    private const TOO_BIG = 'Envoi trop lourd : rien n\'est arrivé. Réduisez vos pièces jointes et recommencez.';
     private const TOO_MANY = 'Trop de messages envoyés en peu de temps. Réessayez dans une heure : votre texte est resté ci-dessous.';
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly SupportTicketRepository $tickets,
         private readonly SupportNotifier $notifier,
+        private readonly Attachments $attachments,
+        private readonly SupportAttachmentRepository $files,
         private readonly RateLimiterFactory $supportMessageLimiter,
     ) {}
 
@@ -46,9 +53,12 @@ final class SupportController extends AbstractController
         $user = $this->user();
         $topics = $this->topics($user, $licences, $catalog);
         $subject = $body = $about = '';
-        $errors = [];
-        if ($request->isMethod('POST')) {
+        $errors = $files = [];
+        if ($request->isMethod('POST') && Attachments::isTruncated($request)) {
+            $errors = ['form' => self::TOO_BIG];
+        } elseif ($request->isMethod('POST')) {
             $this->requireCsrf('support_new', $request);
+            $files = Attachments::from($request);
             $subject = TicketText::cleanSubject($request->request->getString('subject'));
             $body = TicketText::clean($request->request->getString('body'));
             $about = $request->request->getString('about');
@@ -56,6 +66,7 @@ final class SupportController extends AbstractController
                 'subject' => TicketText::subjectError($subject),
                 'about' => '' === $about || isset($topics[$about]) ? null : 'Choix inconnu.',
                 'body' => TicketText::bodyError($body),
+                'files' => $this->attachments->error($files, $user),
             ]);
             if ([] === $errors && !$this->allowed($user)) {
                 $errors = ['form' => self::TOO_MANY];
@@ -63,8 +74,7 @@ final class SupportController extends AbstractController
             if ([] === $errors) {
                 $ticket = new SupportTicket($user, $subject, $topics[$about] ?? null);
                 $this->entityManager->persist($ticket);
-                $this->entityManager->persist(new SupportMessage($ticket, SupportMessage::CUSTOMER, $body));
-                $this->entityManager->flush();
+                $this->attachments->save(new SupportMessage($ticket, SupportMessage::CUSTOMER, $body), $files);
                 $this->notifier->customerWrote($ticket, true);
                 $this->addFlash('success', 'Votre demande est enregistrée. Vous recevrez un e-mail à chaque réponse.');
 
@@ -80,6 +90,8 @@ final class SupportController extends AbstractController
             'errors' => $errors,
             'subject_max' => TicketText::SUBJECT_MAX,
             'body_max' => TicketText::BODY_MAX,
+            'files' => Attachments::limits(),
+            'lost_files' => [] !== $errors && [] !== $files,
         ], new Response(status: [] !== $errors ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
     }
 
@@ -89,17 +101,20 @@ final class SupportController extends AbstractController
         $ticket = $this->owned($id);
         $body = '';
         $error = null;
-        if ($request->isMethod('POST')) {
+        $files = [];
+        if ($request->isMethod('POST') && Attachments::isTruncated($request)) {
+            $error = self::TOO_BIG;
+        } elseif ($request->isMethod('POST')) {
             $this->requireCsrf('support_reply_' . $id, $request);
+            $files = Attachments::from($request);
             $body = TicketText::clean($request->request->getString('body'));
-            $error = TicketText::bodyError($body);
+            $error = TicketText::bodyError($body) ?? $this->attachments->error($files, $this->user());
             if (null === $error && !$this->allowed($this->user())) {
                 $error = self::TOO_MANY;
             }
             if (null === $error) {
                 $ticket->customerReplied();
-                $this->entityManager->persist(new SupportMessage($ticket, SupportMessage::CUSTOMER, $body));
-                $this->entityManager->flush();
+                $this->attachments->save(new SupportMessage($ticket, SupportMessage::CUSTOMER, $body), $files);
                 $this->notifier->customerWrote($ticket, false);
                 $this->addFlash('success', 'Votre réponse est envoyée.');
 
@@ -109,10 +124,13 @@ final class SupportController extends AbstractController
 
         return $this->render('support/show.html.twig', [
             'ticket' => $ticket,
-            'messages' => $messages->visibleToCustomer($ticket),
+            'messages' => $visible = $messages->visibleToCustomer($ticket),
+            'attachments' => $this->files->byMessage($visible),
             'body' => $body,
             'error' => $error,
             'body_max' => TicketText::BODY_MAX,
+            'files' => Attachments::limits(),
+            'lost_files' => null !== $error && [] !== $files,
         ], new Response(status: null !== $error ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
     }
 
@@ -126,6 +144,22 @@ final class SupportController extends AbstractController
         $this->addFlash('success', 'Demande marquée comme résolue. Un nouveau message la rouvrira.');
 
         return $this->redirectToRoute('app_support_show', ['id' => $id]);
+    }
+
+    /** Pièce jointe, pour le client de la demande et les administrateurs. Toujours en téléchargement, jamais affichée par le site. */
+    #[Route('/piece/{id}', name: 'app_support_file', requirements: ['id' => '\d{1,9}'], methods: ['GET'])]
+    public function attachment(int $id): Response
+    {
+        $file = $this->files->find($id) ?? throw $this->createNotFoundException();
+        if (!$this->isGranted('ROLE_ADMIN')) {
+            $this->owned((int) $file->getMessage()->getTicket()->getId());
+        }
+        $path = $this->attachments->path($file) ?? throw $this->createNotFoundException();
+        $extension = strtolower(pathinfo($file->getName(), \PATHINFO_EXTENSION));
+        $response = new BinaryFileResponse($path, Response::HTTP_OK, ['Content-Type' => 'application/octet-stream', 'X-Content-Type-Options' => 'nosniff'], false);
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $file->getName(), 'piece-' . $id . '.' . $extension);
+
+        return $response;
     }
 
     /** @return array<string, string> choix proposés : les licences du client, puis les produits du catalogue */

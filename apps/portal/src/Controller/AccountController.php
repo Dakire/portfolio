@@ -13,14 +13,17 @@ use Grichard\Portal\Account\PasswordPolicy;
 use Grichard\Portal\Audit\AuditAction;
 use Grichard\Portal\Audit\AuditLog;
 use Grichard\Portal\Entity\AuditEvent;
+use Grichard\Portal\Entity\SupportAttachment;
 use Grichard\Portal\Entity\SupportMessage;
 use Grichard\Portal\Entity\SupportTicket;
 use Grichard\Portal\Entity\User;
 use Grichard\Portal\Repository\AuditEventRepository;
 use Grichard\Portal\Repository\LicenceRepository;
+use Grichard\Portal\Repository\SupportAttachmentRepository;
 use Grichard\Portal\Repository\SupportMessageRepository;
 use Grichard\Portal\Repository\SupportTicketRepository;
 use Grichard\Portal\Repository\UserRepository;
+use Grichard\Portal\Support\Attachments;
 use OTPHP\TOTP;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -161,6 +164,7 @@ final class AccountController extends AbstractController
         AuditEventRepository $events,
         SupportTicketRepository $tickets,
         SupportMessageRepository $messages,
+        SupportAttachmentRepository $files,
     ): Response {
         $user = $this->user();
         $this->requireCsrf('account_export', $request);
@@ -193,6 +197,10 @@ final class AccountController extends AbstractController
                     'date' => $m->getCreatedAt()->format(\DATE_ATOM),
                     'auteur' => SupportMessage::CUSTOMER === $m->getKind() ? 'vous' : 'support',
                     'texte' => $m->getBody(),
+                    'pieces_jointes' => array_map(
+                        static fn(SupportAttachment $f): array => ['nom' => $f->getName(), 'octets' => $f->getSize()],
+                        $files->findBy(['message' => $m], ['id' => 'ASC']),
+                    ),
                 ], $messages->visibleToCustomer($t)),
             ], $tickets->forUser($user)),
             'journal' => array_map(static fn(AuditEvent $e): array => [
@@ -214,6 +222,8 @@ final class AccountController extends AbstractController
         UserRepository $users,
         LicenceRepository $licences,
         SupportTicketRepository $tickets,
+        SupportAttachmentRepository $files,
+        Attachments $attachments,
         TokenStorageInterface $tokenStorage,
     ): Response {
         $user = $this->user();
@@ -230,9 +240,11 @@ final class AccountController extends AbstractController
                 $id = (int) $user->getId();
                 $this->entityManager->getConnection()->executeStatement('DELETE FROM user_token WHERE user_id = ?', [$id]);
                 $licences->detachAll($user);
+                $storageKeys = $files->storageKeysFor($user);
                 $tickets->deleteFor($user);
                 $this->entityManager->remove($user);
                 $this->entityManager->flush();
+                $attachments->remove($storageKeys);
                 $tokenStorage->setToken(null);
                 $request->getSession()->invalidate();
                 $this->audit->forget($id);

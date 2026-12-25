@@ -6,9 +6,9 @@
     <p class="portal-lede">Décrivez ce que vous vouliez faire, ce qui s'est passé et la version utilisée. N'envoyez jamais de mot de passe.</p>
   </div>
   {% if errors %}
-    <div class="alert alert-danger" role="alert"><p class="alert-title">Demande non envoyée</p>{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>
+    <div class="alert alert-danger" role="alert"><p class="alert-title">Demande non envoyée</p>{% for error in errors %}<p>{{ error }}</p>{% endfor %}{% if lost_files %}<p>Vos fichiers n'ont pas été gardés : joignez-les à nouveau.</p>{% endif %}</div>
   {% endif %}
-  <form method="post" class="portal-form ticket-form">
+  <form method="post" enctype="multipart/form-data" class="portal-form ticket-form">
     <div class="field">
       <label for="subject">Sujet</label>
       <input id="subject" name="subject" type="text" value="{{ subject }}" minlength="3" maxlength="{{ subject_max }}" required{% if errors.subject is defined %} aria-invalid="true"{% endif %}>
@@ -25,6 +25,7 @@
       <textarea id="body" name="body" rows="10" maxlength="{{ body_max }}" required aria-describedby="body-hint"{% if errors.body is defined %} aria-invalid="true"{% endif %}>{{ body }}</textarea>
       <p class="field-hint" id="body-hint">{{ body_max }} caractères au plus.</p>
     </div>
+    {{ include('support/_files.html.twig', {files: files}, with_context = false) }}
     <input type="hidden" name="_token" value="{{ csrf_token('support_new') }}">
     <div class="portal-actions">
       <button type="submit" class="btn btn-primary">Envoyer la demande</button>
