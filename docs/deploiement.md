@@ -49,7 +49,7 @@ La disposition ci-dessus suppose que le FTP s'ouvre dans le dossier personnel (p
 
 ## Déroulé d'une livraison automatique
 
-1. Push sur `main` → **CI** (formatage, lint, typecheck, tests, e2e, axe, PHP, audits).
+1. Push sur `main` → **CI** (formatage, lint, typecheck, tests, e2e, axe, PHP, audits), en tâches parallèles. Les tests navigateur, de loin les plus longs, sont répartis sur trois machines ; les paquets PHP viennent d'un cache.
 2. CI verte → **Déploiement** (`workflow_run`) : construction du site, contrat des URL sur le build, `composer install --no-dev`, assemblage contrôlé (`scripts/deploy/assemble.mjs` refuse la page de style, un secret, une carte de source, une base de données, un build en sous-dossier ou en noindex).
 3. **Transfert** (`scripts/deploy/deploy.sh`), puis **contrat des URL vérifié sur https://grichard.eu**.
 4. **Tag** `deploy-production-AAAAMMJJ-HHMMSS` (point de retour arrière).

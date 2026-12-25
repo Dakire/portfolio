@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# Un push plus récent remplace l'analyse en cours.
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     name: Analyse JavaScript / TypeScript

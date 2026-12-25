@@ -13,6 +13,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  COMPOSER_CACHE_DIR: /tmp/composer-cache # même dossier partout : le cache de la CI sert aussi à la livraison
+
 jobs:
   format:
     name: Formatage
@@ -48,7 +51,7 @@ jobs:
       - run: pnpm --filter legacy run lint
       - run: pnpm audit --prod --audit-level high
       - run: pnpm --filter legacy run test
-      - run: pnpm --filter legacy exec playwright install --with-deps chromium
+      - run: pnpm --filter legacy exec playwright install --with-deps --only-shell chromium
       - run: pnpm --filter legacy run test:e2e # construit legacy/dist puis lance Playwright + axe
       - name: Contrat public (70 URL) sur le build
         run: pnpm test:contract
@@ -60,7 +63,7 @@ jobs:
           retention-days: 7
 
   web:
-    name: Site (Astro) - types, lint, design system, e2e + axe
+    name: Site (Astro) - types, lint, design system, intégrité du build, contrat
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -78,19 +81,43 @@ jobs:
       - run: pnpm --filter @grichard/licence test
       - run: pnpm --filter @grichard/web check
       - run: pnpm --filter @grichard/web lint
-      - run: pnpm --filter @grichard/web exec playwright install --with-deps chromium
-      - run: pnpm --filter @grichard/web test:e2e
-      - run: pnpm --filter @grichard/web test # intégrité de dist/ (liens, hreflang, balisage), construit par l'étape précédente
       - name: Scripts de déploiement (assemblage de la livraison)
         run: |
           node --test "scripts/deploy/*.test.mjs"
           for f in scripts/deploy/*.sh; do bash -n "$f"; done
+      - run: pnpm --filter @grichard/web exec playwright install --with-deps --only-shell chromium # images de partage (OG)
+      - name: Construire le site (mêmes réglages que les tests e2e)
+        run: pnpm --filter @grichard/web build
+        env:
+          STYLEGUIDE: '1'
+          PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA # clé de test Cloudflare (publique)
+      - run: pnpm --filter @grichard/web test # intégrité de dist/ (liens, hreflang, balisage)
       - name: Contrat public (70 URL) sur le nouveau site
         run: CONTRACT_DIST=apps/web/dist pnpm test:contract
+
+  # Tests navigateur répartis sur trois machines : c'est l'étape la plus longue, elle retarde sinon chaque livraison.
+  web-e2e:
+    name: Site (Astro) - e2e + axe (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # un échec n'empêche pas de voir les autres
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @grichard/web exec playwright install --with-deps --only-shell chromium
+      - run: pnpm --filter @grichard/web test:e2e --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: web-playwright-report
+          name: web-playwright-report-${{ matrix.shard }}
           path: apps/web/playwright-report/
           retention-days: 7
 
@@ -108,6 +135,12 @@ jobs:
           php-version: '8.5'
           tools: composer:v2
           coverage: none
+      # Paquets PHP gardés d'une fois sur l'autre : plus rapide, et GitHub ne refuse plus les téléchargements (erreur 429)
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}/files
+          key: composer-api-${{ hashFiles('apps/api/composer.lock') }}
+          restore-keys: composer-api-
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: composer audit
       - run: vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -144,6 +177,12 @@ jobs:
           extensions: pdo_sqlite, pdo_mysql, intl, mbstring
           tools: composer:v2
           coverage: none
+      # Paquets PHP gardés d'une fois sur l'autre : plus rapide, et GitHub ne refuse plus les téléchargements (erreur 429)
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}/files
+          key: composer-portal-${{ hashFiles('apps/portal/composer.lock') }}
+          restore-keys: composer-portal-
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: composer audit
       - run: vendor/bin/php-cs-fixer fix --dry-run --diff

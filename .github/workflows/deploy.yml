@@ -32,6 +32,9 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+env:
+  COMPOSER_CACHE_DIR: /tmp/composer-cache # même dossier partout : le cache de la CI sert aussi à la livraison
+
 jobs:
   build:
     name: Construction et contrôles
@@ -92,8 +95,12 @@ jobs:
           php-version: '8.5'
           tools: composer:v2
           coverage: none
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}/files # rempli par la CI
+          key: composer-${{ steps.params.outputs.target == 'portal' && 'portal' || 'api' }}-${{ hashFiles(steps.params.outputs.target == 'portal' && 'apps/portal/composer.lock' || 'apps/api/composer.lock') }}
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @grichard/web exec playwright install --with-deps chromium # images de partage (OG)
+      - run: pnpm --filter @grichard/web exec playwright install --with-deps --only-shell chromium # images de partage (OG)
       - name: Construire le site
         if: steps.params.outputs.target == 'production'
         env:
