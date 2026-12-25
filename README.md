@@ -24,7 +24,7 @@ docs/           ADR, déploiement, contribution, checklist, SEO, audit visuel, t
 ## Installation et build
 
 ```bash
-pnpm install                                  # Node >= 22 ; installe aussi les hooks Git
+pnpm install                                  # Node >= 24 ; installe aussi les hooks Git
 pnpm verify                                   # tous les contrôles de la CI (à lancer avant chaque push)
 pnpm --filter @grichard/web dev               # site en local (page de style : /design/)
 pnpm --filter @grichard/web build             # build statique dans apps/web/dist (PUBLIC_TURNSTILE_SITE_KEY requis)

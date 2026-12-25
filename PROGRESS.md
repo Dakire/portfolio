@@ -28,10 +28,6 @@ Feuille de route : [docs/boutique.md](docs/boutique.md).
 - Achat de bout en bout en sandbox (licence, renouvellement, remboursement).
 - Ouverture : `SHOP_OPEN = true`, préfixes retirés d'`EXCLUDED`, lien « Boutique » au menu, contrat d'URL et sitemap ; aperçu privé `/espace/boutique` retiré ou réservé à l'administrateur.
 
-### Dans le dépôt, sans urgence
-
-- Passer le build de Node 22 à une version plus récente avant la fin de son support (avril 2027) : `.nvmrc`, `node-version` des workflows et `@types/node` ensemble. Dependabot ne propose plus `@types/node` seul.
-
 ### Questions ouvertes
 
 - Boutique : apps Shopify (App Store ou sur mesure), canal du support client, rappel de renouvellement des abonnements annuels par Paddle (annoncé par les CGV, à vérifier).
@@ -43,6 +39,7 @@ Feuille de route : [docs/boutique.md](docs/boutique.md).
 - Espace client livré avec la nouvelle apparence, puis avec ses mises à jour et la nouvelle police.
 - Gros fichiers (convertisseur CSV/JSON, comparateur de textes, beautifier) : au-delà de 3 000 lignes ou 250 000 caractères, seul le début du fichier ouvert est affiché, en lecture seule ; il est traité en entier. Chromium 161 figeait la page 18 s sur 40 000 lignes, contre 0,1 s désormais ; vérifié en ligne.
 - Dépendances à jour : Astro 7.5, Preact 11.3, Vite 8.4, IBM Plex Mono ; Doctrine DBAL 4.6, ORM 3.8 et DoctrineBundle 3.4 ; PHPUnit 13.5.5 ; actions GitHub (setup-node 7.2, setup-php 2.41, CodeQL 4.39.7) ; Playwright 1.66, Lucide 1.95 et outils de l'ancien site ; lefthook 2 ; SDK Claude 1.x (générateur d'articles, essayé avec des réponses simulées, sans appel réel).
+- Build passé de Node 22 à Node 24 (maintenu jusqu'en avril 2028) : `.nvmrc`, `node-version` des workflows et `@types/node` se changent ensemble ; Dependabot ne propose plus de version majeure de `@types/node` seule.
 - Ancien site (référence, hors ligne) : noms accessibles du logo et du choix de langue corrigés.
 
 ## 24 décembre 2026 : nouvelle direction artistique, « la baie de brassage »
