@@ -654,8 +654,8 @@ const fr = {
     ),
     'dmarc.pctPartial': m(
       'Politique appliquée partiellement',
-      "pct={value} : la politique ne s'applique qu'à {value} % des messages.",
-      'Montez pct à 100 (ou retirez-le) une fois la configuration validée.',
+      "pct={value} : la politique ne s'applique qu'à {value} % des messages, et seulement chez les serveurs qui lisent encore cette balise, retirée de la norme en 2026 (RFC 9989).",
+      'Retirez pct une fois la configuration validée ; pour une phase de test, la norme actuelle prévoit t=y.',
     ),
     'dmarc.adkimInvalid': m(
       'adkim invalide',
@@ -1476,8 +1476,8 @@ const en = {
     ),
     'dmarc.pctPartial': m(
       'Policy partially applied',
-      'pct={value}: the policy only applies to {value}% of messages.',
-      'Raise pct to 100 (or remove it) once the setup is validated.',
+      'pct={value}: the policy only applies to {value}% of messages, and only at servers that still read this tag, removed from the standard in 2026 (RFC 9989).',
+      'Remove pct once the setup is validated; for a testing phase, the current standard provides t=y.',
     ),
     'dmarc.adkimInvalid': m(
       'Invalid adkim',

@@ -1,4 +1,4 @@
-// DMARC (RFC 7489) : syntaxe de chaque balise, cohérence de la politique, adresses de rapport (y compris l'autorisation des
+// DMARC (RFC 9989, qui remplace la RFC 7489) : syntaxe de chaque balise, cohérence de la politique, adresses de rapport (y compris l'autorisation des
 // adresses hébergées sur un autre domaine) et repli sur le domaine d'organisation pour les sous-domaines.
 import { orgDomain } from './domain.js';
 import { finding, type Finding, type Severity } from './findings.js';
