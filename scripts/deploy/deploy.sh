@@ -13,8 +13,9 @@
 # Ordre (un visiteur ne doit jamais voir une page qui référence un fichier pas encore transféré) :
 #   1. le code de l'API (app/…) ; 2. les ressources versionnées (_astro/, js/, images, PDF…) ; 3. les pages ;
 #   4. le .htaccess en dernier (il active la nouvelle CSP) ; 5. suppression des fichiers qui n'existent plus.
-# Vitesse : seuls les fichiers dont le contenu a changé partent (dates.mjs ; liste app/livraison-<cible>.json sur le serveur, retirée au
-#   début et reposée à la fin : après une livraison interrompue, la suivante renvoie tout). Coupure réseau : reprise, trois essais au plus.
+# Vitesse : la liste de ce qui est en ligne (app/livraison-<cible>.json, voir changes.mjs) évite de parcourir le serveur : seuls les
+#   fichiers changés partent. Elle est retirée au début et reposée à la fin ; absente (première fois, livraison interrompue), tout le
+#   serveur est comparé, comme décrit ci-dessus. Coupure réseau : reprise, trois essais au plus.
 # Jamais touchés : private/ (secrets, état), www/espace/ (portail), et en production l'ancien www/preprod/ (à supprimer à la main).
 set -euo pipefail
 
@@ -104,19 +105,15 @@ connect() {
   fi
 }
 
-# Liste de la dernière livraison (absente la première fois, ou après une livraison interrompue : tout est alors renvoyé)
+# Liste de la dernière livraison (absente la première fois, ou après une livraison interrompue)
 { connect; echo "get \"$list_remote/$list\" -o \"$tmp/ancienne.json\""; echo "bye"; } >"$tmp/liste.lftp"
-lftp -f "$tmp/liste.lftp" 2>/dev/null || echo "Pas de liste de la livraison précédente : tout est renvoyé."
-state="$(node "$(dirname "$0")/dates.mjs" "$release" "$tmp/ancienne.json" "$tmp/$list")"
-vendor=()
-[ "$state" = "vendor-inchange" ] && vendor=(-x '^vendor/')
+lftp -f "$tmp/liste.lftp" 2>/dev/null || echo "Pas de liste de la livraison précédente : tout le serveur est comparé."
+state="$(node "$(dirname "$0")/changes.mjs" "$release" "$tmp/ancienne.json" "$tmp/$list" "$tmp/changements" "$app_prefix")"
+[ "$state" = "complet" ] && full=true || full=false
 
-{
-  connect
-  [ "$dry_run" = "true" ] || echo "rm -f \"$list_remote/$list\""
-
-  # 1. Code PHP (vendor/ doit correspondre au composer.lock livré ; identique à la livraison précédente, il n'est pas parcouru)
-  echo "mirror -R --delete ${sim[*]} ${vendor[*]} \"$code_local\" \"$code_remote\""
+full_transfer() {
+  # 1. Code PHP (remplacé en entier : vendor/ doit correspondre au composer.lock livré)
+  echo "mirror -R --delete ${sim[*]} \"$code_local\" \"$code_remote\""
 
   # 2. Ressources (tout sauf les pages et le .htaccess)
   echo "mirror -R ${sim[*]} --exclude-glob .htaccess --exclude-glob '*.html' --exclude-glob '*.xml' --exclude-glob '*.txt' --exclude-glob '*.json' --exclude-glob '*.php' ${keep[*]} \"$web_local\" \"$web_remote\""
@@ -134,6 +131,20 @@ vendor=()
 
   # 5. Nettoyage : supprime sur le serveur ce qui n'existe plus dans la livraison (n'envoie plus rien : tout est déjà à jour)
   echo "mirror -R --delete --only-missing ${sim[*]} ${keep[*]} \"$web_local\" \"$web_remote\""
+}
+
+{
+  connect
+  [ "$dry_run" = "true" ] || echo "rm -f \"$list_remote/$list\""
+  if [ "$full" = "true" ]; then
+    full_transfer
+  elif [ "$dry_run" != "true" ]; then # en simulation, changes.mjs a déjà affiché ce qui partirait
+    for step in 0 1 2 3; do
+      if [ -d "$tmp/changements/$step/app" ]; then echo "mirror -R \"$tmp/changements/$step/app\" \"$list_remote\""; fi
+      if [ -d "$tmp/changements/$step/www" ]; then echo "mirror -R \"$tmp/changements/$step/www\" \"www\""; fi
+    done
+    cat "$tmp/changements/retraits.lftp"
+  fi
   [ "$dry_run" = "true" ] || echo "put -O \"$list_remote\" \"$tmp/$list\""
   echo "bye"
 } >"$script"

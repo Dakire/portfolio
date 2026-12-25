@@ -58,10 +58,10 @@ Une CI rouge ne livre rien. Un seul déploiement tourne à la fois ; si plusieur
 
 ## Seuls les changements partent
 
-Le build et composer redatent tous les fichiers ; `lftp`, qui compare taille et date, renvoyait donc tout (4 800 fichiers et 10 minutes pour l'espace client). `scripts/deploy/dates.mjs` compare l'empreinte de chaque fichier à celle de la dernière livraison et rend leur date aux fichiers inchangés.
+Comparer la livraison au serveur obligeait `lftp` à ouvrir chaque dossier en SFTP : cinq à dix minutes, même sans rien à envoyer. `scripts/deploy/changes.mjs` compare plutôt l'empreinte de chaque fichier à la liste de ce qui est en ligne, puis envoie et retire seulement ce qui diffère.
 
-- La liste vit sur le serveur, hors de la racine web : `app/livraison-production.json` et `app/livraison-portal.json`. La supprimer est sans danger : la livraison suivante renvoie tout.
-- Elle est retirée au début du transfert et reposée à la fin : après une livraison interrompue, la suivante renvoie tout.
+- La liste vit sur le serveur, hors de la racine web : `app/livraison-production.json` et `app/livraison-portal.json`. La supprimer est sans danger : la livraison suivante compare tout le serveur (à faire si un fichier a été modifié à la main par FTP : une livraison par différence ne le voit pas).
+- Elle est retirée au début du transfert et reposée à la fin : après une livraison interrompue, la suivante compare tout.
 - Coupure réseau pendant le transfert : `deploy.sh` reprend où il en était, trois essais au plus.
 
 ## Ordre des transferts
