@@ -4,6 +4,7 @@ seoTitle: 'OpenSSH 10.6p2 Flaw and Symfony Fixes: What to Do'
 description: 'OpenSSH flaw (CVE-2026-123158) on Linux systems without PAM such as Alpine, and Symfony security fixes of 4 November: who is affected and what to update.'
 summary: 'Two things to handle this week if you run Linux servers or PHP sites. OpenSSH 10.6p2 fixes a password authentication bypass on some Linux systems built without PAM, Alpine first among them; the French CERT-FR issued an alert. On 4 November, Symfony published a new series of security fixes for all its maintained branches.'
 date: 2026-11-06
+updated: 2026-12-25
 translationOf: 'failles-openssh-symfony-novembre-2026'
 category: actualites
 tags: ['OpenSSH', 'Symfony', 'Linux', 'Patches']
@@ -16,7 +17,7 @@ _Written on 6 November 2026, from the CERT-FR alert, the OpenSSH release notes, 
 ### What is confirmed
 
 - **The flaw**: CVE-2026-123158, fixed in **OpenSSH 10.6p2**, released on 5 November 2026. The release notes describe a password authentication bypass, exploitable through `sshd`, on some Linux systems **built and run without PAM**. OpenSSH considers the root cause to lie outside `sshd`, but fixes it on its side.
-- **The alert**: the French CERT-FR published alert **CERTFR-2026-ALE-015** on 5 November. It targets Linux systems using the **musl** C library, built without PAM or with PAM disabled, and states that when the conditions are met the flaw is "trivial to exploit". **No active exploitation has been reported** so far.
+- **The alert**: the French CERT-FR published alert **CERTFR-2026-ALE-015** on 5 November. It targets Linux systems using the **musl** C library, built without PAM or with PAM disabled, and states that when the conditions are met the flaw is "trivial to exploit". **The flaw is being exploited**: Previdian saw successful attacks as early as 6 November, and CISA added it to its catalog of exploited vulnerabilities on 9 November (updated 25 December 2026).
 - **Alpine Linux** (which uses musl) published an advisory on 5 November: every branch it checked, from 3.16 to 3.24 and edge, is affected, and fixed packages are available.
 
 ### Are you affected?
@@ -75,6 +76,8 @@ This is exactly what happened to this site: CI blocked the release until the API
 
 ## Sources
 
+- [Help Net Security, 6 November 2026: OpenSSH flaw exploited hours after disclosure](https://helpnetsecurity.com/2026/11/06/openssh-sshole-cve-2026-123158-exploitation)
+- [CISA: Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [CERT-FR alert CERTFR-2026-ALE-015: OpenSSH vulnerability (French)](https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/)
 - [OpenSSH 10.6p2 release notes](https://www.openssh.org/txt/release-10.6p2)
 - [Alpine Linux, 5 November 2026: OpenSSH password authentication bypass](https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/)

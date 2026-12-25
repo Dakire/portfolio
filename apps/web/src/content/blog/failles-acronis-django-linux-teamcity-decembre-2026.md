@@ -2,8 +2,9 @@
 title: 'Acronis, Django, noyau Linux, TeamCity : les failles de la semaine du 30 novembre 2026'
 seoTitle: 'Failles Acronis, Django, Linux IPv6 : que faire'
 description: 'Faille Acronis exploitée (cPanel, Plesk), correctifs Django du 2 décembre, contournement de pare-feu Linux via IPv6, TeamCity : qui est concerné, quoi faire.'
-summary: "Quatre sujets à traiter cette semaine si vous administrez des serveurs. Une faille de l'extension de sauvegarde Acronis pour cPanel et Plesk est exploitée, et figure au catalogue de la CISA depuis le 3 décembre. Django a corrigé le 2 décembre sept failles, dont deux graves. Une faille du noyau Linux permet de contourner un pare-feu avec des fragments IPv6. Et TeamCity corrige une usurpation d'agent de build."
+summary: "Quatre sujets à traiter cette semaine si vous administrez des serveurs. Une faille de l'extension de sauvegarde Acronis pour cPanel et Plesk est exploitée, et figure au catalogue de la CISA depuis le 3 décembre. Django a corrigé le 2 décembre sept failles, dont deux graves. Une faille du noyau Linux permet de contourner un pare-feu avec des fragments IPv6. Et TeamCity corrige une usurpation d'agent de build, exploitée elle aussi."
 date: 2026-12-06
+updated: 2026-12-25
 category: actualites
 tags: ['Acronis', 'Django', 'Linux', 'TeamCity', 'Correctifs']
 ---
@@ -12,12 +13,12 @@ _Article rédigé le 6 décembre 2026, à partir des avis de Django et de Red Ha
 
 ## Par où commencer
 
-| Priorité | Produit                                  | Pourquoi                                     |
-| -------- | ---------------------------------------- | -------------------------------------------- |
-| 1        | Extension Acronis Backup pour cPanel/WHM | Exploitée, au catalogue KEV de la CISA       |
-| 2        | Django (sites avec GeoDjango et PostGIS) | Grave, code d'exploitation public            |
-| 3        | Noyau Linux (pare-feu avec IPv6)         | Critique, pas d'exploitation signalée        |
-| 4        | TeamCity On-Premises exposé sur Internet | Critique selon la presse, pas d'exploitation |
+| Priorité | Produit                                  | Pourquoi                               |
+| -------- | ---------------------------------------- | -------------------------------------- |
+| 1        | Extension Acronis Backup pour cPanel/WHM | Exploitée, au catalogue KEV de la CISA |
+| 1        | TeamCity On-Premises exposé sur Internet | Exploitée, au catalogue KEV de la CISA |
+| 2        | Django (sites avec GeoDjango et PostGIS) | Grave, code d'exploitation public      |
+| 3        | Noyau Linux (pare-feu avec IPv6)         | Critique, pas d'exploitation signalée  |
 
 ## 1. Acronis : l'extension de sauvegarde pour cPanel et Plesk, exploitée
 
@@ -77,7 +78,7 @@ La cheatsheet [Linux et Proxmox](/cheatsheets/linux-proxmox/) rassemble les comm
 
 Les détails ci-dessous viennent de la presse spécialisée ; l'avis de JetBrains n'a pas pu être consulté.
 
-- **La faille** : CVE-2026-136858, notée 9,1, permet à un attaquant distant non authentifié de **se faire passer pour un agent de build** de TeamCity On-Premises. TeamCity Cloud n'est pas concerné. Aucune exploitation n'est signalée.
+- **La faille** : CVE-2026-136858, notée 9,1, permet à un attaquant distant non authentifié de **se faire passer pour un agent de build** de TeamCity On-Premises. TeamCity Cloud n'est pas concerné. **Elle est exploitée** : watchTowr a observé des attaques dès le lendemain de la publication, et la CISA l'a ajoutée à son catalogue le 10 décembre (mise à jour du 25 décembre 2026). Un TeamCity exposé sur Internet passe donc en tête de liste, avec Acronis.
 - **Correctif** : versions **2026.1.7, 2026.2.3 ou 2026.3**. JetBrains propose aussi un module de sécurité pour les serveurs qu'on ne peut pas redémarrer tout de suite.
 - **Que faire ?** Mettre à jour ; ne pas exposer TeamCity ni ses points d'accès pour les agents sur Internet ; sur un serveur qui l'était, vérifier les enregistrements d'agents et changer jetons, clés et certificats de signature. Un serveur de build compromis peut injecter du code dans tout ce qu'il produit.
 
@@ -86,7 +87,7 @@ Les détails ci-dessous viennent de la presse spécialisée ; l'avis de JetBrain
 - Acronis pour cPanel/Plesk : exploitée ; mettre à jour et chercher des traces.
 - Django : passer en 6.1.4, 6.0.11 ou 5.2.20 ; urgent si vous utilisez `RasterField`.
 - Linux : noyau corrigé et redémarrage, surtout pour les pare-feu qui filtrent de l'IPv6.
-- TeamCity : mettre à jour et ne pas l'exposer.
+- TeamCity : exploitée aussi ; mettre à jour, ne pas l'exposer et chercher des traces.
 
 ## Sources
 
@@ -96,4 +97,5 @@ Les détails ci-dessous viennent de la presse spécialisée ; l'avis de JetBrain
 - [CISA : catalogue des failles exploitées (KEV) (en anglais)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [Cyberattaque.org, 5 décembre 2026 : Acronis alerte sur une faille exploitée](https://www.cyberattaque.org/acronis-faille-cve-2026-87887/)
 - [L'Informatique, 4 décembre 2026 : une faille Linux de 21 ans contourne les pare-feu via IPv6](https://www.linformatique.org/faille-noyau-linux-ipv6-pare-feu-cve-2026-139281/)
+- [BleepingComputer, 4 décembre 2026 : la faille TeamCity exploitée (en anglais)](https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents)
 - [L'Informatique, 4 décembre 2026 : faille critique dans JetBrains TeamCity](https://www.linformatique.org/faille-jetbrains-teamcity-cve-2026-136858/)

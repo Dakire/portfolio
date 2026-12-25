@@ -3,6 +3,7 @@ title: 'Windows Event Log IDs Worth Knowing'
 description: 'The Windows event IDs to watch in a small business: logons (4624, 4625), accounts, groups, lockouts, Kerberos, with PowerShell filters.'
 summary: 'The security and startup events to watch in a small business: logons, accounts, groups, lockouts, Kerberos, with PowerShell filters and the audit prerequisites.'
 date: 2026-10-28
+updated: 2026-12-25
 translationOf: 'journaux-evenements-windows-id-a-connaitre'
 category: securite
 tags: ['Windows', 'Logs', 'Active Directory', 'Audit', 'PowerShell']
@@ -46,7 +47,7 @@ In `4624` and `4625`, the `LogonType` field says _how_ the session was opened:
 - **10** RemoteInteractive: Remote Desktop (RDP).
 - **11** CachedInteractive: cached credentials, without contacting the domain controller.
 
-A burst of `4625` failures of type 10 from an unknown address suggests an exposed Remote Desktop that is under attack. Repeated type 3 failures can come from a share or a service presenting an expired password: the `Source Network Address` field helps you decide.
+A burst of `4625` failures from an unknown address suggests an exposed Remote Desktop that is under attack. They usually show up as **type 3**, not type 10: with Network Level Authentication (NLA, on by default), the password is checked before the remote session opens. Repeated type 3 failures can also come from a share or a service presenting an expired password: the `Source Network Address` field helps you decide.
 
 ## Security log: accounts and groups
 

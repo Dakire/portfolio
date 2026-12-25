@@ -57,7 +57,7 @@ Je n'ai pas pu lire de grille tarifaire officielle pour l'application ; la docum
 
 ## Sources
 
-- [Notes de version de l'API DeepSeek (page officielle)](https://api-docs.deepseek.com/news/news), consultées le 6 novembre 2026
+- [Notes de version de l'API DeepSeek (page officielle)](https://api-docs.deepseek.com/updates), consultées le 6 novembre 2026 (adresse mise à jour le 25 décembre)
 - [Journal du Geek, 30 janvier 2025 : DeepSeek interdit en Europe](https://www.journaldugeek.com/2025/01/30/tout-juste-lance-deepseek-est-deja-interdit-en-europe/)
 - [IT-Connect : l'Allemagne demande à Google et Apple de supprimer l'application](https://www.it-connect.fr/ia-allemagne-demande-google-et-apple-supprimer-applications-deepseek/)
 - [CNIL : intelligence artificielle](https://www.cnil.fr/fr/intelligence-artificielle)

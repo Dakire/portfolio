@@ -1,9 +1,10 @@
 ---
 title: 'Exchange Online: The End of Password-Based SMTP AUTH, and Your Scanners, Printers and Apps'
-seoTitle: 'Exchange Online SMTP AUTH: Basic Auth Ends in 2026'
-description: 'Exchange Online turns off password-based SMTP AUTH by default at the end of December 2026: find the scanners, printers and apps that depend on it, then migrate.'
-summary: 'Microsoft will turn off password-based authenticated SMTP submission by default in Exchange Online at the end of December 2026. How to find what depends on it and migrate it.'
+seoTitle: 'Exchange Online SMTP AUTH: Basic Auth Ends in 2027'
+description: 'Exchange Online turns off password-based SMTP AUTH by default from late January 2027: find the scanners, printers and apps that depend on it, then migrate.'
+summary: 'Microsoft will turn off password-based authenticated SMTP submission by default in Exchange Online, gradually from late January 2027. How to find what depends on it and migrate it.'
 date: 2026-10-28
+updated: 2026-12-25
 translationOf: 'exchange-online-smtp-auth-basic-fin-2026'
 category: messagerie
 tags: ['Exchange Online', 'Microsoft 365', 'SMTP', 'OAuth']
@@ -13,15 +14,24 @@ In many small organizations, email does not only leave from users' mailboxes. Th
 
 ## What changes, and when
 
-Message Center post **MC786329** (updated 27 January 2026) and the Exchange team blog describe the current timeline for **Basic** authentication (username and password) on client SMTP submission, also called **SMTP AUTH**:
+_Timeline updated on 25 December 2026, from Microsoft's reminder of 16 December: the switch, first announced for the end of December 2026, starts in late January 2027._
 
-- until **December 2026**, nothing changes;
-- at the **end of December 2026**, Basic authentication for SMTP AUTH will be **disabled by default** for existing tenants, but an administrator will be able to re-enable it;
+Message Center post **MC786329** (updated 27 January 2026) and the Exchange team blog describe the timeline for **Basic** authentication (username and password) on client SMTP submission, also called **SMTP AUTH**:
+
+- from the **end of January 2027**, Basic authentication for SMTP AUTH is **disabled by default** for existing tenants. The rollout is slow and gradual: not every tenant switches on the same day;
+- an administrator can request an **exemption until 31 March 2027**, for 50 mailboxes at most (see below);
 - tenants created **after December 2026** will not have it at all by default;
 - the **final removal date** will be announced in the second half of 2027;
-- the earlier dates (March-April 2026) are on hold.
+- the earlier dates (March-April 2026, then the end of December 2026) no longer apply.
 
-Two clarifications. What goes away is the **password**: SMTP AUTH with **OAuth 2.0** remains supported. And this timeline has already moved several times: reread [the Exchange team post](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835) before acting. Microsoft does not give the exact day of the end-of-December switch, so confirm it on that post.
+Two clarifications. What goes away is the **password**: SMTP AUTH with **OAuth 2.0** remains supported. And this timeline has already moved several times: reread [the Exchange team post](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835) and [the 16 December reminder](https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078) before acting. Microsoft does not say on which day your tenant will be affected.
+
+### Requesting an exemption
+
+Exemptions are requested with a diagnostic tool in the Microsoft 365 admin center, at [aka.ms/SMTPBasicAuthDiag](https://aka.ms/SMTPBasicAuthDiag), with the Global Admin or Exchange Admin role. You enter up to 10 mailboxes at a time, 50 in total. Microsoft makes two important points:
+
+- setting `SmtpClientAuthenticationDisabled` to `$false` **does not grant an exemption**: only this tool does;
+- once sending is blocked, there will be **no urgent escalation** to support, since the block is by design.
 
 Either way, do not count on another postponement: Microsoft's documentation on sending from devices already recommends against using Basic for this purpose.
 
@@ -79,6 +89,7 @@ Same month, same vendor, another topic: [the October 2026 Patch Tuesday](/en/blo
 ## Sources
 
 - [Exchange team blog: SMTP AUTH Basic deprecation timeline](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835)
+- [Exchange team blog, 16 December 2026: reminder, switch from late January 2027 and exemptions](https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078)
 - [MC786329: copy of the Message Center post](https://mc.merill.net/message/MC786329)
 - [Microsoft Learn: enable or disable SMTP AUTH in Exchange Online](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission)
 - [Microsoft Learn: set up a device or application to send email](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365)

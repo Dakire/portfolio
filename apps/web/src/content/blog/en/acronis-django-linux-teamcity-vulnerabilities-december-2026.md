@@ -2,8 +2,9 @@
 title: 'Acronis, Django, Linux Kernel, TeamCity: the Vulnerabilities of the Week of 30 November 2026'
 seoTitle: 'Acronis, Django, Linux IPv6 Flaws: What to Do'
 description: 'Exploited Acronis flaw (cPanel, Plesk), Django fixes of 2 December, Linux firewall bypass via IPv6, TeamCity: who is affected and what to do.'
-summary: "Four things to handle this week if you run servers. A flaw in Acronis's backup extension for cPanel and Plesk is being exploited and has been in CISA's catalog since 3 December. On 2 December, Django fixed seven flaws, two of them serious. A Linux kernel flaw lets IPv6 fragments slip past a firewall. And TeamCity fixes a build agent impersonation."
+summary: "Four things to handle this week if you run servers. A flaw in Acronis's backup extension for cPanel and Plesk is being exploited and has been in CISA's catalog since 3 December. On 2 December, Django fixed seven flaws, two of them serious. A Linux kernel flaw lets IPv6 fragments slip past a firewall. And TeamCity fixes a build agent impersonation, which is being exploited too."
 date: 2026-12-06
+updated: 2026-12-25
 translationOf: 'failles-acronis-django-linux-teamcity-decembre-2026'
 category: actualites
 tags: ['Acronis', 'Django', 'Linux', 'TeamCity', 'Patches']
@@ -13,12 +14,12 @@ _Written on 6 December 2026, from the Django and Red Hat advisories, CISA's cata
 
 ## Where to start
 
-| Priority | Product                                 | Why                                     |
-| -------- | --------------------------------------- | --------------------------------------- |
-| 1        | Acronis Backup extension for cPanel/WHM | Exploited, in CISA's KEV catalog        |
-| 2        | Django (sites with GeoDjango, PostGIS)  | Serious, public exploit code            |
-| 3        | Linux kernel (firewalls filtering IPv6) | Critical, no reported exploitation      |
-| 4        | Internet-facing TeamCity On-Premises    | Critical per the press, no exploitation |
+| Priority | Product                                 | Why                                |
+| -------- | --------------------------------------- | ---------------------------------- |
+| 1        | Acronis Backup extension for cPanel/WHM | Exploited, in CISA's KEV catalog   |
+| 1        | Internet-facing TeamCity On-Premises    | Exploited, in CISA's KEV catalog   |
+| 2        | Django (sites with GeoDjango, PostGIS)  | Serious, public exploit code       |
+| 3        | Linux kernel (firewalls filtering IPv6) | Critical, no reported exploitation |
 
 ## 1. Acronis: the backup extension for cPanel and Plesk, exploited
 
@@ -78,7 +79,7 @@ The [Linux and Proxmox](/en/cheatsheets/linux-proxmox-commands/) cheatsheet gath
 
 The details below come from the specialist press; the JetBrains advisory could not be read.
 
-- **The flaw**: CVE-2026-136858, rated 9.1, lets an unauthenticated remote attacker **impersonate a build agent** of TeamCity On-Premises. TeamCity Cloud is not affected. No exploitation has been reported.
+- **The flaw**: CVE-2026-136858, rated 9.1, lets an unauthenticated remote attacker **impersonate a build agent** of TeamCity On-Premises. TeamCity Cloud is not affected. **It is being exploited**: watchTowr saw attacks the day after disclosure, and CISA added it to its catalog on 10 December (updated 25 December 2026). An Internet-facing TeamCity therefore moves to the top of the list, alongside Acronis.
 - **Fix**: versions **2026.1.7, 2026.2.3 or 2026.3**. JetBrains also offers a security plugin for servers that cannot be restarted right away.
 - **What to do**: update; do not expose TeamCity or its agent endpoints to the Internet; on a server that was exposed, check agent registrations and rotate tokens, keys and signing certificates. A compromised build server can inject code into everything it produces.
 
@@ -87,7 +88,7 @@ The details below come from the specialist press; the JetBrains advisory could n
 - Acronis for cPanel/Plesk: exploited; update and look for traces.
 - Django: move to 6.1.4, 6.0.11 or 5.2.20; urgent if you use `RasterField`.
 - Linux: fixed kernel and reboot, especially for firewalls that filter IPv6.
-- TeamCity: update and do not expose it.
+- TeamCity: exploited too; update, do not expose it and look for traces.
 
 ## Sources
 
@@ -97,4 +98,5 @@ The details below come from the specialist press; the JetBrains advisory could n
 - [CISA: Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [Cyberattaque.org, 5 December 2026: Acronis warns of an exploited flaw (in French)](https://www.cyberattaque.org/acronis-faille-cve-2026-87887/)
 - [L'Informatique, 4 December 2026: a 21-year-old Linux flaw bypasses firewalls via IPv6 (in French)](https://www.linformatique.org/faille-noyau-linux-ipv6-pare-feu-cve-2026-139281/)
+- [BleepingComputer, 4 December 2026: TeamCity flaw exploited](https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents)
 - [L'Informatique, 4 December 2026: critical flaw in JetBrains TeamCity (in French)](https://www.linformatique.org/faille-jetbrains-teamcity-cve-2026-136858/)

@@ -2,14 +2,22 @@
 title: 'Infomaniak and IONOS: Two Hosting Providers Attacked in the Same Week, What to Do'
 seoTitle: 'Infomaniak and IONOS Attacked: What to Do'
 description: "Database backups downloaded at Infomaniak, unauthorized access to IONOS's cloud: the confirmed facts and what customers should do now."
-summary: 'In early December 2026, two European hosting providers announced a security incident. On 4 December, Infomaniak detected the unauthorized download of database backups of customer websites. On 2 December, IONOS confirmed unauthorized access to its Public Cloud, whose services are still disrupted. What is confirmed, what is not, and what customers should do.'
+summary: 'In early December 2026, two European hosting providers announced a security incident. On 4 December, Infomaniak detected the unauthorized download of database backups of customer websites. On 2 December, IONOS confirmed unauthorized access to its Public Cloud, including credentials and configuration data. What is confirmed, what is not, and what customers should do.'
 date: 2026-12-06
+updated: 2026-12-25
 translationOf: 'cyberattaques-hebergeurs-infomaniak-ionos-decembre-2026'
 category: actualites
 tags: ['Infomaniak', 'IONOS', 'Hosting', 'Data breach', 'GDPR']
 ---
 
-_Written on 6 December 2026, from Infomaniak's status page, the specialist press and IONOS's statements as reported by the German press. Both investigations are ongoing: some points below will change. Sources at the end._
+_Written on 6 December 2026, from Infomaniak's status page, the specialist press and IONOS's statements as reported by the German press. Sources at the end._
+
+## Update of 25 December 2026
+
+- **Infomaniak** declared the incident closed on 9 December. It affected "a few hundred customer accounts", and websites were never interrupted. The provider advises affected customers to replace the keys and credentials stored in the databases, to ask their site's users to change their password, and to check their notification duties (GDPR or the Swiss data protection act).
+- **IONOS** published a statement on 3 December. The unauthorized access, detected in the second half of November, reached **credentials and configuration data** in parts of the platform and, for some customers, their own systems; those customers were told directly. IONOS is still working out whether customer data was read or copied, and sees no sign of encryption, deletion or sabotage. It has filed a criminal complaint. Its status page asks customers to renew the pre-shared keys of VPN gateways before restoring tunnels.
+
+The rest of the article describes what was known on 6 December.
 
 ## 1. Infomaniak: database backups downloaded
 
@@ -49,7 +57,7 @@ If you did not receive the email, check your spam folder and the contact address
 
 - **On 2 December 2026**, IONOS confirmed to the German site Golem that its security systems had identified **unauthorized access to its Public Cloud**.
 - IONOS says it **restricted some services as a precaution**, informed affected customers and is working with the competent authorities. The forensic investigation is ongoing.
-- IONOS has **not commented on the method** or on any **theft of customer data**.
+- IONOS has **not commented on the method**. Whether any **customer data was stolen** is still being investigated.
 - **Disruptions** began in late November: VPN and NAT gateways, load balancers, the Kubernetes control plane, the cloud panel. As of 3 December, the **Paris (FR/PAR)** region was still shown as degraded (managed Kubernetes and resource provisioning), with compute, storage and networking shown as operational.
 
 ### What the press reports, unconfirmed
@@ -59,7 +67,7 @@ According to German media (Wirtschaft TV, Golem, Heise), administrator credentia
 ### What to do if you use the IONOS Public Cloud
 
 1. **Read IONOS's messages** in your customer account and follow its status page.
-2. **Change the pre-shared keys** of your VPN gateways. The report is unconfirmed, but it is cheap to do, and a stolen VPN key opens access to the private network.
+2. **Change the pre-shared keys** of your VPN gateways. The theft of these keys is unconfirmed, but IONOS itself asks customers to renew them, and a stolen VPN key opens access to the private network.
 3. **Renew access credentials** for the cloud API and panel (tokens, keys, service accounts), and check that they are protected by two-factor authentication.
 4. **Check the logs**: unusual panel logins, machines or firewall rules created for no reason, unexpected Kubernetes access.
 5. **Do not rely only on the provider's encryption** for sensitive data: encrypting disks and backups with keys you hold limits what access to the infrastructure can read.
@@ -76,11 +84,13 @@ To check that an email "from your hosting provider" really comes from it, the [e
 ## Key takeaways
 
 - Infomaniak: database backups of under 0.2% of customers potentially downloaded; only customers who received the 4 December email are affected. It is their personal data: the question of notifying the authority (72 hours) is theirs to answer.
-- IONOS: unauthorized access to the Public Cloud confirmed, method and data theft unconfirmed; change VPN keys and credentials as a precaution.
+- IONOS: unauthorized access to credentials and configuration data confirmed, method and data theft unconfirmed; change VPN keys and credentials.
 
 ## Sources
 
 - [Infomaniak, status page, 5 December 2026: security incident on database backups (in French)](https://infomaniakstatus.com/fr/l1jPWM4PEW)
+- [IONOS, statement of 3 December 2026 (in German)](https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/)
+- [IONOS Cloud, status page](https://status.ionos.cloud/)
 - [Fuites Infos, 5 December 2026: data leak in hosted sites' backups (in French)](https://fuitesinfos.fr/article/2026-12-04-infomaniak)
 - [DPO Partage, 5 December 2026: databases potentially downloaded, customer checks (in French)](https://www.dpo-partage.fr/infomaniak-sauvegardes-bases-de-donnees-telechargees-clients-hebergement-web/)
 - [Cyberattaque.org, 3 December 2026: IONOS hit by a cyberattack, its French infrastructure disrupted (in French)](https://www.cyberattaque.org/ionos-victime-dune-cyberattaque-ses-infrastructures-francaises-perturbees/)

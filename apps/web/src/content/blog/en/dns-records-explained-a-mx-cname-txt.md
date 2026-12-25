@@ -3,6 +3,7 @@ title: 'DNS records explained: A, MX, CNAME, TXT and the others'
 description: 'What the A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, PTR and SRV DNS records do: examples, classic pitfalls and basic dig and nslookup commands.'
 summary: 'The role of each DNS record (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, PTR, SRV), with examples, classic pitfalls, email (SPF, DKIM, DMARC) and basic dig and nslookup commands.'
 date: 2026-10-28
+updated: 2026-12-25
 translationOf: 'enregistrements-dns-a-mx-cname-txt-expliques'
 category: dns
 tags: ['DNS', 'MX', 'CNAME', 'TXT', 'dig', 'nslookup']
@@ -50,7 +51,7 @@ For a domain to receive and send mail properly, four elements work together:
 1. **MX**: where to deliver mail addressed to the domain.
 2. **SPF** (RFC 7208), a TXT at the apex: which servers may send for this domain.
 3. **DKIM** (RFC 6376), a TXT under `selector._domainkey.domain`: the public key used to verify message signatures.
-4. **DMARC** (RFC 7489), a TXT under `_dmarc.domain`: the policy to apply when SPF and DKIM fail, and where to send reports, for example `v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com`.
+4. **DMARC** (RFC 9989), a TXT under `_dmarc.domain`: the policy to apply when SPF and DKIM fail, and where to send reports, for example `v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com`.
 
 The details are in [SPF, DKIM and DMARC explained](/en/blog/spf-dkim-dmarc-explained/). To understand why a message was filed as spam or rejected, see [email deliverability troubleshooting](/en/blog/email-deliverability-troubleshooting-spam-bounces/) and [reading email headers](/en/blog/read-email-headers-received-spf-dkim-dmarc/). When changing provider, the [email migration guide](/en/blog/email-migration-google-workspace-microsoft-365/) covers the records to switch. A PTR consistent with the sending server's name is also a common check by receiving servers.
 
@@ -83,5 +84,5 @@ On Windows, `nslookup` is built in; `Resolve-DnsName example.com -Type MX` does 
 - [RFC 5321: SMTP](https://www.rfc-editor.org/rfc/rfc5321) (section 5.1, implicit MX)
 - [RFC 7208: SPF](https://www.rfc-editor.org/rfc/rfc7208)
 - [RFC 6376: DKIM](https://www.rfc-editor.org/rfc/rfc6376)
-- [RFC 7489: DMARC](https://www.rfc-editor.org/rfc/rfc7489)
+- [RFC 9989: DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) (May 2026, replaces RFC 7489)
 - [RFC 8659: CAA](https://www.rfc-editor.org/rfc/rfc8659)

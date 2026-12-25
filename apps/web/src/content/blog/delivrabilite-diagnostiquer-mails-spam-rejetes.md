@@ -2,6 +2,7 @@
 title: 'Mails en spam ou rejetés : méthode de diagnostic'
 description: 'Lire un message de rejet, analyser les en-têtes, vérifier SPF/DKIM/DMARC, la réputation et le reverse DNS : une démarche en étapes pour trouver la cause.'
 date: 2026-10-03
+updated: 2026-12-25
 category: messagerie
 tags: ['Délivrabilité', 'SPF', 'DKIM', 'DMARC']
 ---
@@ -61,7 +62,7 @@ Si le message est correctement authentifié mais refusé ou classé en spam, on 
 
 - L'adresse IP d'envoi est-elle sur une liste de blocage ? Le [vérificateur de listes noires](/outils/verificateur-liste-noire/) en interroge plusieurs en une fois et renvoie vers la page de Spamhaus, à consulter à part.
 - Pour un serveur que vous gérez : l'IP doit avoir un **reverse DNS (PTR)** cohérent, qui correspond au nom annoncé par le serveur lors de la connexion SMTP (HELO/EHLO).
-- Pour Gmail, **Google Postmaster Tools** donne la réputation du domaine et de l'IP, le taux de spam et l'état de l'authentification (réservé aux domaines vérifiés qui envoient un volume suffisant).
+- Pour Gmail, **Google Postmaster Tools** donne la conformité aux règles d'envoi, le taux de spam, l'état de l'authentification et les erreurs de remise (réservé aux domaines vérifiés qui envoient un volume suffisant). Les tableaux de réputation du domaine et de l'IP [n'existent plus dans la version actuelle](https://support.google.com/mail/answer/16594218).
 - Pour Microsoft, le programme SNDS et le portail de délistage permettent de suivre une IP.
 
 Sur un service mutualisé (Google Workspace, Microsoft 365), vous partagez des IP avec d'autres clients : c'est le **domaine** et la qualité de l'authentification qui comptent le plus.

@@ -1,9 +1,10 @@
 ---
 title: 'Exchange Online : la fin de SMTP AUTH par mot de passe, et vos scanners, imprimantes et applications'
-seoTitle: 'SMTP AUTH Exchange Online : fin du mot de passe en 2026'
-description: "Exchange Online coupe par défaut l'envoi SMTP AUTH par mot de passe fin décembre 2026 : repérer scanners, imprimantes et applications concernés, puis migrer."
-summary: "Microsoft va désactiver par défaut l'envoi SMTP authentifié par mot de passe dans Exchange Online fin décembre 2026. Comment repérer ce qui en dépend et le migrer."
+seoTitle: 'SMTP AUTH Exchange Online : fin du mot de passe en 2027'
+description: "Exchange Online coupe par défaut l'envoi SMTP AUTH par mot de passe dès fin janvier 2027 : repérer scanners, imprimantes et applications, puis migrer."
+summary: "Microsoft va désactiver par défaut l'envoi SMTP authentifié par mot de passe dans Exchange Online, progressivement à partir de fin janvier 2027. Comment repérer ce qui en dépend et le migrer."
 date: 2026-10-28
+updated: 2026-12-25
 category: messagerie
 tags: ['Exchange Online', 'Microsoft 365', 'SMTP', 'OAuth']
 ---
@@ -12,15 +13,24 @@ Dans beaucoup de petites structures, le courrier ne part pas seulement des boît
 
 ## Ce qui change, et quand
 
-Le message du centre de messages **MC786329** (mis à jour le 27 janvier 2026) et le blog de l'équipe Exchange décrivent le calendrier actuel pour l'authentification **Basic** (identifiant et mot de passe) du « client SMTP submission », aussi appelé **SMTP AUTH** :
+_Calendrier mis à jour le 25 décembre 2026, d'après le rappel publié par Microsoft le 16 décembre : la bascule, d'abord annoncée pour fin décembre 2026, commence fin janvier 2027._
 
-- jusqu'en **décembre 2026**, rien ne change ;
-- à la **fin de décembre 2026**, l'authentification Basic pour SMTP AUTH sera **désactivée par défaut** pour les tenants existants, mais un administrateur pourra la réactiver ;
+Le message du centre de messages **MC786329** (mis à jour le 27 janvier 2026) et le blog de l'équipe Exchange décrivent le calendrier pour l'authentification **Basic** (identifiant et mot de passe) du « client SMTP submission », aussi appelé **SMTP AUTH** :
+
+- à partir de la **fin de janvier 2027**, l'authentification Basic pour SMTP AUTH est **désactivée par défaut** pour les tenants existants. Le déploiement est lent et progressif : tous les tenants ne basculent pas le même jour ;
+- un administrateur peut demander une **exemption jusqu'au 31 mars 2027**, pour 50 boîtes au maximum (voir plus bas) ;
 - les tenants créés **après décembre 2026** ne l'auront pas du tout par défaut ;
 - la **date de suppression définitive** sera annoncée au second semestre 2027 ;
-- les dates précédentes (mars-avril 2026) sont suspendues.
+- les dates précédentes (mars-avril 2026, puis fin décembre 2026) ne sont plus valables.
 
-Deux précisions. Ce qui disparaît, c'est le **mot de passe** : SMTP AUTH avec **OAuth 2.0** reste pris en charge. Et ce calendrier a déjà bougé plusieurs fois : relisez [le billet de l'équipe Exchange](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835) avant d'agir : Microsoft ne précise pas le jour exact de la bascule de fin décembre, à confirmer sur ce billet.
+Deux précisions. Ce qui disparaît, c'est le **mot de passe** : SMTP AUTH avec **OAuth 2.0** reste pris en charge. Et ce calendrier a déjà bougé plusieurs fois : relisez [le billet de l'équipe Exchange](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835) et [le rappel du 16 décembre](https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078) avant d'agir. Microsoft ne donne pas le jour où votre tenant sera touché.
+
+### Demander une exemption
+
+L'exemption se demande avec un outil de diagnostic du centre d'administration Microsoft 365, à l'adresse [aka.ms/SMTPBasicAuthDiag](https://aka.ms/SMTPBasicAuthDiag), avec un rôle d'administrateur général ou d'administrateur Exchange. On saisit 10 boîtes au plus à la fois, 50 au total. Microsoft précise deux points importants :
+
+- le réglage `SmtpClientAuthenticationDisabled` à `$false` **ne vaut pas exemption** : seul cet outil la donne ;
+- une fois l'envoi bloqué, il n'y aura **pas d'intervention en urgence** du support, puisque le blocage est voulu.
 
 Dans tous les cas, ne comptez pas sur le report : la documentation Microsoft sur l'envoi depuis des appareils recommande déjà de ne plus utiliser Basic pour cet usage.
 
@@ -78,6 +88,7 @@ Même mois, même éditeur, autre sujet : [le Patch Tuesday d'octobre 2026](/blo
 ## Sources
 
 - [Billet de l'équipe Exchange : calendrier de dépréciation de SMTP AUTH Basic](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835)
+- [Billet de l'équipe Exchange, 16 décembre 2026 : rappel, bascule à partir de fin janvier 2027 et exemptions](https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078)
 - [MC786329 : copie du message du centre de messages](https://mc.merill.net/message/MC786329)
 - [Microsoft Learn : activer ou désactiver SMTP AUTH dans Exchange Online](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission)
 - [Microsoft Learn : configurer un appareil ou une application pour envoyer du courrier](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365)

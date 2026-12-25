@@ -1,15 +1,18 @@
 ---
 title: 'End of 2G in France on 15 December: Alarms, Lifts and Connected Devices to Check'
 seoTitle: 'End of 2G in France: Connected Devices to Check'
-description: 'Bouygues Telecom and SFR switch off 2G by 15 December 2026, after Orange: which devices stop working, how to tell, and what to do.'
-summary: 'After Orange in October, Bouygues Telecom and SFR are switching off their 2G networks in mainland France by 15 December 2026. Recent phones are not affected, but millions of connected devices are: alarms, lift emergency phones, personal emergency alarms, payment terminals, meter-reading modules. The danger is that they fail without warning.'
+description: '2G has been off in mainland France since 15 December 2026, on every network: which devices stop working, how to tell, and what to do.'
+summary: 'After Orange in October, Bouygues Telecom and SFR have switched off their 2G networks in mainland France: 2G has been gone since 15 December 2026. Recent phones are not affected, but millions of connected devices are: alarms, lift emergency phones, personal emergency alarms, payment terminals, meter-reading modules. The danger is that they fail without warning.'
 date: 2026-12-06
+updated: 2026-12-25
 translationOf: 'fin-2g-bouygues-sfr-decembre-2026-objets-connectes'
 category: actualites
 tags: ['2G', 'IoT', 'End of life', 'Alarm', 'Telecoms']
 ---
 
 _Written on 6 December 2026, from the French regulator Arcep's fact sheet updated on 27 November and the specialist press. Sources at the end._
+
+> **Update of 25 December 2026.** The switch-off is effective: 2G has not worked in mainland France since 15 December. A device that only used 2G no longer sends anything, even if it looks switched on.
 
 ## The schedule (mainland France and Corsica)
 
@@ -22,7 +25,7 @@ According to Arcep:
 | SFR              | Between **16 November and 15 December 2026**                                                            | End 2028  |
 | Bouygues Telecom | Between **1 and 15 December 2026** (from 15 November in Brest, Guipavas, Nancy and Vandœuvre-lès-Nancy) | End 2029  |
 
-In other words, **by 15 December 2026, no 2G network will be left in mainland France**. According to the specialist press, Orange kept 2G in some regulatory "white zones" until the first half of December; they are being switched off too. Arcep notes that the schedule may change with operator announcements. In the overseas territories, dates vary by territory and operator: see Arcep's fact sheet.
+In other words, **since 15 December 2026, no 2G network is left in mainland France**. According to the specialist press, Orange kept 2G in some regulatory "white zones" until the first half of December; they are now off too. Arcep notes that the schedule may change with operator announcements. In the overseas territories, dates vary by territory and operator: see Arcep's fact sheet.
 
 ## Why this matters for connected devices
 
@@ -53,7 +56,7 @@ According to Arcep and the operators:
 
 ## What to do: businesses and building owners
 
-1. **Take inventory now**, before 15 December: every device that holds a SIM card, with its supplier and the network it uses. Start with what affects people's safety (lifts, personal alarms, intruder alarms).
+1. **Take inventory without delay**, if you have not already: every device that holds a SIM card, with its supplier and the network it uses. Start with what affects people's safety (lifts, personal alarms, intruder alarms).
 2. **Ask the suppliers concerned for a replacement schedule**. For lifts, it is in principle up to the owner or the building manager to make sure of it with the lift company; the shutdown has been announced for a long time, it is not an unforeseen event.
 3. **Until the replacement**, plan a fallback: IP or fibre line for the dialler, stepped-up monitoring, human checks.
 4. **Do not replace with 3G**: it ends in turn between 2028 and 2029. Aim for 4G, ideally **LTE-M** or **NB-IoT** for low-data devices, designed to last.
@@ -66,13 +69,14 @@ According to Arcep and the operators:
 
 ## Key takeaways
 
-- By 15 December 2026, no 2G network in mainland France; 3G will follow in 2028 and 2029.
+- Since 15 December 2026, no 2G network in mainland France; 3G will follow in 2028 and 2029.
 - Connected devices on 2G stop transmitting **without warning**: inventory, ask the supplier, test end to end.
 - Replace with 4G (LTE-M, NB-IoT), not with 3G.
 
 ## Sources
 
 - [Arcep, fact sheet updated on 27 November 2026: shutdown of 2G and 3G mobile networks (in French)](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/extinction-reseaux-mobiles-2g-3g.html)
+- [Clubic, 15 December 2026: the final end of 2G (in French)](https://www.clubic.com/actualite-644638-ce-mardi-15-decembre-c-est-la-fin-definitive-pour-la-2g.html)
 - [M2M.fr: shutdown of 2G, 3G, 4G and 5G networks in France, all dates (in French)](https://www.m2m.fr/guide/arret-reseaux-2g-3g-4g-5g-dates/)
 - [Echos du Net, 2 December 2026: 2G and 3G shutdown, schedule by operator (in French)](https://www.echosdunet.net/reseau-mobile/2g-3g)
 - [Alloforfait, 30 November 2026: end of the first phase for Bouygues Telecom and SFR (in French)](https://alloforfait.fr/actualites/155904-arret-de-la-2g-fin-de-la-premiere-phase-pour-bouygues-telecom-et-sfr-lextinction-complete-commence-ce-1er-decembre.html)

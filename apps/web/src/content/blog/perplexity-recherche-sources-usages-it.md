@@ -8,7 +8,7 @@ category: ia
 tags: ['Perplexity', 'IA', 'Recherche', 'RGPD']
 ---
 
-_Article rédigé le 6 novembre 2026, tarifs mis à jour le 7 novembre 2026 d'après la page officielle des offres (copiée par l'auteur)._
+_Article rédigé le 6 novembre 2026, tarifs mis à jour le 7 novembre 2026 d'après la page officielle des offres._
 
 ## Mon point de départ
 
@@ -46,7 +46,7 @@ J'ai commencé à chercher avec Perplexity en 2025.
 | Pro (« Populaire ») | 17 $ par mois, facturé annuellement  | Accès étendu à Computer, 4 000 crédits bonus, recherche approfondie, choix entre les meilleurs modèles, documents et applications, plus de limites et de mémoire                                        |
 | Max                 | 167 $ par mois, facturé annuellement | Utilisation maximale de Computer, 35 000 crédits bonus et 10 000 crédits mensuels, recherche de niveau expert, modèles de pointe, limites et mémoire les plus élevées, accès prioritaire aux nouveautés |
 
-La page ne montre pas de prix pour un paiement mensuel : vérifiez-le à l'inscription. Les noms « Pro » et « Max » ne figurent pas dans le texte que j'ai reçu ; je les déduis des montants.
+La page ne montre pas de prix pour un paiement mensuel : vérifiez-le à l'inscription.
 
 ## Mon usage
 

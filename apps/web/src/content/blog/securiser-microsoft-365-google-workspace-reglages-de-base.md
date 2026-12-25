@@ -4,6 +4,7 @@ seoTitle: 'Sécuriser Microsoft 365 et Google Workspace : les bases'
 description: "MFA, comptes administrateurs, authentification héritée, transferts, partage externe, sauvegarde et départs : les réglages de sécurité essentiels d'une PME."
 summary: 'MFA, comptes administrateurs, authentification héritée, transferts automatiques, partage externe, sauvegarde et départs : les mesures essentielles pour une PME.'
 date: 2026-10-03
+updated: 2026-12-25
 category: securite
 tags: ['Microsoft 365', 'Google Workspace', 'Sécurité']
 ---
@@ -29,7 +30,7 @@ Préférez, quand c'est possible, des méthodes résistantes à l'hameçonnage (
 
 Les protocoles anciens (IMAP, POP, SMTP authentifié avec identifiant et mot de passe simples) ne gèrent pas la MFA et sont la cible d'attaques par énumération de mots de passe.
 
-- Dans Microsoft 365, les valeurs de sécurité par défaut bloquent déjà l'authentification héritée. Sinon, désactivez l'authentification de base pour les protocoles dont vous n'avez pas besoin, ou bloquez-la par accès conditionnel. L'authentification de base pour **SMTP AUTH** (envoi par les scanners et applications) reste possible aujourd'hui, mais Microsoft prévoit de la désactiver par défaut fin 2026 sur les tenants existants, avant une suppression définitive dont la date n'est pas encore annoncée.
+- Dans Microsoft 365, les valeurs de sécurité par défaut bloquent déjà l'authentification héritée. Sinon, désactivez l'authentification de base pour les protocoles dont vous n'avez pas besoin, ou bloquez-la par accès conditionnel. L'authentification de base pour **SMTP AUTH** (envoi par les scanners et applications) reste possible aujourd'hui, mais Microsoft la désactive par défaut sur les tenants existants à partir de fin janvier 2027 ([détails et exemptions](/blog/exchange-online-smtp-auth-basic-fin-2026/)), avant une suppression définitive dont la date n'est pas encore annoncée.
 - Dans Google Workspace, l'accès des « applications moins sécurisées » est supprimé depuis le 14 mars 2025 : les applications doivent passer par OAuth, ou par un mot de passe d'application sur les comptes qui ont la validation en deux étapes.
 - Recensez les équipements qui envoient du courrier (scanners, applications) : ils utilisent souvent ces protocoles et devront être migrés vers une méthode moderne (relais SMTP authentifié par adresse IP, connecteur dédié, OAuth).
 

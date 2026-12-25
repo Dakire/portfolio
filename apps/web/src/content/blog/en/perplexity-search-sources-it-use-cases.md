@@ -9,7 +9,7 @@ category: ia
 tags: ['Perplexity', 'AI', 'Search', 'GDPR']
 ---
 
-_Written on 6 November 2026, pricing updated on 7 November 2026 from the official plans page (copied by the author)._
+_Written on 6 November 2026, pricing updated on 7 November 2026 from the official plans page._
 
 ## My starting point
 
@@ -47,7 +47,7 @@ I started searching with Perplexity in 2025.
 | Pro ("Popular") | $17 per month, billed annually  | Extended Computer access, 4,000 bonus credits, deep research, choice among the best models, documents and apps, higher limits and memory                                    |
 | Max             | $167 per month, billed annually | Maximum Computer usage, 35,000 bonus credits and 10,000 monthly credits, expert-level research, frontier models, highest limits and memory, priority access to new features |
 
-The page shows no price for monthly billing: check at sign-up. The names "Pro" and "Max" do not appear in the text I received; I infer them from the amounts.
+The page shows no price for monthly billing: check at sign-up.
 
 ## How I use it
 

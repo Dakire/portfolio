@@ -1,16 +1,28 @@
 ---
 title: "Cyberattaque du Crédit Mutuel Arkéa : ce que l'on sait, et que faire"
 seoTitle: "Cyberattaque Crédit Mutuel Arkéa : ce que l'on sait"
-description: "Crédit Mutuel Arkéa victime d'une cyberattaque d'environ 100 M€ via un prestataire : faits confirmés, inconnues, réflexes pour les clients et les entreprises."
-summary: "Le 4 novembre 2026, le Crédit Mutuel Arkéa a annoncé une cyberattaque qui a permis de détourner environ 100 millions d'euros depuis un compte de la banque, en passant par un prestataire. Selon la banque, aucun compte de client n'a été utilisé et aucun vol de données clients n'est signalé. Le vrai risque pour les clients, aujourd'hui, ce sont les escrocs qui vont se servir de l'actualité."
+description: "Crédit Mutuel Arkéa victime d'une cyberattaque estimée à 220 M€, neuf mis en examen : faits confirmés, inconnues, réflexes pour les clients et les entreprises."
+summary: "Le 4 novembre 2026, le Crédit Mutuel Arkéa a annoncé une cyberattaque qui a détourné de l'argent depuis un compte de la banque, en passant par un prestataire. Le montant, estimé d'abord à 100 millions d'euros, est évalué à environ 220 millions par le parquet de Paris en décembre, et neuf personnes sont mises en examen. Selon la banque, aucun compte de client n'a été utilisé et aucun vol de données clients n'est signalé. Le vrai risque pour les clients, aujourd'hui, ce sont les escrocs qui vont se servir de l'actualité."
 date: 2026-11-06
+updated: 2026-12-25
 category: actualites
 tags: ['Crédit Mutuel Arkéa', 'Cyberattaque', 'Hameçonnage', 'Banque']
 ---
 
 _Article rédigé le 6 novembre 2026 au soir, à partir des déclarations de la banque et des dépêches de l'AFP. L'enquête est en cours : certains points ci-dessous changeront. Les sources sont en fin d'article._
 
-## Ce qui est confirmé
+## Mise à jour du 25 décembre 2026
+
+D'après la presse, qui cite le parquet de Paris :
+
+- **Le montant** : le préjudice est désormais estimé, à titre provisoire, à **environ 220 millions d'euros**, soit plus du double de la première estimation.
+- **L'enquête** : une information judiciaire a été ouverte le vendredi 18 décembre. **Neuf personnes sont mises en examen**, notamment pour association de malfaiteurs et blanchiment aggravé : cinq sont en détention provisoire, quatre sous contrôle judiciaire. Elles restent présumées innocentes.
+- **La période** retenue va du 1er juillet au 15 décembre 2026.
+- **Les victimes** citées sont B4Finance, Arkéa Capital et le Crédit Mutuel Arkéa. Les comptes des clients ne sont toujours pas concernés.
+
+La suite de l'article décrit ce que l'on savait le 6 novembre.
+
+## Ce qui était confirmé le 6 novembre
 
 - **L'annonce** : le **mercredi 4 novembre 2026** au soir, le Crédit Mutuel Arkéa (siège près de Brest, fédérations de Bretagne et du Sud-Ouest) a annoncé avoir été victime d'une cyberattaque ayant permis des opérations frauduleuses. Le parquet de Paris avait reçu sa plainte le matin même.
 - **Le montant** : la banque parle d'une estimation provisoire « de l'ordre de 100 millions d'euros ». Le vendredi 6 novembre, Daniel Baal, président de la Confédération nationale du Crédit Mutuel, a confirmé sur France 5 un ordre de grandeur de plus de 100 millions d'euros, et indiqué que la banque en avait « déjà » récupéré « une partie », sans chiffre.
@@ -62,13 +74,15 @@ Pour les réglages de base des comptes et de la messagerie (authentification for
 
 ## À retenir
 
-- Ce qui est connu : environ 100 millions d'euros détournés depuis un compte de la banque, via un prestataire, une partie récupérée, une enquête ouverte.
-- Ce qui ne l'est pas : l'auteur, le prestataire, la méthode exacte.
+- Ce qui est connu : environ 220 millions d'euros de préjudice selon l'estimation provisoire du parquet, un compte de la banque utilisé via un prestataire, neuf personnes mises en examen.
+- Ce qui ne l'est pas : la méthode exacte et le montant finalement récupéré.
 - Pour les clients, le risque immédiat n'est pas la fuite de données, c'est l'hameçonnage opportuniste. Ne rien valider à la demande d'un appelant.
 
 ## Sources
 
-- [AFP via Boursorama, 4 novembre 2026 : Crédit Mutuel Arkéa victime d'une cyberattaque, enquête ouverte](https://www.boursorama.com/actualite-economique/actualites/credit-mutuel-arkea-victime-d-une-cyberattaque-ayant-permis-des-operations-frauduleuses-7a25b65f08450c07e9ea616dca1bfc71)
-- [AFP via Boursorama, 5 novembre 2026 : les questions en suspens après la cyberattaque](https://www.boursorama.com/actualite-economique/actualites/credit-mutuel-arkea-les-questions-en-suspens-apres-la-cyberattaque-f8b98cf6b0f81a65db36f9af67b154d2)
+- [24matins, 23 décembre 2026 : neuf mis en examen, un coût revu à 220 millions d'euros](https://www.24matins.fr/cyberattaque-du-credit-mutuel-arkea-neuf-mis-en-examen-un-cout-revu-a-220-me-1426356)
+- [L'Informatique, 22 décembre 2026 : 220 millions d'euros, l'enquête](https://www.linformatique.org/credit-mutuel-arkea-cyberattaque-220-millions-euros-enquete/)
+- [Belga et AFP via DH, 4 novembre 2026 : une enquête ouverte après la cyberattaque](https://www.dhnet.be/dernieres-depeches/2026/11/04/une-enquete-ouverte-apres-la-cyberattaque-visant-credit-mutuel-arkea-CV6BNOAZMVCMDH6E7RV5ZW25TM/)
+- [Belga et AFP via DH, 5 novembre 2026 : les questions en suspens après la cyberattaque](https://www.dhnet.be/dernieres-depeches/2026/11/05/credit-mutuel-arkea-les-questions-en-suspens-apres-la-cyberattaque-67MPJWJ2UZBBHIKE46XTENGMGQ/)
 - [Sud Radio (AFP), 6 novembre 2026 : Arkéa a récupéré une partie des fonds](https://www.sudradio.fr/societe/cyberattaque-credit-mutuel-arkea-a-recupere-une-partie-des-100-millions-deuros-derobes)
 - [Cybermalveillance.gouv.fr : assistance et signalement](https://www.cybermalveillance.gouv.fr/)

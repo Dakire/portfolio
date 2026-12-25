@@ -2,6 +2,7 @@
 title: 'Emails Going to Spam or Bounced: A Troubleshooting Method'
 description: 'Read a bounce message, analyze headers, check SPF/DKIM/DMARC, reputation and reverse DNS: a step-by-step approach to find the cause.'
 date: 2026-10-03
+updated: 2026-12-25
 translationOf: 'delivrabilite-diagnostiquer-mails-spam-rejetes'
 category: messagerie
 tags: ['Deliverability', 'SPF', 'DKIM', 'DMARC']
@@ -62,7 +63,7 @@ If the message is correctly authenticated but still refused or classified as spa
 
 - Is the sending IP address on a blocklist? The [blocklist checker](/en/tools/blocklist-checker/) queries several at once and links to the Spamhaus page, to be checked separately.
 - For a server you manage: the IP must have a consistent **reverse DNS (PTR)** that matches the name announced by the server during the SMTP connection (HELO/EHLO).
-- For Gmail, **Google Postmaster Tools** shows domain and IP reputation, spam rate and authentication status (only for verified domains sending enough volume).
+- For Gmail, **Google Postmaster Tools** shows compliance with the sender rules, spam rate, authentication status and delivery errors (only for verified domains sending enough volume). The domain and IP reputation dashboards [no longer exist in the current version](https://support.google.com/mail/answer/16594218).
 - For Microsoft, the SNDS program and the delisting portal let you monitor an IP.
 
 On a shared service (Google Workspace, Microsoft 365) you share IPs with other customers: the **domain** and the quality of its authentication matter most.

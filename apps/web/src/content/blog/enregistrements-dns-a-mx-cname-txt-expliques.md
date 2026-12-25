@@ -4,6 +4,7 @@ seoTitle: 'Enregistrements DNS expliqués : A, MX, CNAME, TXT'
 description: 'Rôle des enregistrements DNS A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, PTR et SRV : exemples, pièges classiques et commandes dig et nslookup.'
 summary: 'Le rôle de chaque enregistrement DNS (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, PTR, SRV), avec exemples, pièges classiques, messagerie (SPF, DKIM, DMARC) et commandes dig et nslookup.'
 date: 2026-10-28
+updated: 2026-12-25
 category: dns
 tags: ['DNS', 'MX', 'CNAME', 'TXT', 'dig', 'nslookup']
 ---
@@ -50,7 +51,7 @@ Pour qu'un domaine reçoive et envoie du courrier correctement, quatre élément
 1. **MX** : où livrer le courrier destiné au domaine.
 2. **SPF** (RFC 7208), un TXT à la racine : quels serveurs ont le droit d'envoyer pour ce domaine.
 3. **DKIM** (RFC 6376), un TXT sous `sélecteur._domainkey.domaine` : la clé publique qui permet de vérifier la signature des messages.
-4. **DMARC** (RFC 7489), un TXT sous `_dmarc.domaine` : la politique à appliquer si SPF et DKIM échouent, et où envoyer les rapports, par exemple `v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com`.
+4. **DMARC** (RFC 9989), un TXT sous `_dmarc.domaine` : la politique à appliquer si SPF et DKIM échouent, et où envoyer les rapports, par exemple `v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com`.
 
 Le détail est dans [SPF, DKIM, DMARC expliqués](/blog/spf-dkim-dmarc-expliques/). Pour comprendre pourquoi un message a été classé en spam ou rejeté, voir [le diagnostic de délivrabilité](/blog/delivrabilite-diagnostiquer-mails-spam-rejetes/) et [lire les en-têtes d'un courriel](/blog/lire-en-tetes-email-received-spf-dkim-dmarc/). Lors d'un changement de fournisseur, la [migration de messagerie](/blog/migration-messagerie-google-workspace-microsoft-365/) détaille les enregistrements à basculer. Un PTR cohérent avec le nom du serveur d'envoi fait aussi partie des vérifications courantes des serveurs récepteurs.
 
@@ -83,5 +84,5 @@ Sous Windows, `nslookup` est livré d'office ; `Resolve-DnsName example.com -Typ
 - [RFC 5321 : SMTP](https://www.rfc-editor.org/rfc/rfc5321) (section 5.1, MX implicite)
 - [RFC 7208 : SPF](https://www.rfc-editor.org/rfc/rfc7208)
 - [RFC 6376 : DKIM](https://www.rfc-editor.org/rfc/rfc6376)
-- [RFC 7489 : DMARC](https://www.rfc-editor.org/rfc/rfc7489)
+- [RFC 9989 : DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) (mai 2026, remplace la RFC 7489)
 - [RFC 8659 : CAA](https://www.rfc-editor.org/rfc/rfc8659)

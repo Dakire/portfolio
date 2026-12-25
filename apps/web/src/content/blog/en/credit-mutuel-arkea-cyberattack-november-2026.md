@@ -1,9 +1,10 @@
 ---
 title: 'Crédit Mutuel Arkéa Cyberattack: What We Know, and What to Do'
 seoTitle: 'Crédit Mutuel Arkéa Cyberattack: What We Know'
-description: 'Crédit Mutuel Arkéa lost around €100M in a cyberattack through a supplier: confirmed facts, open questions, and what customers and businesses should do.'
-summary: "On 4 November 2026, Crédit Mutuel Arkéa announced a cyberattack that diverted around €100 million from one of the bank's own accounts, through a supplier's platform. According to the bank, no customer account was used and no theft of customer data has been reported. The real risk for customers right now is scammers exploiting the news."
+description: 'Crédit Mutuel Arkéa hit by a cyberattack now estimated at €220M, nine people charged: confirmed facts, open questions, and what customers and firms should do.'
+summary: "On 4 November 2026, Crédit Mutuel Arkéa announced a cyberattack that diverted money from one of the bank's own accounts, through a supplier's platform. First estimated at €100 million, the loss was put at around €220 million by the Paris prosecutor in December, and nine people have been charged. According to the bank, no customer account was used and no theft of customer data has been reported. The real risk for customers right now is scammers exploiting the news."
 date: 2026-11-06
+updated: 2026-12-25
 translationOf: 'cyberattaque-credit-mutuel-arkea-novembre-2026'
 category: actualites
 tags: ['Crédit Mutuel Arkéa', 'Cyberattack', 'Phishing', 'Banking']
@@ -11,7 +12,18 @@ tags: ['Crédit Mutuel Arkéa', 'Cyberattack', 'Phishing', 'Banking']
 
 _Written on the evening of 6 November 2026, from the bank's statements and AFP reports. The investigation is ongoing: some points below will change. Sources are listed at the end._
 
-## What is confirmed
+## Update of 25 December 2026
+
+According to press reports quoting the Paris prosecutor's office:
+
+- **The amount**: the loss is now provisionally estimated at **around €220 million**, more than twice the first estimate.
+- **The investigation**: a judicial investigation was opened on Friday 18 December. **Nine people have been charged**, notably with criminal conspiracy and aggravated money laundering: five are in pre-trial detention, four under judicial supervision. They remain presumed innocent.
+- **The period** covered runs from 1 July to 15 December 2026.
+- **The victims** named are B4Finance, Arkéa Capital and Crédit Mutuel Arkéa. Customer accounts are still not affected.
+
+The rest of the article describes what was known on 6 November.
+
+## What was confirmed on 6 November
 
 - **The announcement**: on the evening of **Wednesday 4 November 2026**, Crédit Mutuel Arkéa (headquartered near Brest, covering the Brittany and South-West federations) announced it had suffered a cyberattack that enabled fraudulent transactions. The Paris prosecutor's office had received its complaint that morning.
 - **The amount**: the bank gives a provisional estimate "in the order of €100 million". On Friday 6 November, Daniel Baal, president of the national Crédit Mutuel confederation, confirmed on France 5 an order of magnitude above €100 million, and said the bank had "already" recovered "part" of it, without a figure.
@@ -63,13 +75,15 @@ For baseline account and email settings (strong authentication, admin accounts, 
 
 ## Key points
 
-- Known: around €100 million diverted from one of the bank's accounts, through a supplier, part recovered, an investigation opened.
-- Unknown: the attacker, the supplier, the exact method.
+- Known: a loss of around €220 million according to the prosecutor's provisional estimate, one of the bank's accounts used through a supplier, nine people charged.
+- Unknown: the exact method and the amount finally recovered.
 - For customers, the immediate risk is not a data leak but opportunistic phishing. Never approve anything at a caller's request.
 
 ## Sources
 
-- [AFP via Boursorama, 4 November 2026 (French)](https://www.boursorama.com/actualite-economique/actualites/credit-mutuel-arkea-victime-d-une-cyberattaque-ayant-permis-des-operations-frauduleuses-7a25b65f08450c07e9ea616dca1bfc71)
-- [AFP via Boursorama, 5 November 2026: open questions after the cyberattack (French)](https://www.boursorama.com/actualite-economique/actualites/credit-mutuel-arkea-les-questions-en-suspens-apres-la-cyberattaque-f8b98cf6b0f81a65db36f9af67b154d2)
+- [24matins, 23 December 2026: nine people charged, cost revised to €220 million (French)](https://www.24matins.fr/cyberattaque-du-credit-mutuel-arkea-neuf-mis-en-examen-un-cout-revu-a-220-me-1426356)
+- [L'Informatique, 22 December 2026: €220 million, the investigation (French)](https://www.linformatique.org/credit-mutuel-arkea-cyberattaque-220-millions-euros-enquete/)
+- [Belga and AFP via DH, 4 November 2026 (French)](https://www.dhnet.be/dernieres-depeches/2026/11/04/une-enquete-ouverte-apres-la-cyberattaque-visant-credit-mutuel-arkea-CV6BNOAZMVCMDH6E7RV5ZW25TM/)
+- [Belga and AFP via DH, 5 November 2026: open questions after the cyberattack (French)](https://www.dhnet.be/dernieres-depeches/2026/11/05/credit-mutuel-arkea-les-questions-en-suspens-apres-la-cyberattaque-67MPJWJ2UZBBHIKE46XTENGMGQ/)
 - [Sud Radio (AFP), 6 November 2026: part of the funds recovered (French)](https://www.sudradio.fr/societe/cyberattaque-credit-mutuel-arkea-a-recupere-une-partie-des-100-millions-deuros-derobes)
 - [Cybermalveillance.gouv.fr: help and reporting (French)](https://www.cybermalveillance.gouv.fr/)

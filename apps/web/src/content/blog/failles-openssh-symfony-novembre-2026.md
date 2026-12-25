@@ -4,6 +4,7 @@ seoTitle: 'Faille OpenSSH 10.6p2 et correctifs Symfony : que faire'
 description: 'Faille OpenSSH (CVE-2026-123158) sur les Linux sans PAM comme Alpine, et correctifs de sécurité Symfony du 4 novembre : qui est concerné, quoi mettre à jour.'
 summary: "Deux sujets à traiter cette semaine si vous administrez des serveurs Linux ou des sites PHP. OpenSSH 10.6p2 corrige un contournement de l'authentification par mot de passe sur certains Linux compilés sans PAM, Alpine en tête ; le CERT-FR a publié une alerte. Symfony a publié le 4 novembre une nouvelle série de correctifs de sécurité pour toutes ses versions maintenues."
 date: 2026-11-06
+updated: 2026-12-25
 category: actualites
 tags: ['OpenSSH', 'Symfony', 'Linux', 'Correctifs']
 ---
@@ -15,7 +16,7 @@ _Article rédigé le 6 novembre 2026, à partir de l'alerte du CERT-FR, des note
 ### Ce qui est confirmé
 
 - **La faille** : CVE-2026-123158, corrigée dans **OpenSSH 10.6p2**, publié le 5 novembre 2026. Les notes de version parlent d'un contournement de l'authentification par mot de passe, exploitable via `sshd`, sur certains systèmes Linux **compilés et utilisés sans PAM**. OpenSSH estime que la cause est hors de `sshd`, mais corrige le problème de son côté.
-- **L'alerte** : le CERT-FR a publié l'alerte **CERTFR-2026-ALE-015** le 5 novembre. Il vise les systèmes Linux utilisant la bibliothèque C **musl**, compilés sans PAM ou avec PAM désactivé. Il précise que, lorsque les conditions sont réunies, la faille est « triviale à exploiter ». **Aucune exploitation active n'est signalée** à ce jour.
+- **L'alerte** : le CERT-FR a publié l'alerte **CERTFR-2026-ALE-015** le 5 novembre. Il vise les systèmes Linux utilisant la bibliothèque C **musl**, compilés sans PAM ou avec PAM désactivé. Il précise que, lorsque les conditions sont réunies, la faille est « triviale à exploiter ». **La faille est exploitée** : l'entreprise Previdian a observé des attaques réussies dès le 6 novembre, et la CISA l'a ajoutée le 9 novembre à son catalogue des failles exploitées (mise à jour du 25 décembre 2026).
 - **Alpine Linux** (qui utilise musl) a publié un avis le 5 novembre : toutes les branches vérifiées, de 3.16 à 3.24 et edge, sont concernées, et des paquets corrigés sont disponibles.
 
 ### Êtes-vous concerné ?
@@ -74,6 +75,8 @@ C'est exactement ce qui est arrivé à ce site : la CI a bloqué la mise en prod
 
 ## Sources
 
+- [Help Net Security, 6 novembre 2026 : la faille OpenSSH exploitée quelques heures après sa publication (en anglais)](https://helpnetsecurity.com/2026/11/06/openssh-sshole-cve-2026-123158-exploitation)
+- [CISA : catalogue des failles exploitées (KEV) (en anglais)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [CERT-FR, alerte CERTFR-2026-ALE-015 : vulnérabilité dans OpenSSH](https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/)
 - [OpenSSH 10.6p2, notes de version (en anglais)](https://www.openssh.org/txt/release-10.6p2)
 - [Alpine Linux, 5 novembre 2026 : contournement de l'authentification par mot de passe dans OpenSSH (en anglais)](https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/)

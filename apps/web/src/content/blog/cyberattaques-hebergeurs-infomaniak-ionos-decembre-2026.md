@@ -2,13 +2,21 @@
 title: 'Infomaniak et IONOS : deux hébergeurs attaqués la même semaine, que faire'
 seoTitle: 'Infomaniak et IONOS attaqués : que faire'
 description: "Sauvegardes de bases de données téléchargées chez Infomaniak, accès non autorisé au cloud d'IONOS : les faits confirmés et les réflexes pour les clients."
-summary: "Début décembre 2026, deux hébergeurs européens ont annoncé un incident de sécurité. Infomaniak a détecté le 4 décembre le téléchargement non autorisé de sauvegardes de bases de données de sites clients. IONOS a confirmé le 2 décembre un accès non autorisé à son Public Cloud, dont les services restent perturbés. Ce qui est confirmé, ce qui ne l'est pas, et ce que doivent faire les clients."
+summary: "Début décembre 2026, deux hébergeurs européens ont annoncé un incident de sécurité. Infomaniak a détecté le 4 décembre le téléchargement non autorisé de sauvegardes de bases de données de sites clients. IONOS a confirmé le 2 décembre un accès non autorisé à son Public Cloud, y compris à des identifiants et à des données de configuration. Ce qui est confirmé, ce qui ne l'est pas, et ce que doivent faire les clients."
 date: 2026-12-06
+updated: 2026-12-25
 category: actualites
 tags: ['Infomaniak', 'IONOS', 'Hébergement', 'Fuite de données', 'RGPD']
 ---
 
-_Article rédigé le 6 décembre 2026, à partir de la page d'état d'Infomaniak, de la presse spécialisée et des déclarations d'IONOS rapportées par la presse allemande. Les deux enquêtes sont en cours : certains points changeront. Sources en fin d'article._
+_Article rédigé le 6 décembre 2026, à partir de la page d'état d'Infomaniak, de la presse spécialisée et des déclarations d'IONOS rapportées par la presse allemande. Sources en fin d'article._
+
+## Mise à jour du 25 décembre 2026
+
+- **Infomaniak** a déclaré l'incident clos le 9 décembre. Il a concerné « quelques centaines de comptes clients », et les sites n'ont été interrompus à aucun moment. L'hébergeur recommande aux clients touchés de remplacer les clés et identifiants stockés dans les bases, d'inviter les utilisateurs de leur site à changer de mot de passe et de vérifier leurs obligations d'annonce (RGPD ou LPD suisse).
+- **IONOS** a publié un communiqué le 3 décembre. L'accès non autorisé, détecté dans la seconde moitié de novembre, a porté sur **des identifiants et des données de configuration** d'une partie de la plateforme, et chez certains clients sur leurs propres systèmes ; ces clients ont été prévenus directement. IONOS cherche encore à établir si des données de clients ont été lues ou copiées, et ne voit pas de signe de chiffrement, de suppression ou de sabotage. Il a déposé plainte. Sa page d'état demande de renouveler les clés pré-partagées des passerelles VPN avant de rétablir les tunnels.
+
+La suite de l'article décrit ce que l'on savait le 6 décembre.
 
 ## 1. Infomaniak : des sauvegardes de bases de données téléchargées
 
@@ -48,7 +56,7 @@ Si vous n'avez pas reçu l'e-mail, vérifiez votre dossier de courrier indésira
 
 - **Le 2 décembre 2026**, IONOS a confirmé au site allemand Golem que ses systèmes de sécurité avaient identifié **un accès non autorisé à son Public Cloud**.
 - IONOS dit avoir **restreint certains services par précaution**, informé les clients concernés et travailler avec les autorités compétentes. L'enquête technique est en cours.
-- IONOS ne s'est **pas exprimé sur la méthode** ni sur un éventuel **vol de données clients**.
+- IONOS ne s'est **pas exprimé sur la méthode**. Un éventuel **vol de données clients** est toujours à l'étude.
 - **Les perturbations** ont commencé fin novembre : passerelles VPN et NAT, répartiteurs de charge, plan de contrôle Kubernetes, panneau d'administration du cloud. Au 3 décembre, la région de **Paris (FR/PAR)** était encore indiquée en fonctionnement dégradé (Kubernetes managé et création de ressources), le calcul, le stockage et le réseau étant indiqués comme opérationnels.
 
 ### Ce que la presse rapporte, sans confirmation
@@ -58,7 +66,7 @@ Selon des médias allemands (Wirtschaft TV, Golem, Heise), des identifiants d'ad
 ### Que faire si vous utilisez le Public Cloud d'IONOS
 
 1. **Lisez les messages d'IONOS** dans votre espace client et suivez sa page d'état.
-2. **Changez les clés pré-partagées** de vos passerelles VPN. L'information n'est pas confirmée, mais l'opération est peu coûteuse, et une clé de VPN volée ouvre l'accès au réseau privé.
+2. **Changez les clés pré-partagées** de vos passerelles VPN. Le vol de ces clés n'est pas confirmé, mais IONOS demande lui-même de les renouveler, et une clé de VPN volée ouvre l'accès au réseau privé.
 3. **Renouvelez les identifiants d'accès** à l'API et au panneau du cloud (jetons, clés, comptes de service), et vérifiez qu'ils sont protégés par une double authentification.
 4. **Vérifiez les journaux** : connexions inhabituelles au panneau, machines ou règles de pare-feu créées sans raison, accès Kubernetes inattendus.
 5. **Ne vous fiez pas au seul chiffrement de l'hébergeur** pour les données sensibles : chiffrer les disques et les sauvegardes avec des clés que vous gardez limite ce qu'un accès à l'infrastructure permet de lire.
@@ -75,11 +83,13 @@ Pour vérifier qu'un e-mail « de votre hébergeur » vient bien de lui, l'[anal
 ## À retenir
 
 - Infomaniak : sauvegardes de bases de données de moins de 0,2 % des clients potentiellement téléchargées ; seuls les clients ayant reçu l'e-mail du 4 décembre sont concernés. Ce sont leurs données personnelles : la question de la notification à la CNIL (72 heures) se pose pour eux.
-- IONOS : accès non autorisé au Public Cloud confirmé, méthode et vol de données non confirmés ; changer clés VPN et identifiants par précaution.
+- IONOS : accès non autorisé à des identifiants et à des données de configuration confirmé, méthode et vol de données non confirmés ; changer clés VPN et identifiants.
 
 ## Sources
 
 - [Infomaniak, page d'état, 5 décembre 2026 : incident de sécurité sur des sauvegardes de bases de données](https://infomaniakstatus.com/fr/l1jPWM4PEW)
+- [IONOS, communiqué du 3 décembre 2026 (en allemand)](https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/)
+- [IONOS Cloud, page d'état (en anglais)](https://status.ionos.cloud/)
 - [Fuites Infos, 5 décembre 2026 : fuite de données dans les sauvegardes des sites hébergés](https://fuitesinfos.fr/article/2026-12-04-infomaniak)
 - [DPO Partage, 5 décembre 2026 : bases de données potentiellement téléchargées, vérifications des clients](https://www.dpo-partage.fr/infomaniak-sauvegardes-bases-de-donnees-telechargees-clients-hebergement-web/)
 - [Cyberattaque.org, 3 décembre 2026 : IONOS victime d'une cyberattaque, ses infrastructures françaises perturbées](https://www.cyberattaque.org/ionos-victime-dune-cyberattaque-ses-infrastructures-francaises-perturbees/)

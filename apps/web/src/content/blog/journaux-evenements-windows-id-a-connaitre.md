@@ -3,6 +3,7 @@ title: "Journaux d'événements Windows : les ID à connaître"
 description: "Les ID d'événements Windows à surveiller : ouvertures de session (4624, 4625), comptes, groupes, verrouillages, Kerberos, avec filtres PowerShell."
 summary: "Les événements de sécurité et de démarrage à surveiller dans une petite structure : ouvertures de session, comptes, groupes, verrouillages, Kerberos, avec filtres PowerShell et prérequis d'audit."
 date: 2026-10-28
+updated: 2026-12-25
 category: securite
 tags: ['Windows', 'Journaux', 'Active Directory', 'Audit', 'PowerShell']
 ---
@@ -45,7 +46,7 @@ Dans `4624` et `4625`, le champ `LogonType` dit _comment_ la session a été ouv
 - **10** RemoteInteractive : Bureau à distance (RDP).
 - **11** CachedInteractive : identifiants mis en cache, sans contacter le contrôleur de domaine.
 
-Des échecs `4625` de type 10 en rafale venant d'une adresse inconnue évoquent un Bureau à distance exposé qu'on attaque. Des échecs de type 3 répétés peuvent venir d'un partage ou d'un service qui présente un mot de passe périmé : le champ `Source Network Address` aide à trancher.
+Des échecs `4625` en rafale venant d'une adresse inconnue évoquent un Bureau à distance exposé qu'on attaque. Ils apparaissent le plus souvent en **type 3**, et non en type 10 : avec l'authentification au niveau du réseau (NLA, activée par défaut), le mot de passe est vérifié avant l'ouverture de la session à distance. Des échecs de type 3 répétés peuvent aussi venir d'un partage ou d'un service qui présente un mot de passe périmé : le champ `Source Network Address` aide à trancher.
 
 ## Journal Sécurité : comptes et groupes
 

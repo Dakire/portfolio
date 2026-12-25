@@ -3,6 +3,7 @@ title: 'Securing Microsoft 365 and Google Workspace: Baseline Settings'
 seoTitle: 'Securing Microsoft 365 and Google Workspace: the Basics'
 description: 'MFA, admin accounts, legacy authentication, auto-forwarding, external sharing, backup and offboarding: the essential measures for a small business.'
 date: 2026-10-03
+updated: 2026-12-25
 translationOf: 'securiser-microsoft-365-google-workspace-reglages-de-base'
 category: securite
 tags: ['Microsoft 365', 'Google Workspace', 'Security']
@@ -29,7 +30,7 @@ Whenever possible, prefer phishing-resistant methods (**security keys, passkeys*
 
 Old protocols (IMAP, POP, SMTP authenticated with a plain username and password) do not support MFA and are the target of password-guessing attacks.
 
-- In Microsoft 365, security defaults already block legacy authentication. Otherwise, disable basic authentication for the protocols you don't need, or block it with Conditional Access. Basic authentication for **SMTP AUTH** (used by scanners and applications) is still possible today, but Microsoft plans to disable it by default at the end of 2026 on existing tenants, ahead of a final removal whose date has not yet been announced.
+- In Microsoft 365, security defaults already block legacy authentication. Otherwise, disable basic authentication for the protocols you don't need, or block it with Conditional Access. Basic authentication for **SMTP AUTH** (used by scanners and applications) is still possible today, but Microsoft disables it by default on existing tenants from late January 2027 ([details and exemptions](/en/blog/exchange-online-smtp-auth-basic-authentication-end-2026/)), ahead of a final removal whose date has not yet been announced.
 - In Google Workspace, access for "less secure apps" has been removed since 14 March 2025: applications must use OAuth, or an app password on accounts that have 2-Step Verification.
 - List the devices that send mail (scanners, applications): they often use these protocols and will have to move to a modern method (SMTP relay authenticated by IP address, dedicated connector, OAuth).
 

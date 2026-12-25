@@ -3,7 +3,7 @@ title: 'Fin de Windows 10 : préparer le passage à Windows 11'
 seoTitle: 'Fin de Windows 10 : ESU, date et passage à Windows 11'
 description: 'Prérequis matériels, inventaire du parc, mises à jour de sécurité étendues (ESU), cycle de vie de Windows 11 et plan de migration pour une PME.'
 date: 2026-10-03
-updated: 2026-10-28
+updated: 2026-12-25
 category: poste-de-travail
 tags: ['Windows 11', 'Windows 10']
 ---
@@ -74,7 +74,7 @@ Windows 11 aussi a une fin de support, **par version**. Chaque mise à jour annu
 
 Deux dates à retenir pour les éditions Famille et Pro :
 
-- **Windows 11 24H2** : fin de support le **13 octobre 2026**.
+- **Windows 11 24H2** : support **terminé depuis le 13 octobre 2026**.
 - **Windows 11 25H2** : fin de support le **12 octobre 2027**.
 
 Les éditions Entreprise et Éducation bénéficient de 12 mois supplémentaires. Vérifiez les dates exactes de votre version sur la page « cycle de vie » de Microsoft, et mettez en place des anneaux de mise à jour (un petit groupe d'abord, puis le reste du parc).

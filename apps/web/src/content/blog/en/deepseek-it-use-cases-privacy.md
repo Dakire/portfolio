@@ -58,7 +58,7 @@ I could not read an official price list for the app; the API documentation publi
 
 ## Sources
 
-- [DeepSeek API release notes (official page)](https://api-docs.deepseek.com/news/news), read on 6 November 2026
+- [DeepSeek API release notes (official page)](https://api-docs.deepseek.com/updates), read on 6 November 2026 (address updated on 25 December)
 - [Journal du Geek, 30 January 2025: DeepSeek banned in Europe](https://www.journaldugeek.com/2025/01/30/tout-juste-lance-deepseek-est-deja-interdit-en-europe/) (French)
 - [IT-Connect: Germany asks Google and Apple to remove the app](https://www.it-connect.fr/ia-allemagne-demande-google-et-apple-supprimer-applications-deepseek/) (French)
 - [CNIL: artificial intelligence](https://www.cnil.fr/fr/intelligence-artificielle) (French)
