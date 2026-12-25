@@ -15,17 +15,17 @@
     "test:live": "vitest run --config vitest.live.config.js"
   },
   "dependencies": {
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^6.3.1",
-    "marked": "^18.4.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "marked": "^18.4.4",
     "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.5",
