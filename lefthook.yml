@@ -4,7 +4,9 @@ pre-commit:
   commands:
     format:
       glob: '*.{js,mjs,ts,tsx,json,md,yml,yaml,css,astro}'
-      exclude: '^legacy/|pnpm-lock.yaml'
+      exclude:
+        - 'legacy/**'
+        - 'pnpm-lock.yaml'
       run: pnpm exec prettier --check {staged_files}
     legacy-lint:
       glob: 'legacy/**/*.{js,jsx}'
