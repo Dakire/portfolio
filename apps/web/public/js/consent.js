@@ -7,25 +7,35 @@
   const MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
   const COOKIE_LIFETIME_S = 395 * 24 * 60 * 60; // 13 mois, durée maximale recommandée par la CNIL
 
-  const en = document.documentElement.lang === 'en';
+  const pageLang = document.documentElement.lang;
   const base = document.documentElement.dataset.base ?? ''; // « /preprod » en préproduction
-  const text = en
-    ? {
-        label: 'Cookie settings',
-        body: 'This site uses Google Analytics to measure its audience. Analytics cookies are only set with your consent.',
-        more: 'More about cookies',
-        legal: `${base}/en/privacy/#cookies`,
-        accept: 'Accept',
-        refuse: 'Refuse',
-      }
-    : {
-        label: 'Gestion des cookies',
-        body: "Ce site utilise Google Analytics pour mesurer son audience. Les cookies de mesure ne sont déposés qu'avec votre accord.",
-        more: 'En savoir plus sur les cookies',
-        legal: `${base}/confidentialite/#cookies`,
-        accept: 'Accepter',
-        refuse: 'Refuser',
-      };
+  const texts = {
+    en: {
+      label: 'Cookie settings',
+      body: 'This site uses Google Analytics to measure its audience. Analytics cookies are only set with your consent.',
+      more: 'More about cookies',
+      legal: `${base}/en/privacy/#cookies`,
+      accept: 'Accept',
+      refuse: 'Refuse',
+    },
+    de: {
+      label: 'Cookie-Einstellungen',
+      body: 'Diese Website nutzt Google Analytics zur Reichweitenmessung. Analyse-Cookies werden nur mit Ihrer Einwilligung gesetzt.',
+      more: 'Mehr über Cookies (auf Englisch)',
+      legal: `${base}/en/privacy/#cookies`,
+      accept: 'Akzeptieren',
+      refuse: 'Ablehnen',
+    },
+    fr: {
+      label: 'Gestion des cookies',
+      body: "Ce site utilise Google Analytics pour mesurer son audience. Les cookies de mesure ne sont déposés qu'avec votre accord.",
+      more: 'En savoir plus sur les cookies',
+      legal: `${base}/confidentialite/#cookies`,
+      accept: 'Accepter',
+      refuse: 'Refuser',
+    },
+  };
+  const text = texts[pageLang] ?? texts.fr;
 
   const read = () => {
     try {

@@ -131,3 +131,11 @@ Constat : **beaucoup d'impressions, presque aucun clic**, avec des positions moy
 | Fin de Windows 10      | 3     | 3 488       | 11,6 / 9,4            | rien pour l'instant : première page, mais presque aucun clic                       |
 | SPF, DKIM, DMARC       | 0     | 1 901       | 18,8 / 23,4           | rien pour l'instant : requêtes très générales                                      |
 | Rapport SEO            | 1     | 6 356       | 36,1 / 67,1           | ne plus y investir : concurrence très forte                                        |
+
+### Essai en allemand : découpeur ICS
+
+Page `/de/tools/ics-datei-aufteilen/` (fin décembre 2026), seule page du site dans cette langue. Point de départ sur trois mois : Allemagne 15 clics, 631 impressions, position 11,75 ; Autriche 1 clic, 66 impressions ; Suisse 3 clics, 819 impressions (toutes langues).
+
+- **Bilan en mars 2027** : clics et impressions de cette page dans la Search Console, et clics d'Allemagne et d'Autriche sur `/en/tools/ics-splitter/` (pour ne pas compter un simple transfert comme un gain).
+- **À faire à la main** : relecture par une personne germanophone ; demander l'indexation de la page dans la Search Console.
+- Aucune autre traduction avant ce bilan.

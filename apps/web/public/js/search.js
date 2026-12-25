@@ -26,8 +26,16 @@
   const loadEngine = () =>
     (engine ??= import(dialog.dataset.pagefind)
       .then(async (pf) => {
-        await pf.options({ baseUrl: dialog.dataset.pagefindBase });
-        await pf.init();
+        // Pagefind choisit son index d'après <html lang> : sur une page en allemand, sans index, il prendrait celui du français.
+        const root = document.documentElement;
+        const pageLang = root.lang;
+        root.lang = lang;
+        try {
+          await pf.options({ baseUrl: dialog.dataset.pagefindBase });
+          await pf.init();
+        } finally {
+          if (root.lang === lang) root.lang = pageLang;
+        }
         return pf;
       })
       .catch(() => {

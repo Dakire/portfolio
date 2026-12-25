@@ -1,4 +1,4 @@
-// Textes du découpeur de fichier ICS (FR/EN).
+// Textes du découpeur de fichier ICS (FR/EN, et une page en allemand).
 export const ICS_SPLIT = {
   fr: {
     ui: {
@@ -230,6 +230,128 @@ export const ICS_SPLIT = {
         ],
       },
       related: 'See also',
+      relatedLinks: ['split-large-ics-file-google-calendar'],
+    },
+  },
+  // Allemand : cette page seulement (essai de décembre 2026, voir docs/seo-plan.md) ; le reste du site est en français et en anglais.
+  de: {
+    ui: {
+      meta: {
+        title: 'ICS-Datei aufteilen: Google- und Outlook-Kalender splitten | Guillaume Richard',
+        description:
+          'Große .ics-Datei online in mehrere Dateien aufteilen: nach Anzahl der Termine, Größe, Jahr oder Monat. Terminserien bleiben vollständig. Kostenlos.',
+        appDescription:
+          'Kostenloses Tool, das eine iCalendar-Datei (.ics) in mehrere Dateien aufteilt, ohne Daten hochzuladen.',
+      },
+      name: 'ICS-Datei aufteilen',
+      card: 'Einen großen .ics-Kalender nach Anzahl der Termine, Größe, Jahr oder Monat aufteilen.',
+      keywords: 'ics ical icalendar kalender aufteilen teilen splitten datei google outlook import',
+      h1: 'ICS-Datei online aufteilen',
+      intro:
+        'Ihr Kalenderexport ist zu groß für den Import? Legen Sie Ihre .ics-Datei hier ab: Sie wird in mehrere importfertige Dateien aufgeteilt. Terminserien und ihre Ausnahmen werden nie getrennt, und jede Datei enthält nur die Zeitzonen, die sie braucht.',
+      form: {
+        drop: '.ics-Datei hier ablegen oder',
+        choose: 'Datei auswählen',
+        hint: 'iCalendar-Export aus Google Kalender, Outlook, Apple Kalender, Thunderbird … Die Datei bleibt auf Ihrem Computer.',
+        change: 'Andere Datei wählen',
+        mode: 'Aufteilen',
+        modes: {
+          count: ['Nach Anzahl der Termine', 'Eine Höchstzahl von Terminen pro Datei.'],
+          size: ['Nach Größe', 'Eine maximale Größe pro Datei (hilfreich bei Importgrenzen).'],
+          year: ['Nach Jahr', 'Eine Datei pro Jahr, nach Beginn der Termine.'],
+          month: ['Nach Monat', 'Eine Datei pro Monat, nach Beginn der Termine.'],
+          single: [
+            'Ein Termin pro Datei',
+            'Jeder Termin (oder jede Serie) in einer eigenen Datei.',
+          ],
+          calendar: ['Nach Kalender', 'Wenn die Datei mehrere Kalender hintereinander enthält.'],
+        },
+        count: 'Termine pro Datei',
+        size: 'Maximale Größe (KB)',
+      },
+      loaded: {
+        events: 'Termine',
+        series: 'Terminserien',
+        timezones: 'Zeitzonen',
+        calendars: 'Kalender',
+        period: 'Zeitraum',
+        uids: 'eindeutige Kennungen',
+      },
+      result: {
+        running: 'Datei wird gelesen und aufgeteilt …',
+        title: 'Erzeugte Dateien',
+        file: 'Datei',
+        eventsCol: 'Termine',
+        size: 'Größe',
+        download: 'Herunterladen',
+        downloadAll: 'Alle herunterladen (ZIP)',
+        total: (n: number, files: number) =>
+          `${n} Termin${n === 1 ? '' : 'e'} auf ${files} Datei${files === 1 ? '' : 'en'} verteilt`,
+        announce: (files: number) => `${files} Datei${files === 1 ? '' : 'en'} erzeugt`,
+        check: 'Geprüft: kein Termin verloren oder doppelt.',
+        kb: 'KB',
+      },
+      warnings: {
+        undated: (n: number) =>
+          `${n} Termin${n === 1 ? '' : 'e'} ohne Startdatum, zusammengefasst in „sans-date“.`,
+        oversize: (name: string) =>
+          `„${name}“ überschreitet allein die maximale Größe und erhält eine eigene Datei.`,
+        multipleCalendars: (n: number) =>
+          `Die Datei enthält ${n} Kalender; dieser Modus führt sie zusammen (mit „Nach Kalender“ bleiben sie getrennt).`,
+        empty: 'In dieser Datei wurde kein Termin gefunden.',
+        encoding:
+          'Unlesbare Zeichen gefunden: Die Datei ist möglicherweise nicht in UTF-8 kodiert.',
+        issues: (n: number) =>
+          `${n} ${n === 1 ? 'Auffälligkeit' : 'Auffälligkeiten'} in der Datei toleriert (unlesbare Zeilen oder nicht geschlossene Komponenten).`,
+      },
+      errors: {
+        failed:
+          'Die Berechnung wurde nicht abgeschlossen. Laden Sie die Seite neu oder versuchen Sie es mit einer kleineren Datei.',
+        tooBig:
+          'Diese Datei ist größer als 50 MB: Teilen Sie sie zuerst mit einem anderen Tool auf.',
+        notIcs:
+          'Diese Datei sieht nicht wie eine iCalendar-Datei aus (BEGIN:VCALENDAR nicht gefunden).',
+        read: 'Diese Datei konnte nicht gelesen werden.',
+      },
+      privacy: 'Ihre Datei bleibt auf Ihrem Computer: Sie wird nicht hochgeladen.',
+      seo: {
+        whatTitle: 'Was das Tool macht',
+        what: [
+          [
+            'Sechs Arten der Aufteilung',
+            'Nach Anzahl der Termine, maximaler Größe, Jahr, Monat, Kalender oder mit einem Termin pro Datei.',
+          ],
+          [
+            'Terminserien bleiben vollständig',
+            'Ein wiederkehrender Termin und seine Ausnahmen (geänderte oder abgesagte Termine) bleiben immer in derselben Datei.',
+          ],
+          [
+            'Zeitzonen bleiben erhalten',
+            'Jede Datei enthält genau die Zeitzonendefinitionen (VTIMEZONE), die ihre Termine brauchen.',
+          ],
+          [
+            'Inhalt unverändert',
+            'Die Termine werden Zeile für Zeile übernommen: Teilnehmer, Erinnerungen, Anhänge und herstellerspezifische Felder bleiben erhalten.',
+          ],
+        ],
+        howTitle: 'So funktioniert es',
+        how: 'Legen Sie die Datei ab und wählen Sie die Art der Aufteilung: Die Vorschau der erzeugten Dateien wird sofort aktualisiert. Laden Sie die Dateien einzeln oder zusammen als ZIP-Archiv herunter und importieren Sie sie in Ihren neuen Kalender.',
+        faq: [
+          [
+            'Warum sollte man eine .ics-Datei aufteilen?',
+            'Einige Dienste begrenzen beim Import die Dateigröße oder die Anzahl der Termine (Google Kalender, Outlook, mobile Apps). Mit mehreren kleineren Dateien lässt sich auch ein umfangreicher Kalender importieren.',
+          ],
+          [
+            'Können Terminserien dabei beschädigt werden?',
+            'Nein: Termine mit derselben Kennung (UID), also eine Serie und ihre Ausnahmen, landen immer in derselben Datei.',
+          ],
+          [
+            'Werden meine Kalenderdaten hochgeladen?',
+            'Nein. Die Datei wird im Browser auf Ihrem Computer gelesen und aufgeteilt.',
+          ],
+        ],
+      },
+      related: 'Siehe auch (auf Englisch)',
       relatedLinks: ['split-large-ics-file-google-calendar'],
     },
   },

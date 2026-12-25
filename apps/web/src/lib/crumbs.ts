@@ -11,7 +11,7 @@ export interface Trail {
 export function crumbs(lang: Lang, trail: Trail[], current: Trail) {
   const all = [{ label: UI[lang].crumbHome, path: ROUTES[lang].home }, ...trail, current];
   return {
-    label: UI[lang].breadcrumb,
+    label: UI[lang].breadcrumb as string,
     items: all.map((c, i) => ({ label: c.label, href: i < all.length - 1 ? c.path : undefined })),
     ld: breadcrumbLd(all.map((c) => ({ name: c.label, path: c.path }))),
   };

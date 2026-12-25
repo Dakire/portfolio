@@ -7,14 +7,17 @@ import { UI, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
+  /** Attribut `lang` à poser quand la page est dans une autre langue. */
+  markLang?: Lang | undefined;
 }
-const { lang } = Astro.props;
+const { lang, markLang } = Astro.props;
 const ui = UI[lang];
 ---
 
 <dialog
   id="search"
   class="search"
+  lang={markLang}
   aria-labelledby="search-title"
   data-index={withBase('/search-index.json')}
   data-pagefind={withBase('/pagefind/pagefind.js')}

@@ -51,6 +51,7 @@ const PAGES = [
   '/en/tools/dns/',
   '/en/tools/dns-propagation/',
   '/en/tools/ics-splitter/',
+  '/de/tools/ics-datei-aufteilen/',
   '/en/tools/ics-compare/',
   '/en/tools/email-headers/',
   '/en/tools/subnet-calculator/',

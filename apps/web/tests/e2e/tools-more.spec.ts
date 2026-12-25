@@ -93,6 +93,29 @@ test.describe('outils ICS', () => {
     ).toBeVisible();
   });
 
+  test('page en allemand : découpe, bandeau et recherche dans la bonne langue', async ({
+    page,
+  }) => {
+    await page.goto('/de/tools/ics-datei-aufteilen/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await page.getByRole('button', { name: 'Ablehnen' }).click();
+    await expect(page.locator('astro-island:not([ssr])').first()).toBeAttached();
+    await upload(
+      page,
+      '#ics-file',
+      'kalender.ics',
+      calendar(event('A', 'Termin A', '20250101'), event('B', 'Termin B', '20250102')),
+    );
+    await page.locator('#split-count').fill('1');
+    await expect(page.getByText('2 Termine auf 2 Dateien verteilt')).toBeVisible();
+
+    // Menu en anglais : la recherche répond dans cette langue, et la page reste déclarée en allemand
+    await page.locator('[data-search-open]').click();
+    await page.locator('#search-input').fill('splitter');
+    await expect(page.locator('#search-results a[href*="/en/tools/ics-splitter/"]')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  });
+
   test('compare deux calendriers (source moins destination)', async ({ page }) => {
     await ready(page, '/outils/ics-comparer/');
     await upload(

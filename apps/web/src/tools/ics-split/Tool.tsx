@@ -28,9 +28,9 @@ const dayOf = (ms: number): IcsDate => ({
 });
 
 /** Découpeur de fichier ICS : tout se passe dans le navigateur ; aucun octet n'est envoyé. */
-export default function IcsSplit({ lang }: { lang: Lang }) {
+export default function IcsSplit({ lang }: { lang: Lang | 'de' }) {
   const ui = ICS_SPLIT[lang].ui;
-  const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
+  const locale = { fr: 'fr-FR', en: 'en-GB', de: 'de-DE' }[lang];
   const errors: Record<string, string> = ui.errors;
   const [slot, setSlot] = useState(NO_FILE);
   const [mode, setMode] = useState<SplitMode>('count');

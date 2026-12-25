@@ -196,6 +196,8 @@ export const UI = {
 export interface Alternates {
   fr: string;
   en: string;
+  /** Quelques pages seulement (voir GERMAN dans tools/registry.ts). */
+  de?: string;
 }
 
 export const routeAlternates = (key: RouteKey): Alternates => ({

@@ -10,7 +10,7 @@ import { frSpaces } from '../lib/typo';
 import TitleText from '../components/TitleText.astro';
 import { breadcrumbLd } from '../lib/seo';
 import { HUB } from '../tools/hub';
-import { findTool, toolPath, toolUi, type ToolId } from '../tools/registry';
+import { findTool, germanPage, toolPath, toolUi, type ToolId } from '../tools/registry';
 import EncoderDecoder from '../tools/encoder/Tool';
 import DnsChecker from '../tools/dns/Tool';
 import Beautifier from '../tools/beautifier/Tool';
@@ -36,11 +36,15 @@ import TlsTool from '../tools/tls/Tool';
 interface Props {
   lang: Lang;
   toolId: ToolId;
+  /** Page en allemand (outils de GERMAN, tools/registry.ts) ; `lang` reste la langue du menu et du pied de page. */
+  german?: boolean;
 }
-const { lang, toolId } = Astro.props;
+const { lang, toolId, german = false } = Astro.props;
 const tool = findTool(toolId);
 if (!tool) throw new Error(`Outil inconnu : ${toolId}`);
-const ui = toolUi(tool, lang);
+const de = germanPage(toolId);
+if (german && !de) throw new Error(`Pas de textes en allemand : ${toolId}`);
+const ui = german && de ? de.ui : toolUi(tool, lang);
 // Encadré « Confidentialité » : seulement là où la question se pose vraiment (données personnelles, secrets, fichiers, requêtes
 // envoyées par le serveur). Ailleurs, une phrase sur chaque page serait du bruit ; la politique de confidentialité détaille tout.
 const PRIVACY_NOTE = [
@@ -57,8 +61,21 @@ const PRIVACY_NOTE = [
 ];
 const privacy = PRIVACY_NOTE.includes(tool.id) ? (ui.seo.privacy ?? ui.privacy) : undefined;
 const hub = HUB[lang];
-const path = toolPath(tool, lang);
-const alternates: Alternates = { fr: toolPath(tool, 'fr'), en: toolPath(tool, 'en') };
+const path = german && de ? de.path : toolPath(tool, lang);
+const home = german ? 'Startseite' : hub.breadcrumb.home;
+const alternates: Alternates = {
+  fr: toolPath(tool, 'fr'),
+  en: toolPath(tool, 'en'),
+  ...(de && { de: de.path }),
+};
+const trail = crumbs(lang, [{ label: hub.breadcrumb.tools, path: ROUTES[lang].tools }], {
+  label: ui.name,
+  path,
+});
+if (german) {
+  trail.label = 'Navigationspfad';
+  trail.items[0]!.label = home;
+}
 const posts = await getPosts(lang);
 const related = (ui.relatedLinks ?? []).flatMap((slug) => posts.filter((p) => p.slug === slug));
 
@@ -74,13 +91,13 @@ const ld = {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript',
-      inLanguage: lang === 'fr' ? 'fr-FR' : 'en',
+      inLanguage: german ? 'de' : lang === 'fr' ? 'fr-FR' : 'en',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       author,
     },
     breadcrumbLd([
-      { name: hub.breadcrumb.home, path: ROUTES[lang].home },
+      { name: home, path: ROUTES[lang].home },
       { name: hub.breadcrumb.tools, path: ROUTES[lang].tools },
       { name: ui.name, path },
     ]),
@@ -98,21 +115,35 @@ const ld = {
 
 <Base
   lang={lang}
+  contentLang={german ? 'de' : undefined}
   title={ui.meta.title}
   description={ui.meta.description}
   path={path}
   alternates={alternates}
   ld={ld}
 >
-  <PageHero
-    path={`~/tools/${tool.slug[lang]}`}
-    title={ui.h1}
-    lead={ui.intro}
-    crumbs={crumbs(lang, [{ label: hub.breadcrumb.tools, path: ROUTES[lang].tools }], {
-      label: ui.name,
-      path,
-    })}
-  />
+  <PageHero path={`~/tools/${tool.slug[lang]}`} title={ui.h1} lead={ui.intro} crumbs={trail}>
+    {german && (
+      <p>
+        Diese Seite gibt es auch auf{' '}
+        <a href={alternates.en} hreflang="en">
+          Englisch
+        </a>{' '}
+        und{' '}
+        <a href={alternates.fr} hreflang="fr">
+          Französisch
+        </a>
+        . Das Menü ist auf Englisch.
+      </p>
+    )}
+    {!german && de && (
+      <p>
+        <a href={de.path} hreflang="de" lang="de">
+          Diese Seite auf Deutsch
+        </a>
+      </p>
+    )}
+  </PageHero>
   <div class="container tool-page">
     <div id="outil">
       {toolId === 'encoder' && <EncoderDecoder client:load lang={lang} />}
@@ -121,7 +152,7 @@ const ld = {
         <EmailHeaders client:load lang={lang} dnsPath={toolPath(findTool('dns')!, lang)} />
       )}
       {toolId === 'ics-compare' && <IcsCompare client:load lang={lang} />}
-      {toolId === 'ics-split' && <IcsSplit client:load lang={lang} />}
+      {toolId === 'ics-split' && <IcsSplit client:load lang={german ? 'de' : lang} />}
       {toolId === 'propagation' && <PropagationChecker client:load lang={lang} />}
       {toolId === 'subnet' && <SubnetCalculator client:load lang={lang} />}
       {toolId === 'json' && <JsonFormatter client:load lang={lang} />}
@@ -213,7 +244,7 @@ const ld = {
 
     {privacy && (
       <section aria-labelledby="privacy-title" class="tool-section tool-block">
-        <h2 id="privacy-title">{hub.privacyTitle}</h2>
+        <h2 id="privacy-title">{german ? 'Datenschutz' : hub.privacyTitle}</h2>
         <p>{frSpaces(privacy)}</p>
       </section>
     )}
@@ -224,7 +255,11 @@ const ld = {
         <ul>
           {related.map((p) => (
             <li>
-              <a href={postPath(lang, p.slug)}>
+              <a
+                href={postPath(lang, p.slug)}
+                hreflang={german ? lang : undefined}
+                lang={german ? lang : undefined}
+              >
                 <TitleText text={p.data.title} />
               </a>
             </li>

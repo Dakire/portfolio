@@ -20,7 +20,7 @@ import { TEXT_DIFF } from './text-diff/text';
 import { QR_TOOL } from './qr/text';
 import { REGEX_TOOL } from './regex/text';
 import { SUBNET } from './subnet/text';
-import type { ToolIcon, ToolTexts } from './types';
+import type { ToolPageUi, ToolIcon, ToolTexts } from './types';
 import { SEO_TOOL } from './seo/text';
 import { SITEMAP_TOOL } from './sitemap/text';
 import { TLS_TOOL } from './tls/text';
@@ -157,5 +157,11 @@ export type ToolId = (typeof TOOLS)[number]['id'];
 
 export const toolPath = (tool: ToolDef, lang: Lang): string =>
   `${TOOLS_BASE[lang]}${tool.slug[lang]}/`;
+/** Outils qui ont aussi une page en allemand, hors du menu et sans hub : le reste du site n'existe qu'en français et en anglais. */
+export const GERMAN = {
+  'ics-split': { path: withBase('/de/tools/ics-datei-aufteilen/'), ui: ICS_SPLIT.de.ui },
+} as const;
+export const germanPage = (id: string): { path: string; ui: ToolPageUi } | undefined =>
+  (GERMAN as Record<string, { path: string; ui: ToolPageUi }>)[id];
 export const toolUi = (tool: ToolDef, lang: Lang) => tool.text[lang].ui;
 export const findTool = (id: string): ToolDef | undefined => TOOLS.find((t) => t.id === id);

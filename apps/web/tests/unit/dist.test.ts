@@ -73,7 +73,7 @@ describe('site construit', () => {
 
   describe.each(pages)('$url', ({ url, html }) => {
     it('a une langue, un titre, une description et une URL canonique absolue', () => {
-      expect(html).toMatch(/<html lang="(fr|en)"/);
+      expect(html).toMatch(/<html lang="(fr|en|de)"/);
       expect(attr(html, /<title>([^<]+)<\/title>/)).toHaveLength(1);
       expect(attr(html, /<meta name="description" content="([^"]{40,320})"/)).toHaveLength(1);
       expect(attr(html, /<link rel="canonical" href="([^"]+)"/)[0]).toMatch(

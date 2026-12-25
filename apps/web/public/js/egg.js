@@ -4,7 +4,7 @@
 // Ignoré dans les champs de saisie ; jamais de mouvement ; le message est annoncé aux lecteurs d'écran (role="status").
 (() => {
   const root = document.documentElement;
-  const en = root.lang === 'en';
+  const en = root.lang !== 'fr';
   const KONAMI = [
     'ArrowUp',
     'ArrowUp',

@@ -11,8 +11,10 @@ import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   lang: Lang;
+  /** Attribut `lang` à poser quand la page est dans une autre langue. */
+  markLang?: Lang | undefined;
 }
-const { lang } = Astro.props;
+const { lang, markLang } = Astro.props;
 const ui = UI[lang];
 const text = SITE_TEXT[lang].footer;
 const prefix = lang === 'fr' ? 'Pied de page' : 'Footer';
@@ -24,7 +26,7 @@ const profile = (['about', 'career', 'skills', 'projects'] as const).map((key) =
 const resources = resourceLinks(lang).filter((link) => link.key !== 'resources');
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" lang={markLang}>
   <div class="container">
     <p class="to-top-slot">
       <a href="#contenu" class="to-top" data-to-top>

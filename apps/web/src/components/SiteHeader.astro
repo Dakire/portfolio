@@ -12,8 +12,10 @@ interface Props {
   path: string;
   /** Page équivalente dans l'autre langue ; absent : renvoie vers l'accueil de l'autre langue. */
   otherHref?: string;
+  /** Attribut `lang` à poser quand la page est dans une autre langue. */
+  markLang?: Lang | undefined;
 }
-const { lang, path, otherHref } = Astro.props;
+const { lang, path, otherHref, markLang } = Astro.props;
 const ui = UI[lang];
 const other = lang === 'fr' ? 'en' : 'fr';
 type NavKey = keyof (typeof ui)['nav'];
@@ -55,7 +57,7 @@ const toolColumns = [
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" lang={markLang}>
   <div class="container site-header-inner">
     <a href={ROUTES[lang].home} class="site-name">
       <span>Guillaume Richard</span> <small>{ui.tagline}</small>

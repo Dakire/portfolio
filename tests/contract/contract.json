@@ -170,6 +170,11 @@
       "type": "text/html"
     },
     {
+      "path": "/de/tools/ics-datei-aufteilen/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/ics-comparer/",
       "type": "text/html"
     },

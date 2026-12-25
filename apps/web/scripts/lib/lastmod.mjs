@@ -38,6 +38,7 @@ function toolDates(dates) {
     if (!date) continue;
     dates.set(`/outils/${fr}/`, date);
     dates.set(`/en/tools/${en}/`, date);
+    if (id === 'ics-split') dates.set('/de/tools/ics-datei-aufteilen/', date);
     all.push(date);
   }
   const hub = newest(all);
