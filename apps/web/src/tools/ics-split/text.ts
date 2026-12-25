@@ -136,7 +136,7 @@ export const ICS_SPLIT = {
       name: 'ICS file splitter',
       card: 'Split a large .ics calendar by number of events, size, year or month.',
       keywords: 'ics ical icalendar calendar split divide file google outlook import',
-      h1: 'Split an ICS file',
+      h1: 'ICS Splitter: split an ICS file online',
       intro:
         'A calendar export too big to import? Drop your .ics file: it is split into several files ready to import. Recurring series and their exceptions are never separated, and each file keeps only the time zones it needs.',
       form: {
