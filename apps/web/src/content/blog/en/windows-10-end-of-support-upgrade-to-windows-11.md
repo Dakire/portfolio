@@ -1,7 +1,7 @@
 ---
-title: 'Windows 10 End of Support: Planning the Move to Windows 11'
-seoTitle: 'Windows 10 End of Support: ESU and Moving to Windows 11'
-description: 'Hardware requirements, fleet inventory, Extended Security Updates (ESU), Windows 11 lifecycle and a migration plan for a small business.'
+title: 'Windows 10 Support Has Ended: What to Do, and How Long Windows 11 Lasts'
+seoTitle: 'Windows 10 Support Has Ended: Upgrade to Windows 11 or ESU'
+description: 'Support ended on 14 October 2025. Your options: upgrade to Windows 11, ESU until October 2027, or a new PC. Plus the end date of each Windows 11 version.'
 date: 2026-10-03
 updated: 2026-12-25
 translationOf: 'fin-support-windows-10-passer-a-windows-11'
@@ -9,9 +9,38 @@ category: poste-de-travail
 tags: ['Windows 11', 'Windows 10']
 ---
 
-**Windows 10 (version 22H2) support ended on 14 October 2025**: Microsoft no longer publishes free security fixes for this version. A computer that stays on it keeps working, but it is no longer patched, which creates a security problem, a compliance problem (insurance, cyber-insurance, audits) and, over time, a software compatibility problem. Here is how to approach the transition in a small organization.
+**Windows 10 (version 22H2) support ended on 14 October 2025**: Microsoft no longer publishes free security fixes for this version. A computer that stays on it keeps working, but it is no longer patched, which creates a security problem, a compliance problem (insurance, cyber-insurance, audits) and, over time, a software compatibility problem.
 
-## 1. Windows 11 requirements
+## In short: what to do now
+
+| Your situation                                      | What to do                                             |
+| --------------------------------------------------- | ------------------------------------------------------ |
+| The PC is compatible                                | Upgrade to Windows 11, aiming for version 26H2 or 25H2 |
+| The PC is compatible, but TPM or Secure Boot is off | Turn the setting on in the BIOS, then upgrade          |
+| A personal PC is not compatible                     | Enroll in ESU: security fixes until 12 October 2027    |
+| A business PC is not compatible                     | Replace it, or buy ESU while you do (3 years at most)  |
+
+ESU (Extended Security Updates) buys time; it does not replace the migration.
+
+## 1. How long will Windows 11 be supported?
+
+**Microsoft gives no end date for Windows 11 as a whole: each yearly version has its own.** The rule is 24 months of updates for Home and Pro editions, and 36 months for Enterprise and Education.
+
+| Version                     | Build | End of support, Home and Pro | End of support, Enterprise and Education |
+| --------------------------- | ----- | ---------------------------- | ---------------------------------------- |
+| **26H2**                    | 26300 | 10 October 2028              | 9 October 2029                           |
+| **26H1** (new devices only) | 28000 | 14 March 2028                | 13 March 2029                            |
+| **25H2**                    | 26200 | 12 October 2027              | 10 October 2028                          |
+| **24H2**                    | 26100 | ended 13 October 2026        | 12 October 2027                          |
+| **23H2**                    | 22631 | ended 11 November 2025       | ended 10 November 2026                   |
+
+To see which version a computer runs: `Windows + R`, then `winver`. A compatible computer gets the next versions through Windows Update: as long as it is kept up to date, its support continues. Version 26H1 is reserved for hardware released in early 2026: it is not offered as an upgrade to computers on 24H2 or 25H2.
+
+Staying on an old version therefore exposes you to the same problem as Windows 10. In a fleet, set up update rings: a small group first, then the rest.
+
+The rest of this guide explains how to run the transition in a small organization.
+
+## 2. Windows 11 requirements
 
 Windows 11 requires newer hardware than Windows 10:
 
@@ -22,7 +51,7 @@ Windows 11 requires newer hardware than Windows 10:
 
 The two points that block most often: a **processor that is too old**, and **TPM or Secure Boot disabled** in the BIOS (in which case it is simply a setting).
 
-## 2. Inventory the fleet
+## 3. Inventory the fleet
 
 You can't plan without knowing what you have. For each computer, record: model, age, processor, RAM, storage, Windows version and edition, and user. Device management or inventory tools (Intune, an inventory tool) do this automatically. Otherwise, a PowerShell script is enough for a small fleet:
 
@@ -35,13 +64,13 @@ Get-CimInstance Win32_ComputerSystem | Select-Object Model, TotalPhysicalMemory
 
 Microsoft's **PC Health Check** app also gives a compatibility verdict computer by computer.
 
-## 3. Sort computers into three categories
+## 4. Sort computers into three categories
 
 1. **Compatible and up to date**: in-place upgrade possible.
 2. **Compatible after adjustment**: TPM or Secure Boot to enable in the BIOS, firmware update.
 3. **Not compatible**: replacement to budget for, in priority order (most exposed, oldest, most critical machines).
 
-## 4. If a computer can't migrate right away
+## 5. If a computer can't migrate right away
 
 Microsoft offers **Extended Security Updates (ESU)** for Windows 10 version 22H2. They contain only critical and important security fixes, with no new features and no general support.
 
@@ -52,7 +81,7 @@ Amounts and conditions may change: check **Microsoft's official page** before de
 
 For a computer that absolutely must stay on Windows 10 (line-of-business software or specific hardware), isolate it: no direct Internet access if possible, network segmentation, limited user rights, regular backups.
 
-## 5. Test your applications
+## 6. Test your applications
 
 Before the general rollout, validate with a representative **pilot group** (one machine per department or type of use):
 
@@ -62,23 +91,12 @@ Before the general rollout, validate with a representative **pilot group** (one 
 
 The vast majority of applications that work on Windows 10 work on Windows 11. Problems mostly come from old drivers and very old applications.
 
-## 6. Deploy
+## 7. Deploy
 
 - **In-place upgrade** for compatible computers: data and applications are kept. Make **backups** first.
 - **Clean install** for new machines or those to be reset. A modern deployment tool (Autopilot with Intune, for example) lets you prepare a computer without manual intervention. Microsoft Deployment Toolkit (MDT), long used, was officially retired by Microsoft in January 2026 (no more updates, security fixes or support): if you still use it, plan to move away from it.
 - Roll out **in waves**: pilot first, then one department at a time, with a dedicated support slot.
 - Plan the **communication**: what changes in the interface (Start menu, taskbar, settings) and who to contact.
-
-## 7. Understand the lifecycle of Windows 11 itself
-
-Windows 11 also reaches end of support, **per version**. Each annual update is supported for a limited time: as a rule **24 months for Home and Pro editions, 36 months for Enterprise and Education**. Staying on an old version therefore ends up exposing you to the same problem as Windows 10.
-
-Two dates to remember for Home and Pro editions:
-
-- **Windows 11 24H2**: support **ended on 13 October 2026**.
-- **Windows 11 25H2**: end of support on **12 October 2027**.
-
-Enterprise and Education editions get 12 extra months. Check the exact dates for your version on Microsoft's lifecycle page, and set up update rings (a small group first, then the rest of the fleet).
 
 ## Typical plan for a small business
 
@@ -95,6 +113,9 @@ The sooner the better: a planned migration almost always costs less than an emer
 
 - [Microsoft: Windows 10 Home and Pro lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) (end of support on 14 October 2025)
 - [Microsoft: Windows 11 Home and Pro lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro)
+- [Microsoft: Windows 11 Enterprise and Education lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education)
+- [Microsoft: Windows 11 versions and builds](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information)
+- [Microsoft: ESU program for organizations](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates)
 - [Microsoft: Windows 11 specifications and system requirements](https://www.microsoft.com/en-us/windows/windows-11-specifications)
 - [Petri: Microsoft Deployment Toolkit reaches end of support](https://petri.com/microsoft-deployment-toolkit-end-of-support/)
 - [Microsoft: consumer Extended Security Updates (ESU) program for Windows 10](https://www.microsoft.com/windows/extended-security-updates) (coverage until 12 October 2027, Microsoft account required)
