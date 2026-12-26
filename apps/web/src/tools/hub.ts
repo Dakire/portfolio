@@ -86,14 +86,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'calendars',
-    tools: ['ics-split', 'ics-merge', 'ics-compare'],
+    tools: ['ics-split', 'ics-merge', 'ics-repair', 'ics-table', 'csv-ics', 'ics-compare'],
     fr: {
       title: 'Calendriers (ICS)',
-      text: 'Découper un export trop lourd pour être importé, réunir plusieurs calendriers en un seul, vérifier qu’une migration n’a rien perdu.',
+      text: 'Découper un export trop lourd pour être importé, réunir plusieurs calendriers en un seul, réparer un fichier refusé, passer d’Excel à l’agenda et inversement, vérifier qu’une migration n’a rien perdu.',
     },
     en: {
       title: 'Calendars (ICS)',
-      text: 'Split an export too large to import, combine several calendars into one, check that a migration lost nothing.',
+      text: 'Split an export too large to import, combine several calendars into one, repair a refused file, go from Excel to a calendar and back, check that a migration lost nothing.',
     },
   },
   {
@@ -217,6 +217,21 @@ export const TOOL_TASKS = [
     tool: 'ics-merge',
     fr: 'Réunir plusieurs agendas en un seul fichier',
     en: 'Combine several calendars into one file',
+  },
+  {
+    tool: 'ics-repair',
+    fr: 'Comprendre pourquoi un fichier .ics est refusé à l’import',
+    en: 'Understand why an .ics file is refused on import',
+  },
+  {
+    tool: 'ics-table',
+    fr: 'Mettre un agenda dans un tableau Excel',
+    en: 'Turn a calendar into an Excel table',
+  },
+  {
+    tool: 'csv-ics',
+    fr: 'Mettre un planning Excel dans son agenda',
+    en: 'Put an Excel schedule into a calendar',
   },
   {
     tool: 'ics-compare',

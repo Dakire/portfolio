@@ -161,6 +161,82 @@ test.describe('outils ICS', () => {
     ).toBeVisible();
   });
 
+  test('répare un fichier refusé et donne un calendrier valide', async ({ page }) => {
+    await ready(page, '/outils/ics-reparer/');
+    await upload(
+      page,
+      '#ics-repair-file',
+      'casse.ics',
+      'BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Sans date\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:Point\nDTSTART:2025-01-10T09:00:00Z\n',
+    );
+    await expect(page.getByText('toutes sont corrigées dans le nouveau fichier')).toBeVisible();
+    await expect(page.getByText('Événement sans date')).toBeVisible();
+    await expect(page.getByText('Concerne : Sans date')).toBeVisible();
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /^Télécharger/ }).click(),
+    ]);
+    expect(file.suggestedFilename()).toBe('casse-corrige.ics');
+    const path = await file.path();
+    const text = await readFile(path, 'utf-8');
+    expect(text).toContain('DTSTART:20250110T090000Z');
+    expect(text.trimEnd().endsWith('END:VEVENT\r\nEND:VCALENDAR')).toBe(true);
+    // Le fichier corrigé, repassé dans l'outil, est sans erreur
+    await upload(page, '#ics-repair-file', 'corrige.ics', text);
+    await expect(page.getByText('Aucune erreur trouvée')).toBeVisible();
+  });
+
+  test('convertit un calendrier en Excel et en CSV', async ({ page }) => {
+    await ready(page, '/outils/ics-vers-excel-csv/');
+    await page.getByLabel('Afficher les heures dans ce fuseau').selectOption('Europe/Paris');
+    await upload(
+      page,
+      '#ics-table-file',
+      'agenda.ics',
+      calendar(
+        'BEGIN:VEVENT\r\nUID:1\r\nSUMMARY:Réunion; équipe\r\nDTSTART:20250715T070000Z\r\nDTEND:20250715T080000Z\r\nEND:VEVENT',
+      ),
+    );
+    await expect(page.getByRole('cell', { name: '09:00' })).toBeVisible();
+    const get = async (name: RegExp) => {
+      const [file] = await Promise.all([
+        page.waitForEvent('download'),
+        page.getByRole('button', { name }).click(),
+      ]);
+      return { name: file.suggestedFilename(), data: await readFile(await file.path()) };
+    };
+    const csv = await get(/en CSV/);
+    expect(csv.name).toBe('agenda.csv');
+    expect(csv.data.toString()).toMatch(/^\ufeffTitre;Date de début;/);
+    expect(csv.data.toString()).toContain('"Réunion; équipe";2025-07-15;09:00;2025-07-15;10:00');
+    const xlsx = await get(/pour Excel/);
+    expect(xlsx.name).toBe('agenda.xlsx');
+    expect(xlsx.data.subarray(0, 2).toString()).toBe('PK');
+    expect(xlsx.data.toString()).toContain('Réunion; équipe');
+  });
+
+  test('convertit un tableau en calendrier, et fait choisir une colonne inconnue', async ({
+    page,
+  }) => {
+    await ready(page, '/outils/csv-vers-ics/');
+    await page.getByLabel('Fuseau horaire du tableau').selectOption('Europe/Paris');
+    await page
+      .locator('#csv-ics-input')
+      .fill('Quoi\tQuand ça\tHeure\nRéunion\t15/01/2027\t9h30\nRaté\t31/02/2027\t9h\n');
+    await expect(page.getByText('Aucune colonne de date reconnue')).toBeVisible();
+    await page.locator('#csv-ics-col-startDate').selectOption({ label: 'Quand ça' });
+    await page.locator('#csv-ics-col-title').selectOption({ label: 'Quoi' });
+    await expect(page.getByRole('cell', { name: '2027-01-15 09:30' })).toBeVisible();
+    await expect(page.getByText('Ligne 3 : date de début illisible')).toBeVisible();
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /^Télécharger/ }).click(),
+    ]);
+    const text = await readFile(await file.path(), 'utf-8');
+    expect(text).toContain('DTSTART:20270115T083000Z');
+    expect(text).toContain('SUMMARY:Réunion');
+  });
+
   test('compare deux calendriers (source moins destination)', async ({ page }) => {
     await ready(page, '/outils/ics-comparer/');
     await upload(

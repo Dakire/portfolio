@@ -128,6 +128,24 @@ test('fusion ICS : 20 000 événements dont 5 000 doublons', async ({ page }) =>
   expect(await longest(page)).toBeLessThan(1000);
 });
 
+test('ICS vers Excel et réparation : 20 000 événements', async ({ page }) => {
+  await open(page, '/outils/ics-vers-excel-csv/');
+  const path = test.info().outputPath('gros.ics');
+  await writeFile(path, calendar(0, 20_000));
+  await reset(page);
+  await page.locator('#ics-table-file').setInputFiles(path);
+  await expect(page.locator('.tool h2 + p')).toContainText('20000 événements', { timeout: 30_000 });
+  const csv = await downloaded(page, 'Télécharger en CSV');
+  expect(csv.trimEnd().split('\r\n')).toHaveLength(20_001);
+  expect(await longest(page)).toBeLessThan(1000);
+
+  await open(page, '/outils/ics-reparer/');
+  await reset(page);
+  await page.locator('#ics-repair-file').setInputFiles(path);
+  await expect(page.getByText('20000 événements importables')).toBeVisible({ timeout: 30_000 });
+  expect(await longest(page)).toBeLessThan(1000);
+});
+
 test('découpeur ICS : 20 000 événements, modes, fichier seul et archive', async ({ page }) => {
   await open(page, '/outils/ics-decouper/');
   const path = test.info().outputPath('gros.ics');

@@ -64,7 +64,8 @@ export function resolveZone(
   return found;
 }
 
-function offsetMinutes(utcMs: number, zone: string): number {
+/** Décalage d'un fuseau à un instant donné, en minutes. */
+export function offsetMinutes(utcMs: number, zone: string): number {
   let formatter = formatters.get(zone);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat('en-US', {

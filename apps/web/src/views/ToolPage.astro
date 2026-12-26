@@ -19,7 +19,10 @@ import TextDiffTool from '../tools/text-diff/Tool';
 import BlocklistChecker from '../tools/blocklist/Tool';
 import EmailHeaders from '../tools/email-headers/Tool';
 import IcsCompare from '../tools/ics-compare/Tool';
+import CsvIcsTool from '../tools/csv-ics/Tool';
 import IcsMerge from '../tools/ics-merge/Tool';
+import IcsRepair from '../tools/ics-repair/Tool';
+import IcsTableTool from '../tools/ics-table/Tool';
 import IcsSplit from '../tools/ics-split/Tool';
 import JsonFormatter from '../tools/json/Tool';
 import MailRecords from '../tools/mail-records/Tool';
@@ -55,6 +58,9 @@ const PRIVACY_NOTE = [
   'encoder',
   'ics-split',
   'ics-merge',
+  'ics-repair',
+  'ics-table',
+  'csv-ics',
   'ics-compare',
   'seo',
   'sitemap',
@@ -163,6 +169,11 @@ const ld = {
       {toolId === 'ics-merge' && (
         <IcsMerge client:load lang={lang} splitPath={toolPath(findTool('ics-split')!, lang)} />
       )}
+      {toolId === 'ics-repair' && (
+        <IcsRepair client:load lang={lang} splitPath={toolPath(findTool('ics-split')!, lang)} />
+      )}
+      {toolId === 'ics-table' && <IcsTableTool client:load lang={lang} />}
+      {toolId === 'csv-ics' && <CsvIcsTool client:load lang={lang} />}
       {toolId === 'ics-compare' && <IcsCompare client:load lang={lang} />}
       {toolId === 'ics-split' && <IcsSplit client:load lang={german ? 'de' : lang} />}
       {toolId === 'propagation' && <PropagationChecker client:load lang={lang} />}

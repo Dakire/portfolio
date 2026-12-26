@@ -123,7 +123,7 @@ export const POST_RELATED: Record<string, Related> = {
     refs: ['windows-11', 'bios-uefi'],
   },
   'decouper-fichier-ics-trop-gros-google-agenda': {
-    tools: ['ics-split', 'ics-merge', 'ics-compare'],
+    tools: ['ics-split', 'ics-repair', 'ics-merge', 'ics-table'],
   },
   'rapport-audit-seo-checklist-modele': { tools: ['seo', 'sitemap'] },
   'sitemap-xml-erreurs-search-console': { tools: ['sitemap', 'seo'] },
@@ -169,7 +169,9 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['text-diff', 'beautifier', 'json'],
     refs: ['git-claude-code'],
   },
-  'ouvrir-csv-excel-accents-colonnes-zeros': { tools: ['csv-json', 'json'] },
+  'ouvrir-csv-excel-accents-colonnes-zeros': {
+    tools: ['csv-json', 'csv-ics', 'ics-table', 'json'],
+  },
   'mot-de-passe-compromis-verifier-fuite': { tools: ['password-strength', 'password'] },
   'premier-diagnostic-internet-mail-wifi': {
     tools: ['dns', 'propagation', 'email-headers'],

@@ -119,6 +119,13 @@ export function buildCalendar({
   return `${lines.map(foldLine).join('\r\n')}\r\n`;
 }
 
+/** Texte brut -> valeur texte iCalendar. */
+export const escapeText = (s: string): string =>
+  s
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/([,;])/g, '\\$1');
+
 /** Nom de fichier sûr (sans extension) à partir d'un nom de fichier saisi par l'utilisateur. */
 export const baseName = (filename: string): string =>
   filename

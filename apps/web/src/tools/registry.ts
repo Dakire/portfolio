@@ -8,7 +8,9 @@ import { EMAIL_HEADERS } from './email-headers/text';
 import { ENCODER } from './encoder/text';
 import { ICS_COMPARE } from './ics-compare/text';
 import { ICS_MERGE } from './ics-merge/text';
+import { ICS_REPAIR } from './ics-repair/text';
 import { ICS_SPLIT } from './ics-split/text';
+import { ICS_TABLE } from './ics-table/text';
 import { JSON_TOOL } from './json/text';
 import { MAIL_RECORDS } from './mail-records/text';
 import { PASSWORD } from './password/text';
@@ -16,6 +18,7 @@ import { PASSWORD_STRENGTH } from './password-strength/text';
 import { BLOCKLIST } from './blocklist/text';
 import { PROPAGATION } from './propagation/text';
 import { BEAUTIFIER } from './beautifier/text';
+import { CSV_ICS } from './csv-ics/text';
 import { CSV_JSON } from './csv-json/text';
 import { TEXT_DIFF } from './text-diff/text';
 import { QR_TOOL } from './qr/text';
@@ -65,6 +68,24 @@ export const TOOLS = [
     slug: { fr: 'ics-comparer', en: 'ics-compare' },
     icon: 'diff',
     text: ICS_COMPARE,
+  },
+  {
+    id: 'ics-repair',
+    slug: { fr: 'ics-reparer', en: 'ics-validator' },
+    icon: 'repair',
+    text: ICS_REPAIR,
+  },
+  {
+    id: 'ics-table',
+    slug: { fr: 'ics-vers-excel-csv', en: 'ics-to-csv' },
+    icon: 'spreadsheet',
+    text: ICS_TABLE,
+  },
+  {
+    id: 'csv-ics',
+    slug: { fr: 'csv-vers-ics', en: 'csv-to-ics' },
+    icon: 'calendar-plus',
+    text: CSV_ICS,
   },
   {
     id: 'email-headers',

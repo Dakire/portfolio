@@ -185,6 +185,36 @@
       "since": "web"
     },
     {
+      "path": "/outils/ics-reparer/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/ics-validator/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/outils/ics-vers-excel-csv/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/ics-to-csv/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/outils/csv-vers-ics/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/csv-to-ics/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/ics-comparer/",
       "type": "text/html"
     },

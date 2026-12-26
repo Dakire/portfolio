@@ -1,6 +1,6 @@
 // Fusion de plusieurs calendriers en un seul fichier .ics. Les événements, tâches et journaux sont recopiés ligne à ligne ; un
 // élément présent dans plusieurs fichiers (même UID et même RECURRENCE-ID) n'est gardé qu'une fois, dans sa version la plus récente.
-import { buildCalendar, byteLength } from './build.js';
+import { buildCalendar, byteLength, escapeText } from './build.js';
 import { eventKey, eventUid, propValue, type IcsComponent, type ParsedIcs } from './parse.js';
 
 const ITEMS = ['VEVENT', 'VTODO', 'VJOURNAL'];
@@ -80,12 +80,6 @@ function renameZone(zone: IcsComponent, to: string): IcsComponent {
     props: zone.props.map((p) => (p.name === 'TZID' ? { ...p, params: [], value: to } : p)),
   };
 }
-
-const escapeText = (s: string): string =>
-  s
-    .replace(/\\/g, '\\\\')
-    .replace(/\r\n|\r|\n/g, '\\n')
-    .replace(/([,;])/g, '\\$1');
 
 /** Valeur d'en-tête commune à tous les calendriers, sinon rien. */
 function shared(calendars: IcsComponent[], name: string): string {

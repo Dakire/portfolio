@@ -20,6 +20,9 @@ interface Props {
   onFiles?: (files: File[]) => void;
 }
 
+/** Un fichier n'est choisi que dans le navigateur : la langue de la page est donc connue. */
+const sizeUnit = () => (document.documentElement.lang === 'fr' ? 'Ko' : 'KB');
+
 /**
  * Zone de dépôt de fichier. Le champ <input type="file"> natif reste le chemin accessible (clavier, lecteur d'écran, mobile) ;
  * le glisser-déposer n'est qu'un confort. Le fichier n'est jamais envoyé : `onFile` le lit dans le navigateur.
@@ -70,7 +73,7 @@ export default function FileDrop({
           <p class="filedrop-file">
             <FileText size={20} aria-hidden="true" />
             <span class="filedrop-name">{file.name}</span>
-            <span class="meta">{formatBytes(file.size)}</span>
+            <span class="meta">{formatBytes(file.size, sizeUnit())}</span>
           </p>
         ) : (
           <>
