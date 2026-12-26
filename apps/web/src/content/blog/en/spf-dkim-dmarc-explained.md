@@ -1,7 +1,9 @@
 ---
 title: 'SPF, DKIM and DMARC: a Configuration Guide'
-description: 'What each DNS record does, ready-to-adapt examples, common pitfalls and a step-by-step rollout plan up to a DMARC reject policy.'
+seoTitle: 'SPF, DKIM and DMARC: Setup and Fixing Fail or Neutral'
+description: 'Ready-to-adapt records, and what to do when a header shows spf=neutral, softfail or permerror, dkim=fail or dmarc=fail. Rollout plan up to p=reject.'
 date: 2026-10-03
+updated: 2026-12-25
 translationOf: 'spf-dkim-dmarc-expliques'
 category: messagerie
 tags: ['SPF', 'DKIM', 'DMARC', 'DNS']
@@ -24,6 +26,25 @@ Email is very easy to forge: the "From" field is, by design, just a claim. **SPF
 - **SPF**: the list of servers allowed to send mail for your domain.
 - **DKIM**: a cryptographic signature added to every message, verifiable with a public key published in DNS.
 - **DMARC**: the rule that says what to do when SPF and DKIM fail, and that asks receivers to send you reports.
+
+Should you enable both SPF **and** DKIM? Yes: SPF often fails when a message is forwarded, while the DKIM signature usually survives. DMARC only needs one of the two, and the other is your safety net.
+
+## Fixing a specific result
+
+Open the headers of the received message and look for the `Authentication-Results` line (the [email header analyzer](/en/tools/email-headers/) decodes it). Then:
+
+| Result                                   | What it means                                                                                                              | What to do                                                     |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `spf=neutral`                            | The domain takes no position: its SPF ends with `?all`, or has no `all` and the server is not listed                       | Add the sending service to SPF, then end with `~all` or `-all` |
+| `spf=softfail`                           | The server is not in the SPF record, which ends with `~all`                                                                | Add the service's `include:` or `ip4:`, if it is legitimate    |
+| `spf=fail`                               | The server is not in the SPF record, which ends with `-all`                                                                | Same fix; if the message is not yours, change nothing          |
+| `spf=none`                               | No SPF on the domain of the envelope address                                                                               | Publish SPF, on the right domain or subdomain                  |
+| `spf=permerror`                          | SPF cannot be read: two records, a syntax error or [more than 10 DNS lookups](/en/blog/spf-too-many-dns-lookups-limit-10/) | Fix the record                                                 |
+| `spf=temperror`                          | DNS did not answer in time                                                                                                 | Try again; if it lasts, check the DNS servers                  |
+| `dkim=none`                              | The message is not signed                                                                                                  | Turn on signing at the sending provider                        |
+| `dkim=fail`, "body hash did not verify"  | The message was changed after signing (footer, gateway, mailing list)                                                      | Sign last, after the tool that changes the message             |
+| `dkim=permerror`, "no key for signature" | The public key cannot be found                                                                                             | Publish the key for the right selector, with no copy error     |
+| `dmarc=fail` although SPF and DKIM pass  | They pass for a domain other than the one in "From": no alignment                                                          | Set the service to sign with DKIM using your own domain        |
 
 ## SPF: who is allowed to send?
 

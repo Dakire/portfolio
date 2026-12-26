@@ -393,6 +393,10 @@ article > footer .row a {
   font-size: var(--text-label);
   font-weight: 600;
 }
+/* Le tableau défile : un code court (« spf=none ») y reste entier */
+.post-body td code {
+  overflow-wrap: break-word;
+}
 .post-body tbody th {
   color: var(--ink);
   font-weight: 600;

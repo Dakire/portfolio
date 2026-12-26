@@ -1,7 +1,9 @@
 ---
 title: 'SPF, DKIM et DMARC : le guide de configuration'
-description: "Rôle de chaque enregistrement DNS, exemples prêts à adapter, pièges courants et plan de déploiement progressif jusqu'à DMARC en reject."
+seoTitle: 'SPF, DKIM, DMARC : réglages, SPF neutral et échecs'
+description: 'Exemples prêts à adapter, et que faire quand un en-tête affiche spf=neutral, softfail ou permerror, dkim=fail ou dmarc=fail. Plan jusqu’à p=reject.'
 date: 2026-10-03
+updated: 2026-12-25
 category: messagerie
 tags: ['SPF', 'DKIM', 'DMARC', 'DNS']
 ---
@@ -23,6 +25,25 @@ Un e-mail se falsifie très facilement : le champ « From » n'est, à l'origine
 - **SPF** : la liste des serveurs autorisés à envoyer du courrier pour votre domaine.
 - **DKIM** : une signature cryptographique ajoutée à chaque message, vérifiable grâce à une clé publique publiée dans le DNS.
 - **DMARC** : la règle qui dit quoi faire quand SPF et DKIM échouent, et qui demande aux destinataires de vous envoyer des rapports.
+
+Faut-il activer SPF **et** DKIM ? Oui : SPF échoue souvent quand un message est transféré, alors que la signature DKIM survit en général. DMARC n'a besoin que de l'un des deux, et le second sert de filet.
+
+## Un résultat précis à corriger ?
+
+Ouvrez les en-têtes du message reçu et cherchez la ligne `Authentication-Results` (l'[analyseur d'en-têtes](/outils/en-tetes-email/) la décode). Puis :
+
+| Résultat                                   | Ce qu'il veut dire                                                                                                               | Que faire                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `spf=neutral`                              | Le domaine ne se prononce pas : son SPF finit par `?all`, ou n'a pas de `all` et le serveur n'y figure pas                       | Ajouter le service d'envoi au SPF, puis terminer par `~all` ou `-all` |
+| `spf=softfail`                             | Le serveur n'est pas dans le SPF, qui finit par `~all`                                                                           | Ajouter l'`include:` ou l'`ip4:` du service, s'il est légitime        |
+| `spf=fail`                                 | Le serveur n'est pas dans le SPF, qui finit par `-all`                                                                           | Même correction ; si l'envoi n'est pas de vous, ne rien changer       |
+| `spf=none`                                 | Aucun SPF sur le domaine de l'adresse d'enveloppe                                                                                | Publier un SPF, sur le bon domaine ou sous-domaine                    |
+| `spf=permerror`                            | SPF illisible : deux enregistrements, faute de syntaxe ou [plus de 10 requêtes DNS](/blog/spf-trop-de-recherches-dns-limite-10/) | Corriger l'enregistrement                                             |
+| `spf=temperror`                            | Le DNS n'a pas répondu à temps                                                                                                   | Réessayer ; si l'erreur dure, contrôler les serveurs DNS              |
+| `dkim=none`                                | Le message n'est pas signé                                                                                                       | Activer la signature chez le fournisseur d'envoi                      |
+| `dkim=fail`, « body hash did not verify »  | Le message a été modifié après la signature (pied de page, passerelle, liste de diffusion)                                       | Signer en dernier, après l'outil qui modifie le message               |
+| `dkim=permerror`, « no key for signature » | La clé publique est introuvable                                                                                                  | Publier la clé du bon sélecteur, sans erreur de copie                 |
+| `dmarc=fail` alors que SPF et DKIM passent | Ils passent pour un autre domaine que celui du « From » : pas d'alignement                                                       | Régler le service pour qu'il signe en DKIM avec votre domaine         |
 
 ## SPF : qui a le droit d'envoyer ?
 
