@@ -9,7 +9,7 @@ import { crumbs } from '../lib/crumbs';
 import { frSpaces } from '../lib/typo';
 import TitleText from '../components/TitleText.astro';
 import { breadcrumbLd } from '../lib/seo';
-import { HUB } from '../tools/hub';
+import { HUB, TOOL_GROUPS } from '../tools/hub';
 import { findTool, germanPage, toolPath, toolUi, type ToolId } from '../tools/registry';
 import EncoderDecoder from '../tools/encoder/Tool';
 import DnsChecker from '../tools/dns/Tool';
@@ -80,6 +80,13 @@ if (german) {
 }
 const posts = await getPosts(lang);
 const related = (ui.relatedLinks ?? []).flatMap((slug) => posts.filter((p) => p.slug === slug));
+
+// Outils de la même catégorie : liens entre outils voisins
+const siblings = (
+  TOOL_GROUPS.find((g) => (g.tools as readonly string[]).includes(tool.id))?.tools ?? []
+)
+  .filter((id) => id !== tool.id)
+  .flatMap((id) => findTool(id) ?? []);
 
 const author = { '@type': 'Person', '@id': `${SITE}/#person`, name: PROFILE.name, url: `${SITE}/` };
 const ld = {
@@ -254,10 +261,21 @@ const ld = {
       </section>
     )}
 
-    {related.length > 0 && (
+    {related.length + siblings.length > 0 && (
       <aside aria-labelledby="related-title" class="tool-section tool-block">
         <h2 id="related-title">{ui.related}</h2>
         <ul>
+          {siblings.map((t) => (
+            <li>
+              <a
+                href={toolPath(t, lang)}
+                hreflang={german ? lang : undefined}
+                lang={german ? lang : undefined}
+              >
+                {toolUi(t, lang).name}
+              </a>
+            </li>
+          ))}
           {related.map((p) => (
             <li>
               <a

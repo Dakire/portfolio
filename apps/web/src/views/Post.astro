@@ -77,7 +77,7 @@ const related = [
 ].slice(0, 3);
 const frSlug = lang === 'fr' ? post.slug : (post.data.translationOf ?? '');
 const further = await resolveRelated(lang, POST_RELATED[frSlug]);
-const furtherLinks = [...further.tools, ...further.refs];
+const furtherLinks = [...further.posts, ...further.tools, ...further.refs];
 const contactBand = SITE_TEXT[lang].contactBand;
 // Titre de l'onglet : le suffixe de marque n'est ajouté que s'il tient dans ~65 caractères (au-delà, les résultats de recherche le tronquent).
 const shortTitle = post.data.seoTitle ?? post.data.title;

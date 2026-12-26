@@ -115,7 +115,26 @@ export const POST_RELATED: Record<string, Related> = {
     tools: ['password'],
     refs: ['powershell-m365', 'gam'],
   },
-  'fin-support-windows-10-passer-a-windows-11': { refs: ['windows-11', 'bios-uefi'] },
+  'fin-support-windows-10-passer-a-windows-11': {
+    posts: [
+      'secure-boot-certificats-2011-expiration-verifier',
+      'fin-support-windows-server-2016-janvier-2027',
+    ],
+    refs: ['windows-11', 'bios-uefi'],
+  },
+  'decouper-fichier-ics-trop-gros-google-agenda': {
+    tools: ['ics-split', 'ics-merge', 'ics-compare'],
+  },
+  'rapport-audit-seo-checklist-modele': { tools: ['seo', 'sitemap'] },
+  'sitemap-xml-erreurs-search-console': { tools: ['sitemap', 'seo'] },
+  'fin-autorites-p256-chrome-mozilla-mars-2027': { tools: ['tls'] },
+  'panne-microsoft-365-outlook-12-novembre-2026': {
+    tools: ['dns', 'email-headers'],
+    refs: ['powershell-m365'],
+  },
+  'patch-tuesday-novembre-2026-zero-day-outlook': { refs: ['windows-11', 'evenements-windows'] },
+  'faille-apache-http2-cve-2026-119618-passer-en-2-4-71': { refs: ['linux-proxmox'] },
+  'failles-php-cve-2026-109618-109619-que-faire': { refs: ['linux-proxmox'] },
   'faille-uefi-pxe-edk2-cve-2026-97631': { refs: ['bios-uefi', 'windows-11'] },
   'cyberattaque-frigos-supermarches-controleurs-froid': { tools: ['subnet'], refs: ['reseau'] },
   'patch-tuesday-octobre-2026-pme': { refs: ['windows-11', 'evenements-windows'] },
@@ -125,7 +144,7 @@ export const POST_RELATED: Record<string, Related> = {
   },
   'fin-support-windows-server-2016-janvier-2027': { refs: ['active-directory', 'windows-11'] },
   'secure-boot-certificats-2011-expiration-verifier': { refs: ['bios-uefi', 'windows-11'] },
-  'certificats-tls-duree-de-vie-200-100-47-jours': { tools: ['dns'] },
+  'certificats-tls-duree-de-vie-200-100-47-jours': { tools: ['tls', 'dns'] },
   'calcul-masque-cidr-expliques': { tools: ['subnet'], refs: ['reseau'] },
   'enregistrements-dns-a-mx-cname-txt-expliques': {
     tools: ['dns', 'propagation'],
@@ -170,7 +189,10 @@ export const POST_RELATED: Record<string, Related> = {
 
 /** Catégorie du blog -> outils et cheatsheets proposés sur sa page. */
 export const CATEGORY_RELATED: Record<string, Related> = {
-  messagerie: { tools: ['email-headers', 'dns'], refs: ['powershell-m365', 'gam'] },
+  messagerie: {
+    tools: ['email-headers', 'mail-records', 'blocklist', 'ics-split'],
+    refs: ['powershell-m365', 'gam'],
+  },
   dns: { tools: ['dns', 'propagation', 'subnet'], refs: ['reseau'] },
   migration: { tools: ['dns', 'propagation'], refs: ['powershell-m365', 'gam'] },
   securite: { tools: ['password'], refs: ['evenements-windows', 'active-directory'] },
