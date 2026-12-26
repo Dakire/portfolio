@@ -300,7 +300,9 @@ const crumbs = [
             {prev ? (
               <a href={postPath(prev.lang, prev.slug)} rel="prev">
                 <span class="label pager-dir">{lang === 'fr' ? 'Plus ancien' : 'Older'}</span>
-                <TitleText text={prev.data.title} />
+                <span>
+                  <TitleText text={prev.data.title} />
+                </span>
               </a>
             ) : (
               <span />
@@ -308,7 +310,9 @@ const crumbs = [
             {next ? (
               <a href={postPath(next.lang, next.slug)} rel="next">
                 <span class="label pager-dir">{lang === 'fr' ? 'Plus récent' : 'Newer'}</span>
-                <TitleText text={next.data.title} />
+                <span>
+                  <TitleText text={next.data.title} />
+                </span>
               </a>
             ) : (
               <span />

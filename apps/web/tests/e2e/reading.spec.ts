@@ -56,3 +56,28 @@ for (const path of [
     const crumbs = page.getByRole('navigation', { name: "Fil d'Ariane" });
     expect((await crumbs.boundingBox())!.height).toBeLessThanOrEqual(48);
   });
+
+test('un titre avec un composé insécable (CVE) reste un texte continu dans les listes de liens', async ({
+  page,
+}) => {
+  for (const url of [
+    '/blog/decouper-fichier-ics-trop-gros-google-agenda/',
+    '/en/blog/split-large-ics-file-google-calendar/',
+    '/blog/',
+    '/ressources/',
+    '/',
+  ]) {
+    await page.goto(url);
+    // Enfant direct d'une boîte flex ou grid, un morceau de titre deviendrait une ligne à lui seul.
+    const broken = await page
+      .locator('.nobreak')
+      .evaluateAll((spans) =>
+        spans
+          .filter((s) => /flex|grid/.test(getComputedStyle(s.parentElement!).display))
+          .map((s) => s.parentElement!.textContent),
+      );
+    expect(broken, url).toEqual([]);
+  }
+  await page.goto('/blog/decouper-fichier-ics-trop-gros-google-agenda/');
+  await expect(page.locator('.post-pager .nobreak').first()).toBeVisible();
+});
