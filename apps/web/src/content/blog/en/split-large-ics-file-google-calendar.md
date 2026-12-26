@@ -4,6 +4,7 @@ seoTitle: 'Split an ICS File That Is Too Big to Import'
 description: 'Why an .ics file is refused on import, how to split it without breaking recurring series, and which method to pick for each case.'
 summary: 'A calendar .ics export refused on import: the likely cause, how to split it without separating a series from its exceptions, and how to choose between event count, size, year or month.'
 date: 2026-11-20
+updated: 2026-12-26
 translationOf: 'decouper-fichier-ics-trop-gros-google-agenda'
 category: messagerie
 tags: ['Calendar', 'ICS', 'Google Calendar', 'Import', 'iCalendar']
@@ -13,7 +14,16 @@ A calendar export holds years of events, and the import fails. The file is an `.
 
 ## Why the import is refused
 
-According to Google Calendar's help page on import problems, the file must not exceed 1 MB. That help page is several years old: check the current limit on [Google's help](https://support.google.com/calendar/answer/45654) before you decide what to do. The help suggests two fixes: export a shorter date range from the original application, or split the file into several smaller ones.
+According to [Google Calendar's help page](https://support.google.com/calendar/answer/45654) on import problems (read on 26 December 2026), the file must not exceed 1 MB, whether it is an `.ics` or a CSV. The help suggests two fixes: export a shorter date range from the original application, or split the file into several smaller ones.
+
+The message does not mention size. This is what Google says about each one:
+
+| Message                                      | Usual cause                                  | What to do                                                                            |
+| -------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| “Google Calendar is temporarily unavailable” | File too big                                 | [Split it](/en/tools/ics-splitter/), as explained below                               |
+| “Processed zero events”                      | Import clicked twice, or a badly formed file | [Check whether the events are there](/en/blog/google-calendar-processed-zero-events/) |
+| “Processed x of y events”                    | Some events cannot be read                   | [Find the missing events](/en/blog/google-calendar-processed-x-of-y-events/)          |
+| “The connection to the server was reset”     | Badly formed file                            | [Check and repair the file](/en/tools/ics-validator/)                                 |
 
 I do not know of an equivalent documented limit for other calendars: if the import fails elsewhere, the error message remains your best lead.
 

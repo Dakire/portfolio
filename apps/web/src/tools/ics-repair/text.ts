@@ -368,7 +368,11 @@ export const ICS_REPAIR = {
         ],
       },
       related: 'See also',
-      relatedLinks: ['split-large-ics-file-google-calendar'],
+      relatedLinks: [
+        'google-calendar-processed-zero-events',
+        'google-calendar-processed-x-of-y-events',
+        'split-large-ics-file-google-calendar',
+      ],
     },
   },
 };

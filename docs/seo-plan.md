@@ -128,9 +128,18 @@ Constat : **beaucoup d'impressions, presque aucun clic**, avec des positions moy
 | Outils ICS             | 135   | 1 168       | 7,1 / 6,6 (découpeur) | priorité : h1 anglais « ICS Splitter » ; liens entrants ; outil de fusion ajouté (`/outils/ics-fusionner/`, `/en/tools/ics-merge/`), demande à mesurer |
 | Convertisseur d'unités | 19    | 7 566       | 10,0 / 9,5            | tableau « Go en Mo / GB to GiB » des tailles recherchées, titre et h1 « Go en Mo »                                                                     |
 | Migration              | 0     | 1 612       | 37,4 / 15,1           | partie « Gmail ou G Suite vers Office 365 », `seoTitle` et description                                                                                 |
-| Fin de Windows 10      | 3     | 3 488       | 11,6 / 9,4            | rien pour l'instant : première page, mais presque aucun clic                                                                                           |
-| SPF, DKIM, DMARC       | 0     | 1 901       | 18,8 / 23,4           | rien pour l'instant : requêtes très générales                                                                                                          |
+| Fin de Windows 10      | 3     | 3 488       | 11,6 / 9,4            | 26 décembre : titre, description et réponse immédiate en tête, dates de fin de Windows 11, liens internes                                              |
+| SPF, DKIM, DMARC       | 0     | 1 901       | 18,8 / 23,4           | 26 décembre : partie « que faire selon le résultat », qui vise les messages d'erreur précis                                                            |
 | Rapport SEO            | 1     | 6 356       | 36,1 / 67,1           | ne plus y investir : concurrence très forte                                                                                                            |
+
+### Ajouts du 26 décembre 2026 : agendas ICS
+
+Aucune donnée ne prouve encore la demande pour ces pages : elles prolongent le découpeur, seul groupe qui rapporte des clics.
+
+- **Outils** : `ics-repair` (`/outils/ics-reparer/`, `/en/tools/ics-validator/`), `ics-table` (`/outils/ics-vers-excel-csv/`, `/en/tools/ics-to-csv/`), `csv-ics` (`/outils/csv-vers-ics/`, `/en/tools/csv-to-ics/`).
+- **Guides en anglais seulement**, un par message de Google Agenda : `/en/blog/google-calendar-processed-zero-events/` et `/en/blog/google-calendar-processed-x-of-y-events/` (celui-ci traite aussi « The connection to the server was reset », même cause). « Google Calendar is temporarily unavailable » est traité dans l'article sur le découpage, déjà en ligne, pour ne pas créer deux pages sur la même réponse. Seuls les messages cités par l'aide de Google sont repris.
+- **Bilan fin mars 2027** : clics et requêtes de chaque page. Traduire les guides en français seulement s'ils obtiennent des clics ; ne pas écrire d'autre guide de message avant.
+- **À faire à la main** : demander l'indexation des trois outils anglais, des deux guides et de l'article sur le découpage.
 
 ### Essai en allemand : découpeur ICS
 

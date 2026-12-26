@@ -126,6 +126,16 @@
       "type": "text/html"
     },
     {
+      "path": "/en/blog/google-calendar-processed-zero-events/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/blog/google-calendar-processed-x-of-y-events/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/en/blog/spf-dkim-dmarc-explained/",
       "type": "text/html"
     },

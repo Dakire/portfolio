@@ -4,6 +4,7 @@ seoTitle: 'Découper un fichier ICS trop gros pour l’import'
 description: 'Pourquoi un fichier .ics est refusé à l’import, comment le découper sans casser les séries récurrentes, et quelle méthode choisir selon le cas.'
 summary: 'Un export de calendrier .ics refusé à l’import : la cause probable, la manière de découper sans séparer une série de ses exceptions, et le choix entre nombre d’événements, taille, année ou mois.'
 date: 2026-11-20
+updated: 2026-12-26
 category: messagerie
 tags: ['Calendrier', 'ICS', 'Google Agenda', 'Import', 'iCalendar']
 ---
@@ -12,7 +13,16 @@ Un export de calendrier fait des années d'événements, et l'import échoue. Le
 
 ## Pourquoi l'import est refusé
 
-D'après la page d'aide de Google Agenda sur les problèmes d'importation, le fichier ne doit pas dépasser 1 Mo. Cette page d'aide date de plusieurs années : vérifiez la limite actuelle sur [l'aide Google](https://support.google.com/calendar/answer/45654) avant de décider quoi faire. L'aide propose deux solutions : réexporter une plage de dates plus courte depuis l'application d'origine, ou séparer le fichier en plusieurs fichiers plus petits.
+D'après [la page d'aide de Google Agenda](https://support.google.com/calendar/answer/45654) sur les problèmes d'importation (lue le 26 décembre 2026), le fichier ne doit pas dépasser 1 Mo, qu'il soit en `.ics` ou en CSV. L'aide propose deux solutions : réexporter une plage de dates plus courte depuis l'application d'origine, ou séparer le fichier en plusieurs fichiers plus petits.
+
+Le message affiché ne parle pas de taille. Voici ce que Google dit de chacun, avec les messages de la version anglaise :
+
+| Message (en anglais)                           | Cause habituelle                              | Que faire                                                                                   |
+| ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| « Google Calendar is temporarily unavailable » | Fichier trop gros                             | [Le découper](/outils/ics-decouper/), comme expliqué plus bas                               |
+| « Processed zero events »                      | Import cliqué deux fois, ou fichier mal formé | Chercher un événement connu dans l'agenda, puis [vérifier le fichier](/outils/ics-reparer/) |
+| « Processed x of y events »                    | Certains événements sont illisibles           | [Réparer le fichier](/outils/ics-reparer/), puis [comparer](/outils/ics-comparer/)          |
+| « The connection to the server was reset »     | Fichier mal formé                             | [Vérifier et réparer le fichier](/outils/ics-reparer/)                                      |
 
 Je ne connais pas de limite équivalente documentée pour les autres calendriers : si l'import échoue ailleurs, le message d'erreur reste la meilleure piste.
 

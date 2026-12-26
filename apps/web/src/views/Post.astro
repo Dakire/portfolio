@@ -75,8 +75,9 @@ const related = [
     .sort((a, b) => sharedTags(b) - sharedTags(a)),
   ...others.filter((p) => p.data.category !== post.data.category && sharedTags(p) === 0),
 ].slice(0, 3);
-const frSlug = lang === 'fr' ? post.slug : (post.data.translationOf ?? '');
-const further = await resolveRelated(lang, POST_RELATED[frSlug]);
+// Un article anglais sans version française est désigné par son propre slug.
+const relatedKey = post.data.translationOf ?? post.slug;
+const further = await resolveRelated(lang, POST_RELATED[relatedKey]);
 const furtherLinks = [...further.posts, ...further.tools, ...further.refs];
 const contactBand = SITE_TEXT[lang].contactBand;
 // Titre de l'onglet : le suffixe de marque n'est ajouté que s'il tient dans ~65 caractères (au-delà, les résultats de recherche le tronquent).

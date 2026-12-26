@@ -1,5 +1,6 @@
 // Liens entre compétences, réalisations et le reste du site (articles, outils, cheatsheets).
 // Les articles sont désignés par le slug français ; la version anglaise est retrouvée par `translationOf`.
+// Un article qui n'existe qu'en anglais est désigné par son slug anglais (omis des pages françaises).
 import { getPosts, postPath, type Post } from '../lib/blog';
 import { projectPath, type Lang } from '../lib/i18n';
 import { PORTFOLIO_DATA } from './content';
@@ -122,7 +123,22 @@ export const POST_RELATED: Record<string, Related> = {
     ],
     refs: ['windows-11', 'bios-uefi'],
   },
+  'google-calendar-processed-zero-events': {
+    posts: [
+      'google-calendar-processed-x-of-y-events',
+      'decouper-fichier-ics-trop-gros-google-agenda',
+    ],
+    tools: ['ics-repair', 'csv-ics', 'ics-merge'],
+  },
+  'google-calendar-processed-x-of-y-events': {
+    posts: [
+      'google-calendar-processed-zero-events',
+      'decouper-fichier-ics-trop-gros-google-agenda',
+    ],
+    tools: ['ics-repair', 'ics-compare', 'ics-table'],
+  },
   'decouper-fichier-ics-trop-gros-google-agenda': {
+    posts: ['google-calendar-processed-zero-events', 'google-calendar-processed-x-of-y-events'],
     tools: ['ics-split', 'ics-repair', 'ics-merge', 'ics-table'],
   },
   'rapport-audit-seo-checklist-modele': { tools: ['seo', 'sitemap'] },
@@ -233,7 +249,7 @@ export async function resolveRelated(lang: Lang, related: Related = {}): Promise
   const pick = (slug: string): Post | undefined =>
     lang === 'fr'
       ? posts.find((p) => p.slug === slug)
-      : posts.find((p) => p.data.translationOf === slug);
+      : posts.find((p) => (p.data.translationOf ?? p.slug) === slug);
   const refs = refsFor(lang);
   return {
     posts: (related.posts ?? []).flatMap((slug) => {
