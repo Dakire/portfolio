@@ -39,6 +39,7 @@ export type ToolIcon =
   | 'calendar-plus'
   | 'mail'
   | 'mail-check'
+  | 'mail-search'
   | 'shield-x'
   | 'file-diff'
   | 'table'

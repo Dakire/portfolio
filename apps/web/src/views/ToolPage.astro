@@ -12,6 +12,7 @@ import { breadcrumbLd } from '../lib/seo';
 import { HUB, TOOL_GROUPS } from '../tools/hub';
 import { findTool, germanPage, toolPath, toolUi, type ToolId } from '../tools/registry';
 import EncoderDecoder from '../tools/encoder/Tool';
+import DmarcReportTool from '../tools/dmarc-report/Tool';
 import DnsChecker from '../tools/dns/Tool';
 import Beautifier from '../tools/beautifier/Tool';
 import CsvJsonTool from '../tools/csv-json/Tool';
@@ -53,6 +54,7 @@ const ui = german && de ? de.ui : toolUi(tool, lang);
 // envoyées par le serveur). Ailleurs, une phrase sur chaque page serait du bruit ; la politique de confidentialité détaille tout.
 const PRIVACY_NOTE = [
   'email-headers',
+  'dmarc-report',
   'password',
   'password-strength',
   'encoder',
@@ -190,6 +192,7 @@ const ld = {
       {toolId === 'mail-records' && (
         <MailRecords client:load lang={lang} dnsPath={toolPath(findTool('dns')!, lang)} />
       )}
+      {toolId === 'dmarc-report' && <DmarcReportTool client:load lang={lang} />}
       {toolId === 'beautifier' && <Beautifier client:load lang={lang} />}
       {toolId === 'csv-json' && <CsvJsonTool client:load lang={lang} />}
       {toolId === 'text-diff' && <TextDiffTool client:load lang={lang} />}

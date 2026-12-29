@@ -1,5 +1,8 @@
 import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { zipStore } from '@grichard/tools-core/zip';
 import { mailZone, stubDoh } from './helpers/doh';
 
 // Un outil est « hydraté » quand Astro a retiré l'attribut ssr de son îlot.
@@ -345,5 +348,64 @@ test.describe('propagation DNS', () => {
     await page.getByRole('button', { name: 'Vérifier' }).click();
     await expect(page.locator('.resolver-row')).toHaveCount(9);
     await expect(page.locator('.verdict')).toContainText(/propag/i);
+  });
+});
+
+test.describe('analyseur de rapport DMARC', () => {
+  const xml = (domain: string, id: string, rows: string) =>
+    `<feedback><report_metadata><org_name>google.com</org_name><report_id>${id}</report_id><date_range><begin>1767225600</begin><end>1767311999</end></date_range></report_metadata><policy_published><domain>${domain}</domain><p>none</p></policy_published>${rows}</feedback>`;
+  const row = (ip: string, count: number, ok: string, spf: string) =>
+    `<record><row><source_ip>${ip}</source_ip><count>${count}</count><policy_evaluated><disposition>none</disposition><dkim>${ok}</dkim><spf>${ok}</spf></policy_evaluated></row><auth_results><spf><domain>${spf}</domain><result>pass</result></spf></auth_results></record>`;
+
+  test('lit un ZIP : bilan, causes, domaine au choix, export CSV', async ({ page }) => {
+    await ready(page, '/outils/analyseur-rapport-dmarc/');
+    const zip = zipStore([
+      {
+        name: 'a.xml.gz',
+        data: gzipSync(
+          xml(
+            'example.com',
+            '1',
+            row('192.0.2.1', 90, 'pass', 'example.com') +
+              row('198.51.100.2', 10, 'fail', 'sendgrid.net'),
+          ),
+        ),
+      },
+      { name: 'b.xml', data: xml('example.org', '2', row('192.0.2.9', 3, 'pass', 'example.org')) },
+      { name: 'lisez-moi.txt', data: 'rien' },
+    ]);
+    await page
+      .locator('#dmarc-report-file')
+      .setInputFiles({ name: 'r.zip', mimeType: 'application/zip', buffer: Buffer.from(zip) });
+    await expect(page.getByRole('heading', { name: 'Bilan de example.com' })).toBeVisible();
+    await expect(page.getByText('10 messages sur 100 échouent à DMARC.')).toBeVisible();
+    const failing = page.getByRole('table', { name: 'Expéditeurs en échec' });
+    await expect(failing.getByRole('row').nth(1)).toContainText('198.51.100.2');
+    await expect(failing).toContainText('SendGrid');
+    await expect(page.getByText('lisez-moi.txt')).toBeVisible();
+
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /en CSV/ }).click(),
+    ]);
+    const csv = await readFile(await file.path(), 'utf-8');
+    expect(csv.trimEnd().split('\r\n')).toHaveLength(4);
+
+    await page.locator('#dmarc-report-domain').selectOption('example.org');
+    await expect(page.getByText('Tous les messages passent DMARC.')).toBeVisible();
+  });
+
+  test('exemple, fichier refusé et accessibilité du résultat', async ({ page }) => {
+    await ready(page, '/outils/analyseur-rapport-dmarc/');
+    await upload(page, '#dmarc-report-file', 'x.xml', '<html></html>');
+    await expect(page.locator('#dmarc-report-file-error')).toContainText('pas un rapport DMARC');
+    await page.getByRole('button', { name: 'Voir un exemple' }).click();
+    await expect(page.getByRole('heading', { name: 'Bilan de example.com' })).toBeVisible();
+    await expect(page.locator('#dmarc-report-file-error')).toHaveCount(0);
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      const { violations } = await new AxeBuilder({ page }).include('#outil').analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+    }
   });
 });

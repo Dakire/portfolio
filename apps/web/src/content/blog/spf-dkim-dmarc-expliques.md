@@ -112,7 +112,7 @@ Passer directement à `p=reject` est le meilleur moyen de bloquer ses propres ma
 
 1. **Inventorier** tous les services qui envoient du courrier avec votre domaine : messagerie, newsletter, facturation, CRM, scanners, applications.
 2. Publier SPF et DKIM pour chacun.
-3. Publier DMARC en **`p=none`** avec une adresse `rua` et laisser tourner 2 à 4 semaines. Lire les rapports (un outil d'analyse DMARC rend le XML lisible).
+3. Publier DMARC en **`p=none`** avec une adresse `rua` et laisser tourner 2 à 4 semaines. Lire les rapports (l'[analyseur de rapports DMARC](/outils/analyseur-rapport-dmarc/) rend le ZIP ou le XML lisible).
 4. Corriger les expéditeurs légitimes qui échouent.
 5. Passer en **`p=quarantine`**, avec `t=y` pendant la phase de validation (ou, sur les anciens déploiements, `pct=10` puis 50 puis 100). Surveiller les rapports pendant quelques semaines.
 6. Passer en **`p=reject`** quand les rapports sont propres, en retirant `t=y`.

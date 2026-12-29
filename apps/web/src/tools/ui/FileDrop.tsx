@@ -73,7 +73,7 @@ export default function FileDrop({
           <p class="filedrop-file">
             <FileText size={20} aria-hidden="true" />
             <span class="filedrop-name">{file.name}</span>
-            <span class="meta">{formatBytes(file.size, sizeUnit())}</span>
+            <span class="meta nowrap">{formatBytes(file.size, sizeUnit())}</span>
           </p>
         ) : (
           <>

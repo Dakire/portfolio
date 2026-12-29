@@ -249,3 +249,48 @@ export function formatXml(
     return { ok: false, code: e.code, names: e.names, ...locate(text, e.position) };
   }
 }
+
+export interface XmlElement {
+  /** Nom sans préfixe d'espace de noms. */
+  name: string;
+  /** Texte d'un élément sans enfant ; vide sinon. */
+  text: string;
+  children: XmlElement[];
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+
+/** Texte d'un élément : commentaires retirés, CDATA et entités décodés. Une entité déclarée par le document n'est jamais remplacée. */
+const decodeXml = (raw: string): string =>
+  raw
+    .replace(
+      /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<\?[\s\S]*?\?>|&(#x[\da-f]+|#\d+|\w+);/gi,
+      (whole: string, cdata: string | undefined, entity: string | undefined) => {
+        if (cdata !== undefined) return cdata;
+        if (!entity) return '';
+        if (!entity.startsWith('#')) return ENTITIES[entity] ?? whole;
+        const code = /^#x/i.test(entity) ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));
+        return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+      },
+    )
+    .trim();
+
+/** Document XML -> arbre de données (attributs ignorés) ; null s'il est mal formé. */
+export function readXml(source: string): XmlElement | null {
+  const text = source.charCodeAt(0) === 0xfeff ? source.slice(1) : source;
+  const convert = (e: Element): XmlElement => {
+    const children = e.children.flatMap((c) => (c.type === 'element' ? convert(c) : []));
+    return {
+      name: e.name.slice(e.name.indexOf(':') + 1),
+      text: children.length ? '' : decodeXml(text.slice(e.contentStart, e.contentEnd)),
+      children,
+    };
+  };
+  try {
+    const root = parse(text).find((n) => n.type === 'element');
+    return root ? convert(root) : null;
+  } catch (e) {
+    if (e instanceof XmlError) return null;
+    throw e;
+  }
+}

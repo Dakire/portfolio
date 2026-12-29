@@ -113,7 +113,7 @@ Jumping straight to `p=reject` is the best way to block your own legitimate mail
 
 1. **Inventory** every service that sends mail with your domain: mailbox provider, newsletter, invoicing, CRM, scanners, applications.
 2. Publish SPF and DKIM for each of them.
-3. Publish DMARC with **`p=none`** and an `rua` address, and let it run for 2 to 4 weeks. Read the reports (a DMARC analysis tool makes the XML readable).
+3. Publish DMARC with **`p=none`** and an `rua` address, and let it run for 2 to 4 weeks. Read the reports (the [DMARC report analyzer](/en/tools/dmarc-report-analyzer/) makes the ZIP or XML readable).
 4. Fix the legitimate senders that fail.
 5. Move to **`p=quarantine`**, with `t=y` during the validation phase (or, on older deployments, `pct=10`, then 50, then 100). Watch the reports for a few weeks.
 6. Move to **`p=reject`** once the reports are clean, removing `t=y`.

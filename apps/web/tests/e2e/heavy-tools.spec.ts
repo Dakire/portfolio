@@ -172,3 +172,20 @@ test('découpeur ICS : 20 000 événements, modes, fichier seul et archive', asy
   await expect(page.locator('#ics-file-error')).toContainText('ne ressemble pas');
   await expect(total).toHaveCount(0);
 });
+
+test('rapport DMARC : 40 000 lignes', async ({ page }) => {
+  await open(page, '/outils/analyseur-rapport-dmarc/');
+  const row = (i: number) =>
+    `<record><row><source_ip>10.${i % 200}.${i % 250}.1</source_ip><count>2</count><policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>${i % 2 ? 'pass' : 'fail'}</spf></policy_evaluated></row><auth_results><spf><domain>example.com</domain><result>pass</result></spf></auth_results></record>`;
+  const path = test.info().outputPath('gros.xml');
+  await writeFile(
+    path,
+    `<feedback><policy_published><domain>example.com</domain><p>none</p></policy_published>${Array.from({ length: 40_000 }, (_, i) => row(i)).join('')}</feedback>`,
+  );
+  await reset(page);
+  await page.locator('#dmarc-report-file').setInputFiles(path);
+  await expect(page.locator('.verdict')).toContainText(/40\s000 messages sur 80\s000/, {
+    timeout: 30_000,
+  });
+  expect(await longest(page)).toBeLessThan(1000);
+});

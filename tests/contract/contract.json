@@ -195,6 +195,16 @@
       "since": "web"
     },
     {
+      "path": "/outils/analyseur-rapport-dmarc/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/dmarc-report-analyzer/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/ics-reparer/",
       "type": "text/html",
       "since": "web"

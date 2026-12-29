@@ -62,14 +62,14 @@ export const HUB = {
 export const TOOL_GROUPS = [
   {
     id: 'dns-email',
-    tools: ['dns', 'propagation', 'email-headers', 'mail-records', 'blocklist'],
+    tools: ['dns', 'propagation', 'email-headers', 'mail-records', 'dmarc-report', 'blocklist'],
     fr: {
       title: 'DNS et messagerie',
-      text: 'Lire une zone, suivre une modification, écrire SPF et DMARC, chercher une adresse sur les listes noires, comprendre pourquoi un e-mail arrive en spam.',
+      text: 'Lire une zone, suivre une modification, écrire SPF et DMARC, lire les rapports DMARC, chercher une adresse sur les listes noires, comprendre pourquoi un e-mail arrive en spam.',
     },
     en: {
       title: 'DNS and email',
-      text: 'Read a zone, follow a change, write SPF and DMARC, look up an address on blocklists, understand why an email lands in spam.',
+      text: 'Read a zone, follow a change, write SPF and DMARC, read DMARC reports, look up an address on blocklists, understand why an email lands in spam.',
     },
   },
   {
@@ -182,6 +182,11 @@ export const TOOL_TASKS = [
     tool: 'mail-records',
     fr: 'Créer les enregistrements SPF et DMARC d’un domaine',
     en: 'Create a domain’s SPF and DMARC records',
+  },
+  {
+    tool: 'dmarc-report',
+    fr: 'Comprendre un rapport DMARC reçu en ZIP ou en XML',
+    en: 'Understand a DMARC report received as ZIP or XML',
   },
   {
     tool: 'blocklist',

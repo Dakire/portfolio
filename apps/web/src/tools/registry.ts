@@ -3,6 +3,7 @@
 // Pour ajouter un outil : un dossier src/tools/<id>/ (text.ts, Tool.tsx), une entrée ci-dessous et son composant dans components.ts.
 import { withBase } from '../lib/base';
 import type { Lang } from '../lib/i18n';
+import { DMARC_REPORT } from './dmarc-report/text';
 import { DNS_TOOL } from './dns/text';
 import { EMAIL_HEADERS } from './email-headers/text';
 import { ENCODER } from './encoder/text';
@@ -154,6 +155,12 @@ export const TOOLS = [
     slug: { fr: 'generateur-spf-dmarc', en: 'spf-dmarc-generator' },
     icon: 'mail-check',
     text: MAIL_RECORDS,
+  },
+  {
+    id: 'dmarc-report',
+    slug: { fr: 'analyseur-rapport-dmarc', en: 'dmarc-report-analyzer' },
+    icon: 'mail-search',
+    text: DMARC_REPORT,
   },
   {
     id: 'blocklist',

@@ -29,6 +29,7 @@ const PAGES = [
   '/outils/ics-comparer/',
   '/outils/ics-fusionner/',
   '/outils/ics-reparer/',
+  '/outils/analyseur-rapport-dmarc/',
   '/outils/ics-vers-excel-csv/',
   '/outils/csv-vers-ics/',
   '/outils/en-tetes-email/',
