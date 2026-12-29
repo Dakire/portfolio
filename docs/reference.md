@@ -4,7 +4,7 @@ Pages `/cheatsheets/` (accueil et recherche globale) et `/cheatsheets/<id>/`. D�
 
 ## Régénérer les index
 
-Depuis la racine du dépôt (Node ≥ 22, `pnpm install` fait) :
+Depuis la racine du dépôt (Node ≥ 24, `pnpm install` fait) :
 
 ```bash
 pnpm --filter @grichard/web reference:build   # sources YAML -> public/data/reference/*.json (+ copie de MiniSearch)

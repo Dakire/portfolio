@@ -125,7 +125,7 @@ Beaucoup de briques sont **écrites à la main** plutôt qu'importées (voir la 
 
 ### Plateforme
 
-- **Node.js ≥ 22** (champ `engines`, et version utilisée par la CI). Modules ES partout (`"type": "module"`).
+- **Node.js ≥ 24** (champ `engines`, et version utilisée par la CI). Modules ES partout (`"type": "module"`).
 - **Actions GitHub** : `actions/checkout@v4`, `actions/setup-node@v4` (cache npm), `actions/upload-artifact@v4` (rapport Playwright en cas d'échec) et la CLI `gh` (ouverture des pull requests d'articles).
 - **Ressources chargées depuis des CDN, au build seulement** : les sources HTML des CV (`public/cv-fr.html`, `public/cv-en.html`) utilisent Tailwind, Inter et Lucide par CDN pour produire les PDF. Le site lui-même n'en charge aucun
   (polices système, aucune ressource tierce avant consentement).
