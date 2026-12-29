@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Vérification locale avant push (push sur main = mise en production) : les mêmes contrôles que la CI, arrêt au premier échec.
+# Vérification locale avant push (push sur main = mise en production), arrêt au premier échec.
+# La CI ajoute : lint, tests et e2e de legacy/ (pnpm legacy:check), audits de dépendances, tests du portail sur MySQL, recherche de secrets.
 #   pnpm verify            tout (site, design system, outils, PHP, contrat, scripts de déploiement)
 #   pnpm verify --no-e2e   sans les tests navigateur (plus rapide, à réserver aux changements PHP ou de documentation)
 # PHP : `php` doit être dans le PATH ; Composer est pris dans COMPOSER_BIN (par défaut « composer » ; la variable COMPOSER est réservée par Composer).
