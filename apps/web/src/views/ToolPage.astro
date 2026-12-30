@@ -26,6 +26,7 @@ import IcsRepair from '../tools/ics-repair/Tool';
 import IcsTableTool from '../tools/ics-table/Tool';
 import IcsSplit from '../tools/ics-split/Tool';
 import JsonFormatter from '../tools/json/Tool';
+import LatencyTool from '../tools/latency/Tool';
 import MailRecords from '../tools/mail-records/Tool';
 import PasswordStrength from '../tools/password-strength/Tool';
 import PasswordGenerator from '../tools/password/Tool';
@@ -35,6 +36,7 @@ import RegexTool from '../tools/regex/Tool';
 import SubnetCalculator from '../tools/subnet/Tool';
 import UnitConverter from '../tools/units/Tool';
 import SeoTool from '../tools/seo/Tool';
+import SpeedTool from '../tools/speed/Tool';
 import SitemapTool from '../tools/sitemap/Tool';
 import TlsTool from '../tools/tls/Tool';
 
@@ -68,6 +70,8 @@ const PRIVACY_NOTE = [
   'sitemap',
   'qr',
   'tls',
+  'latency',
+  'speed',
 ];
 const privacy = PRIVACY_NOTE.includes(tool.id) ? (ui.seo.privacy ?? ui.privacy) : undefined;
 const hub = HUB[lang];
@@ -203,6 +207,8 @@ const ld = {
           headersPath={toolPath(findTool('email-headers')!, lang)}
         />
       )}
+      {toolId === 'latency' && <LatencyTool client:load lang={lang} />}
+      {toolId === 'speed' && <SpeedTool client:load lang={lang} />}
       {toolId === 'units' && <UnitConverter client:load lang={lang} />}
       {toolId === 'seo' && <SeoTool client:load lang={lang} />}
       {toolId === 'sitemap' && <SitemapTool client:load lang={lang} />}

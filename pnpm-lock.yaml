@@ -40,6 +40,9 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
+      '@cloudflare/speedtest':
+        specifier: ~1.17.0
+        version: 1.17.0
       '@grichard/tools-core':
         specifier: workspace:*
         version: link:../../packages/tools-core
@@ -596,6 +599,10 @@ packages:
   '@clack/prompts@1.9.0':
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
+
+  '@cloudflare/speedtest@1.17.0':
+    resolution: {integrity: sha512-u8iEX2VnGItFzZlYsx0tNovR8MDBiPcarCXlRFL+paqQMycqPZrFohIMQ47PEnal+tFPJubYFxxpAFg8ZaCYUQ==}
+    engines: {node: '>=18'}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -3758,6 +3765,8 @@ snapshots:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
+
+  '@cloudflare/speedtest@1.17.0': {}
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:

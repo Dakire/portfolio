@@ -19,6 +19,44 @@ export const DOH_ORIGINS = [
 export const PWNED_ORIGIN = 'https://api.pwnedpasswords.com';
 
 /**
+ * Serveurs mesurés par le test de latence et le test de débit, à la demande du visiteur : une adresse par serveur, jamais de joker
+ * (« *.amazonaws.com » autoriserait n'importe quel espace de stockage). Alignés avec tools-core, vérifié par tests/unit/htaccess.test.ts.
+ */
+export const MEASURE_ORIGINS = [
+  'https://www.google.com',
+  'https://www.youtube.com',
+  'https://www.amazon.fr',
+  'https://www.cloudflare.com',
+  'https://www.microsoft.com',
+  'https://www.apple.com',
+  'https://www.netflix.com',
+  'https://github.com',
+  'https://discord.com',
+  'https://dynamodb.eu-west-3.amazonaws.com',
+  'https://dynamodb.eu-central-1.amazonaws.com',
+  'https://dynamodb.eu-west-2.amazonaws.com',
+  'https://dynamodb.eu-west-1.amazonaws.com',
+  'https://dynamodb.eu-north-1.amazonaws.com',
+  'https://dynamodb.us-east-1.amazonaws.com',
+  'https://dynamodb.us-east-2.amazonaws.com',
+  'https://dynamodb.us-west-2.amazonaws.com',
+  'https://dynamodb.sa-east-1.amazonaws.com',
+  'https://dynamodb.ap-south-1.amazonaws.com',
+  'https://dynamodb.ap-southeast-1.amazonaws.com',
+  'https://dynamodb.ap-northeast-1.amazonaws.com',
+  'https://dynamodb.ap-southeast-2.amazonaws.com',
+  'https://store.steampowered.com',
+  'https://euw1.api.riotgames.com',
+  'https://eu.battle.net',
+  'https://public-ubiservices.ubi.com',
+  'https://www.xbox.com',
+  'https://www.playstation.com',
+  'https://www.nintendo.com',
+  'https://www.roblox.com',
+  'https://speed.cloudflare.com',
+];
+
+/**
  * Redirections permanentes (301) d'anciennes URL publiques : { de, vers } en chemins sans le préfixe de base, avec « / » final.
  * « de » désigne un dossier et tout ce qu'il contient (« /reference/gam/ » -> « /cheatsheets/gam/ »). Toute URL publique renommée s'ajoute ici,
  * et dans la clé « redirects » de tests/contract/contract.json.
@@ -61,7 +99,14 @@ export function buildCsp({ script = [], style = [] } = {}) {
     'style-src': ["'self'", ...quoted(style)],
     // Attributs style="" : produits par la coloration syntaxique (Shiki) ; aucun script ne peut s'en servir (voir ADR 0005).
     'style-src-attr': ["'unsafe-inline'"],
-    'connect-src': ["'self'", ...DOH_ORIGINS, PWNED_ORIGIN, ...GA_CONNECT, TURNSTILE],
+    'connect-src': [
+      "'self'",
+      ...DOH_ORIGINS,
+      PWNED_ORIGIN,
+      ...MEASURE_ORIGINS,
+      ...GA_CONNECT,
+      TURNSTILE,
+    ],
     'frame-src': [TURNSTILE],
     'img-src': [
       "'self'",

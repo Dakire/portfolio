@@ -21,6 +21,7 @@
     "@astrojs/preact": "^6.1.7",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@cloudflare/speedtest": "~1.17.0",
     "@grichard/tools-core": "workspace:*",
     "@grichard/ui": "workspace:*",
     "@prettier/plugin-php": "^0.26.0",

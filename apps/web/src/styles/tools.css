@@ -833,6 +833,18 @@ legend {
   margin-top: 0.2rem;
 }
 
+/* ---------- Test de latence, test de débit ---------- */
+.latency-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.latency-table tbody th {
+  border-bottom-color: var(--line);
+}
+.stack > .speed-stats {
+  margin-top: var(--space-4);
+}
+
 /* ---------- DNS Lookup ---------- */
 @media (min-width: 48rem) {
   .form-row-dns {

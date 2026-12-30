@@ -195,6 +195,26 @@
       "since": "web"
     },
     {
+      "path": "/outils/test-latence/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/latency-test/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/outils/test-debit/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
+      "path": "/en/tools/speed-test/",
+      "type": "text/html",
+      "since": "web"
+    },
+    {
       "path": "/outils/analyseur-rapport-dmarc/",
       "type": "text/html",
       "since": "web"

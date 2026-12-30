@@ -27,6 +27,7 @@ export const HUB = {
     local: 'dans votre navigateur',
     server: 'via le serveur du site',
     resolvers: 'depuis votre navigateur, via des résolveurs DNS publics',
+    measured: 'depuis votre navigateur, vers les serveurs mesurés',
   },
   en: {
     meta: {
@@ -55,6 +56,7 @@ export const HUB = {
     local: 'in your browser',
     server: 'through the site’s server',
     resolvers: 'from your browser, through public DNS resolvers',
+    measured: 'from your browser, to the measured servers',
   },
 };
 
@@ -98,14 +100,14 @@ export const TOOL_GROUPS = [
   },
   {
     id: 'network',
-    tools: ['subnet', 'units'],
+    tools: ['latency', 'speed', 'subnet', 'units'],
     fr: {
       title: 'Réseau et débits',
-      text: 'Découper un réseau en sous-réseaux, estimer un temps de téléchargement, convertir Go et Gio.',
+      text: 'Mesurer sa latence et son débit, découper un réseau en sous-réseaux, estimer un temps de téléchargement, convertir Go et Gio.',
     },
     en: {
       title: 'Networking and bandwidth',
-      text: 'Split a network into subnets, estimate a download time, convert GB and GiB.',
+      text: 'Measure your latency and speed, split a network into subnets, estimate a download time, convert GB and GiB.',
     },
   },
   {
@@ -155,13 +157,18 @@ export const RESOLVER_TOOLS: readonly string[] = [
   'blocklist',
 ];
 
+/** Outils qui mesurent la connexion du visiteur : requêtes de son navigateur vers des serveurs tiers (liste fermée, voir ADR 0021). */
+export const MEASURE_TOOLS: readonly string[] = ['latency', 'speed'];
+
 /** Où s'exécute un outil : mention affichée sur la page « Outils » et dans llms.txt. */
 export const toolMode = (id: string, lang: 'fr' | 'en'): string =>
   SERVER_TOOLS.includes(id)
     ? HUB[lang].server
     : RESOLVER_TOOLS.includes(id)
       ? HUB[lang].resolvers
-      : HUB[lang].local;
+      : MEASURE_TOOLS.includes(id)
+        ? HUB[lang].measured
+        : HUB[lang].local;
 
 /**
  * Besoins fréquents, formulés comme le visiteur les pense (et non par technologie) : liens directs en tête de la page « Outils »
@@ -242,6 +249,16 @@ export const TOOL_TASKS = [
     tool: 'ics-compare',
     fr: 'Vérifier qu’une migration d’agenda n’a rien perdu',
     en: 'Check that a calendar migration lost nothing',
+  },
+  {
+    tool: 'latency',
+    fr: 'Connaître son ping vers un site ou une région de serveurs',
+    en: 'Find out your ping to a website or server region',
+  },
+  {
+    tool: 'speed',
+    fr: 'Mesurer le débit de sa connexion internet',
+    en: 'Measure your internet connection speed',
   },
   {
     tool: 'subnet',

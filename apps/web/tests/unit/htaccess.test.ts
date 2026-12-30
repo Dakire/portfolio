@@ -1,10 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { PROPAGATION_RESOLVERS } from '@grichard/tools-core/dns/propagation';
 import { ENDPOINTS } from '@grichard/tools-core/dns/resolver';
+import { LATENCY_TARGETS } from '@grichard/tools-core/net/latency';
+import { SPEED_ORIGIN } from '@grichard/tools-core/net/speed';
 import { PWNED_ORIGIN } from '@grichard/tools-core/pwned';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error module JavaScript sans déclaration de types (script de build)
-import { REDIRECTS, buildCsp, buildHtaccess } from '../../scripts/lib/htaccess.mjs';
+import {
+  MEASURE_ORIGINS,
+  REDIRECTS,
+  buildCsp,
+  buildHtaccess,
+} from '../../scripts/lib/htaccess.mjs';
 
 const hashes = { script: ['sha256-AAA='], style: ['sha256-BBB='] };
 const directive = (csp: string, name: string): string[] =>
@@ -18,6 +25,12 @@ describe('Content-Security-Policy', () => {
     for (const { url } of [...PROPAGATION_RESOLVERS, ...ENDPOINTS])
       expect(connect, url).toContain(new URL(url).origin);
     expect(connect).toContain(PWNED_ORIGIN);
+  });
+
+  it('autorise les serveurs mesurés (latence, débit), et eux seuls, sans joker', () => {
+    const measured = [...LATENCY_TARGETS.map((t) => new URL(t.url).origin), SPEED_ORIGIN];
+    expect([...MEASURE_ORIGINS].sort()).toEqual([...new Set(measured)].sort());
+    expect(directive(csp, 'connect-src')).toEqual(expect.arrayContaining(measured));
   });
 
   it("n'autorise aucun script en ligne : seulement des empreintes", () => {

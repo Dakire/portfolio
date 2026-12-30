@@ -1,5 +1,7 @@
 // Icône de chaque outil (clé `icon` du registre) : partagée par la page « Outils » et l'accueil.
 import {
+  Activity,
+  ArrowDownUp,
   Binary,
   Braces,
   Calculator,
@@ -56,4 +58,6 @@ export const TOOL_ICONS = {
   qr: QrCode,
   regex: Regex,
   certificate: ShieldCheck,
+  activity: Activity,
+  transfer: ArrowDownUp,
 } as const satisfies Record<ToolIcon, unknown>;

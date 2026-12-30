@@ -44,6 +44,8 @@ const PAGES = [
   '/outils/beautifier-code/',
   '/outils/formateur-json/',
   '/outils/convertisseur-unites/',
+  '/outils/test-latence/',
+  '/outils/test-debit/',
   '/mentions-legales/',
   '/confidentialite/',
   '/accessibilite/',

@@ -55,4 +55,6 @@ export type ToolIcon =
   | 'sitemap'
   | 'qr'
   | 'regex'
-  | 'certificate';
+  | 'certificate'
+  | 'activity'
+  | 'transfer';

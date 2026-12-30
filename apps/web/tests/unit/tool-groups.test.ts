@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MEASURE_TOOLS,
   MENU_TOOLS,
   RESOLVER_TOOLS,
   SERVER_TOOLS,
@@ -18,6 +19,7 @@ describe('catégories de la page Outils', () => {
 
   it('chaque besoin fréquent, outil serveur ou outil du menu renvoie à un outil du registre', () => {
     for (const task of TOOL_TASKS) expect(ids).toContain(task.tool);
-    for (const id of [...SERVER_TOOLS, ...RESOLVER_TOOLS, ...MENU_TOOLS]) expect(ids).toContain(id);
+    for (const id of [...SERVER_TOOLS, ...RESOLVER_TOOLS, ...MEASURE_TOOLS, ...MENU_TOOLS])
+      expect(ids).toContain(id);
   });
 });

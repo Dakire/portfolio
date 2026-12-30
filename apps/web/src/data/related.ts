@@ -88,7 +88,7 @@ export const REF_RELATED: Record<string, Related> = {
     refs: ['evenements-windows', 'bios-uefi', 'active-directory'],
   },
   'active-directory': { refs: ['evenements-windows', 'reseau', 'windows-11'] },
-  reseau: { tools: ['dns', 'propagation', 'subnet'], refs: ['linux-proxmox', 'windows-11'] },
+  reseau: { tools: ['dns', 'latency', 'subnet'], refs: ['linux-proxmox', 'windows-11'] },
   'linux-proxmox': { tools: ['subnet'], refs: ['reseau'] },
   'git-claude-code': { tools: ['json'] },
   'bios-uefi': {
@@ -173,7 +173,7 @@ export const POST_RELATED: Record<string, Related> = {
   'cyberattaque-credit-mutuel-arkea-novembre-2026': { tools: ['email-headers', 'password'] },
   'penurie-ram-ssd-prix-ia-2026': { tools: ['units'], refs: ['windows-11', 'bios-uefi'] },
   'failles-openssh-symfony-novembre-2026': { refs: ['linux-proxmox', 'reseau'] },
-  'go-gio-disque-931-go-temps-telechargement': { tools: ['units', 'subnet'] },
+  'go-gio-disque-931-go-temps-telechargement': { tools: ['units', 'speed'] },
   'decoder-jeton-jwt-lire-verifier': { tools: ['encoder', 'json'] },
   'mot-de-passe-solide-longueur-entropie-nist': {
     tools: ['password', 'password-strength'],
@@ -190,7 +190,7 @@ export const POST_RELATED: Record<string, Related> = {
   },
   'mot-de-passe-compromis-verifier-fuite': { tools: ['password-strength', 'password'] },
   'premier-diagnostic-internet-mail-wifi': {
-    tools: ['dns', 'propagation', 'email-headers'],
+    tools: ['speed', 'latency', 'dns', 'email-headers'],
     refs: ['windows-11'],
   },
   'remettre-code-en-forme-minifie-indentation': {

@@ -13,6 +13,7 @@ import { ICS_REPAIR } from './ics-repair/text';
 import { ICS_SPLIT } from './ics-split/text';
 import { ICS_TABLE } from './ics-table/text';
 import { JSON_TOOL } from './json/text';
+import { LATENCY } from './latency/text';
 import { MAIL_RECORDS } from './mail-records/text';
 import { PASSWORD } from './password/text';
 import { PASSWORD_STRENGTH } from './password-strength/text';
@@ -27,6 +28,7 @@ import { REGEX_TOOL } from './regex/text';
 import { SUBNET } from './subnet/text';
 import type { ToolPageUi, ToolIcon, ToolTexts } from './types';
 import { SEO_TOOL } from './seo/text';
+import { SPEED } from './speed/text';
 import { SITEMAP_TOOL } from './sitemap/text';
 import { TLS_TOOL } from './tls/text';
 import { UNITS_TOOL } from './units/text';
@@ -123,6 +125,18 @@ export const TOOLS = [
     slug: { fr: 'convertisseur-unites', en: 'unit-converter' },
     icon: 'ruler',
     text: UNITS_TOOL,
+  },
+  {
+    id: 'latency',
+    slug: { fr: 'test-latence', en: 'latency-test' },
+    icon: 'activity',
+    text: LATENCY,
+  },
+  {
+    id: 'speed',
+    slug: { fr: 'test-debit', en: 'speed-test' },
+    icon: 'transfer',
+    text: SPEED,
   },
   { id: 'seo', slug: { fr: 'seo', en: 'seo' }, icon: 'search', text: SEO_TOOL },
   { id: 'sitemap', slug: { fr: 'sitemap', en: 'sitemap' }, icon: 'sitemap', text: SITEMAP_TOOL },
