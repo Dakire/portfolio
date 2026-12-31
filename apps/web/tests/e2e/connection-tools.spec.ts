@@ -36,12 +36,18 @@ test.describe('test de latence', () => {
     expect(calls).toBe(0);
     await page.getByRole('button', { name: 'Lancer le test' }).click();
     await expect(page.locator('.verdict')).toContainText('Le plus rapide', { timeout: 20_000 });
-    await expect(page.locator('#outil table')).toHaveCount(5);
+    await expect(page.locator('#outil table')).toHaveCount(7);
     await expect(page.locator('#outil tbody tr')).toHaveCount(LATENCY_TARGETS.length);
     await expect(page.getByRole('row', { name: /GitHub/ })).toContainText('Sans réponse');
     await expect(page.getByRole('row', { name: /Google/ })).toContainText('0/10');
     await expect(page.getByRole('row', { name: /Steam/ })).toContainText('0/10');
-    await expect(page.getByRole('row', { name: /^Paris/ })).toContainText(/\d+ ms/);
+    for (const name of ['Régions Valorant', 'Régions Counter-Strike 2', 'Régions cloud (AWS)'])
+      await expect(
+        page.getByRole('region', { name }).getByRole('row', { name: /^Paris/ }),
+      ).toContainText(/\d+ ms/);
+    // Aucun code de fournisseur (« eu-west-3 », « ams-nl ») affiché à la place d'un nom de lieu
+    const names = await page.locator('#outil tbody th').allInnerTexts();
+    expect(names.filter((n) => /^[a-z]{2,3}-/.test(n))).toEqual([]);
     // Repères partagés : Francfort sert à Fortnite et à EUNE, mesuré une seule fois, affiché dans les deux tableaux
     await expect(page.getByRole('row', { name: /^EUW \(Amsterdam\)/ })).toContainText('0/10');
     const cells = async (name: RegExp) =>
@@ -68,6 +74,8 @@ test.describe('test de latence', () => {
     await page.getByRole('checkbox', { name: 'Common websites' }).uncheck();
     await page.getByRole('checkbox', { name: 'Fortnite regions' }).uncheck();
     await page.getByRole('checkbox', { name: 'League of Legends regions' }).uncheck();
+    await page.getByRole('checkbox', { name: 'Valorant regions' }).uncheck();
+    await page.getByRole('checkbox', { name: 'Counter-Strike 2 regions' }).uncheck();
     await page.getByRole('checkbox', { name: 'Cloud regions (AWS)' }).uncheck();
     await page.getByRole('button', { name: 'Start the test' }).click();
     await expect(page.locator('#outil table')).toHaveCount(1);

@@ -1,11 +1,11 @@
 // Test de latence depuis le navigateur : une page web ne peut pas envoyer d'ICMP (« ping »), on chronomètre donc de petites requêtes HTTPS
 // sur une connexion déjà ouverte. Réponses opaques (mode no-cors) : seul le temps est lu, jamais le contenu.
 
-export type LatencyGroup = 'sites' | 'fortnite' | 'lol' | 'regions' | 'games';
+export type LatencyGroup = 'sites' | 'fortnite' | 'lol' | 'valorant' | 'cs2' | 'regions' | 'games';
 export interface LatencyTarget {
   id: string;
   group: LatencyGroup;
-  /** Nom propre ; pour une région, le code du fournisseur (le nom du lieu est dans les textes du site). */
+  /** Nom propre ; pour un lieu, le code du fournisseur (« eu-west-3 », « ams-nl »), traduit dans les textes du site. */
   name: string;
   url: string;
 }
@@ -20,6 +20,9 @@ const awsUrl = (region: string) => `https://dynamodb.${region}.amazonaws.com/pin
 const aws = (region: string) => site('regions', region, region, awsUrl(region));
 /** Page de test réseau d'un hébergeur, dans les villes sans région AWS ; adresse statique (l'accueil, calculé, ajoute 200 ms). */
 const vultrUrl = (city: string) => `https://${city}-ping.vultr.com/robots.txt`;
+/** Serveur désigné par sa ville : région AWS (« eu-west-3 ») ou ville de Vultr (« ams-nl »). */
+const place = (group: LatencyGroup) => (code: string) =>
+  site(group, `${group}-${code}`, code, /\d$/.test(code) ? awsUrl(code) : vultrUrl(code));
 
 /** Liste fermée : chaque origine figure aussi dans la CSP (MEASURE_ORIGINS de apps/web/scripts/lib/htaccess.mjs, vérifié par un test) ;
  * les adresses ne redirigent pas vers une autre origine, ce que la CSP bloquerait. */
@@ -56,6 +59,57 @@ export const LATENCY_TARGETS: readonly LatencyTarget[] = [
   site('lol', 'lol-kr', 'KR', awsUrl('ap-northeast-2')),
   site('lol', 'lol-sea', 'SEA', awsUrl('ap-southeast-1')),
   site('lol', 'lol-oce', 'OCE', awsUrl('ap-southeast-2')),
+  // Valorant : Riot ne publie pas de liste ; villes relevées par un guide tiers (voir ADR 0021), sans Istanbul ni Bahreïn.
+  ...[
+    'eu-west-3',
+    'eu-central-1',
+    'eu-west-2',
+    'mad-es',
+    'waw-pl',
+    'eu-north-1',
+    'us-east-1',
+    'il-us',
+    'ga-us',
+    'tx-us',
+    'us-west-1',
+    'us-west-2',
+    'mx-central-1',
+    'fl-us',
+    'scl-cl',
+    'sa-east-1',
+    'ap-south-1',
+    'ap-southeast-1',
+    'ap-east-1',
+    'ap-northeast-2',
+    'ap-northeast-1',
+    'ap-southeast-2',
+  ].map(place('valorant')),
+  // Counter-Strike 2 : villes du réseau de Valve (GetSDRConfig, application 730), hors Chine et villes sans serveur mesurable.
+  ...[
+    'eu-west-3',
+    'eu-central-1',
+    'eu-west-2',
+    'ams-nl',
+    'mad-es',
+    'waw-pl',
+    'eu-north-1',
+    'us-east-1',
+    'ga-us',
+    'il-us',
+    'tx-us',
+    'lax-ca-us',
+    'wa-us',
+    'scl-cl',
+    'sa-east-1',
+    'jnb-za',
+    'me-central-1',
+    'ap-south-1',
+    'ap-southeast-1',
+    'ap-east-1',
+    'ap-northeast-2',
+    'ap-northeast-1',
+    'ap-southeast-2',
+  ].map(place('cs2')),
   ...[
     'eu-west-3',
     'eu-central-1',

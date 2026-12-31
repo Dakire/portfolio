@@ -3,16 +3,16 @@ export const LATENCY = {
   fr: {
     ui: {
       meta: {
-        title: 'Test de ping : Fortnite, League of Legends, Google | Guillaume Richard',
+        title: 'Test de ping : Fortnite, LoL, Valorant, CS2, Google | Guillaume Richard',
         description:
-          'Mesurez votre latence vers Google, Amazon, les régions de Fortnite et League of Legends, 13 régions AWS et Steam ou Xbox, avec la gigue. Gratuit.',
+          'Mesurez votre latence vers Google, Amazon, les régions de Fortnite, LoL, Valorant et Counter-Strike 2, et 13 régions AWS, avec la gigue. Gratuit.',
         appDescription:
           'Test de latence gratuit dans le navigateur : médiane, moyenne, gigue et échecs vers des sites courants, des régions cloud et des services de jeux.',
       },
       name: 'Test de latence',
-      card: 'Votre latence moyenne vers Google, Amazon, les régions de Fortnite et League of Legends, AWS, Steam ou Xbox.',
+      card: 'Votre latence moyenne vers Google, Amazon, les régions de Fortnite, League of Legends, Valorant et Counter-Strike 2, ou AWS.',
       keywords:
-        'ping moyen fortnite league of legends lol euw eune test latence gigue jitter ms serveur jeux jeu en ligne lag google amazon aws steam riot battle.net xbox playstation',
+        'ping moyen fortnite league of legends lol euw eune valorant counter-strike 2 cs2 test latence gigue jitter ms serveur jeux jeu en ligne lag google amazon aws steam riot battle.net xbox playstation',
       h1: 'Test de latence (ping moyen)',
       intro:
         'Mesurez le temps de réponse de vos sites, des grandes régions cloud et des services de jeux, depuis votre connexion.',
@@ -27,6 +27,8 @@ export const LATENCY = {
         sites: 'Sites courants',
         fortnite: 'Régions Fortnite',
         lol: 'Régions League of Legends',
+        valorant: 'Régions Valorant',
+        cs2: 'Régions Counter-Strike 2',
         regions: 'Régions cloud (AWS)',
         games: 'Services de jeux',
       },
@@ -35,6 +37,9 @@ export const LATENCY = {
         fortnite:
           'Estimation : serveur AWS proche de chaque région du jeu (Dallas : autre hébergeur). Epic ne publie pas la ville de ses serveurs.',
         lol: 'Estimation : un serveur de la même ville, pas celui de Riot. Villes indiquées par le wiki de la communauté.',
+        valorant:
+          'Estimation : un serveur de la même ville ou du même État, pas celui de Riot. Villes relevées par un guide tiers : Riot n’en publie pas la liste.',
+        cs2: 'Estimation : un serveur de la même ville ou de la même zone. Villes du réseau de Valve, qui ne précise pas lesquelles hébergent des parties.',
         regions: 'Serveurs situés dans la région indiquée : le meilleur repère de distance.',
         games:
           'Sites et services web des éditeurs, pas les serveurs de partie : votre ping en jeu sera différent.',
@@ -74,6 +79,22 @@ export const LATENCY = {
         'ap-southeast-1': 'Singapour',
         'ap-northeast-1': 'Tokyo',
         'ap-southeast-2': 'Sydney',
+        'ap-northeast-2': 'Séoul',
+        'ap-east-1': 'Hong Kong',
+        'me-central-1': 'Émirats arabes unis',
+        'mx-central-1': 'Mexique',
+        'us-west-1': 'Californie du Nord',
+        'ams-nl': 'Amsterdam',
+        'mad-es': 'Madrid',
+        'waw-pl': 'Varsovie',
+        'ga-us': 'Atlanta',
+        'il-us': 'Chicago',
+        'tx-us': 'Dallas',
+        'fl-us': 'Miami',
+        'lax-ca-us': 'Los Angeles',
+        'wa-us': 'Seattle',
+        'scl-cl': 'Santiago',
+        'jnb-za': 'Johannesburg',
       },
       results: {
         title: 'Résultats',
@@ -135,8 +156,8 @@ export const LATENCY = {
             'Non. Les parties passent en général par UDP, vers des serveurs qu’un navigateur ne peut pas joindre. Le ping affiché par le jeu fait foi. L’outil sert à savoir si votre connexion est rapide et stable, et à comparer les régions.',
           ],
           [
-            'D’où viennent les régions de Fortnite et de League of Legends ?',
-            'AWS indique que les serveurs de Fortnite tournent sur son cloud, sans préciser les villes : l’outil mesure la région AWS la plus proche de chaque région du jeu. Pour League of Legends, il mesure un serveur situé dans la ville donnée par le wiki de la communauté, comme Amsterdam pour EUW. C’est une bonne estimation de la distance, pas votre ping exact.',
+            'D’où viennent les régions des jeux ?',
+            'AWS indique que les serveurs de Fortnite tournent sur son cloud, sans préciser les villes : l’outil mesure la région AWS la plus proche de chaque région du jeu. Pour League of Legends, il mesure un serveur situé dans la ville donnée par le wiki de la communauté, comme Amsterdam pour EUW. Pour Valorant, les villes viennent d’un guide tiers, car Riot n’en publie pas la liste ; pour Counter-Strike 2, du réseau de relais que Valve rend public. C’est une bonne estimation de la distance, pas votre ping exact.',
           ],
           [
             'Quelle région cloud regarder pour un autre jeu ?',
@@ -157,16 +178,16 @@ export const LATENCY = {
   en: {
     ui: {
       meta: {
-        title: 'Ping test: Fortnite, League of Legends, Google | Guillaume Richard',
+        title: 'Ping test: Fortnite, LoL, Valorant, CS2, Google | Guillaume Richard',
         description:
-          'Measure your latency to Google, Amazon, Fortnite and League of Legends regions, 13 AWS regions and Steam or Xbox, with jitter. Free.',
+          'Measure your latency to Google, Amazon, Fortnite, LoL, Valorant and Counter-Strike 2 regions, and 13 AWS regions, with jitter. Free.',
         appDescription:
           'Free in-browser latency test: median, average, jitter and failures to common websites, cloud regions and game services.',
       },
       name: 'Latency Test',
-      card: 'Your average latency to Google, Amazon, Fortnite and League of Legends regions, AWS, Steam or Xbox.',
+      card: 'Your average latency to Google, Amazon, Fortnite, League of Legends, Valorant and Counter-Strike 2 regions, or AWS.',
       keywords:
-        'average ping fortnite league of legends lol euw eune latency test jitter ms game server online gaming lag google amazon aws steam riot battle.net xbox playstation',
+        'average ping fortnite league of legends lol euw eune valorant counter-strike 2 cs2 latency test jitter ms game server online gaming lag google amazon aws steam riot battle.net xbox playstation',
       h1: 'Latency test (average ping)',
       intro:
         'Measure how fast websites, major cloud regions and game services respond, from your own connection.',
@@ -181,6 +202,8 @@ export const LATENCY = {
         sites: 'Common websites',
         fortnite: 'Fortnite regions',
         lol: 'League of Legends regions',
+        valorant: 'Valorant regions',
+        cs2: 'Counter-Strike 2 regions',
         regions: 'Cloud regions (AWS)',
         games: 'Game services',
       },
@@ -189,6 +212,9 @@ export const LATENCY = {
         fortnite:
           'Estimate: an AWS server near each game region (Dallas: another host). Epic does not publish the city of its servers.',
         lol: 'Estimate: a server in the same city, not Riot’s own. Cities as listed by the community wiki.',
+        valorant:
+          'Estimate: a server in the same city or state, not Riot’s own. Cities as listed by a third-party guide: Riot does not publish the list.',
+        cs2: 'Estimate: a server in the same city or area. Cities of Valve’s network, which does not say which ones host matches.',
         regions: 'Servers located in the region shown: the best indicator of distance.',
         games:
           'Publishers’ websites and web services, not match servers: your in-game ping will differ.',
@@ -228,6 +254,22 @@ export const LATENCY = {
         'ap-southeast-1': 'Singapore',
         'ap-northeast-1': 'Tokyo',
         'ap-southeast-2': 'Sydney',
+        'ap-northeast-2': 'Seoul',
+        'ap-east-1': 'Hong Kong',
+        'me-central-1': 'United Arab Emirates',
+        'mx-central-1': 'Mexico',
+        'us-west-1': 'Northern California',
+        'ams-nl': 'Amsterdam',
+        'mad-es': 'Madrid',
+        'waw-pl': 'Warsaw',
+        'ga-us': 'Atlanta',
+        'il-us': 'Chicago',
+        'tx-us': 'Dallas',
+        'fl-us': 'Miami',
+        'lax-ca-us': 'Los Angeles',
+        'wa-us': 'Seattle',
+        'scl-cl': 'Santiago',
+        'jnb-za': 'Johannesburg',
       },
       results: {
         title: 'Results',
@@ -288,8 +330,8 @@ export const LATENCY = {
             'No. Matches usually run over UDP, to servers a browser cannot reach. The ping shown by the game is the reference. The tool tells you whether your connection is fast and steady, and lets you compare regions.',
           ],
           [
-            'Where do the Fortnite and League of Legends regions come from?',
-            'AWS states that Fortnite’s servers run on its cloud, without naming the cities: the tool measures the AWS region closest to each game region. For League of Legends, it measures a server in the city listed by the community wiki, such as Amsterdam for EUW. This is a good estimate of distance, not your exact ping.',
+            'Where do the game regions come from?',
+            'AWS states that Fortnite’s servers run on its cloud, without naming the cities: the tool measures the AWS region closest to each game region. For League of Legends, it measures a server in the city listed by the community wiki, such as Amsterdam for EUW. For Valorant, the cities come from a third-party guide, as Riot does not publish the list; for Counter-Strike 2, from the relay network Valve makes public. This is a good estimate of distance, not your exact ping.',
           ],
           [
             'Which cloud region should I look at for another game?',

@@ -17,10 +17,12 @@ import { LATENCY } from './text';
 
 type Ui = (typeof LATENCY)['fr']['ui'];
 type Status = 'idle' | 'running' | 'stopped' | 'done';
-const GROUPS: LatencyGroup[] = ['sites', 'fortnite', 'lol', 'regions', 'games'];
+const GROUPS: LatencyGroup[] = ['sites', 'fortnite', 'lol', 'valorant', 'cs2', 'regions', 'games'];
 
-const nameOf = (target: LatencyTarget, ui: Ui): string =>
-  (ui.places as Record<string, string>)[target.id] ?? target.name;
+const nameOf = (target: LatencyTarget, ui: Ui): string => {
+  const places: Record<string, string> = ui.places;
+  return places[target.id] ?? places[target.name] ?? target.name;
+};
 
 function GroupTable({
   group,
