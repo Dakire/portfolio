@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  distinctTargets,
   LATENCY_TARGETS,
   latencyLevel,
   latencyStats,
@@ -76,6 +77,12 @@ describe('mesure', () => {
     );
     await expect(run).rejects.toThrow();
     expect(seen).toEqual(['a']);
+  });
+
+  it('mesure une seule fois un serveur présent dans plusieurs groupes', () => {
+    const distinct = distinctTargets(LATENCY_TARGETS);
+    expect(distinct.length).toBeLessThan(LATENCY_TARGETS.length);
+    expect(new Set(distinct.map((t) => t.url)).size).toBe(distinct.length);
   });
 
   it('la liste a des identifiants uniques et des adresses HTTPS', () => {

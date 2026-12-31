@@ -1,4 +1,5 @@
 import {
+  distinctTargets,
   LATENCY_TARGETS,
   latencyLevel,
   runLatency,
@@ -16,7 +17,7 @@ import { LATENCY } from './text';
 
 type Ui = (typeof LATENCY)['fr']['ui'];
 type Status = 'idle' | 'running' | 'stopped' | 'done';
-const GROUPS: LatencyGroup[] = ['sites', 'regions', 'games'];
+const GROUPS: LatencyGroup[] = ['sites', 'fortnite', 'lol', 'regions', 'games'];
 
 const nameOf = (target: LatencyTarget, ui: Ui): string =>
   (ui.places as Record<string, string>)[target.id] ?? target.name;
@@ -38,10 +39,10 @@ function GroupTable({
 }) {
   const r = ui.results;
   // Une fois le test fini, du plus rapide au plus lent ; pendant le test, l'ordre ne bouge pas sous les yeux
-  const rank = (t: LatencyTarget) => results.get(t.id)?.stats?.median ?? Infinity;
+  const rank = (t: LatencyTarget) => results.get(t.url)?.stats?.median ?? Infinity;
   const rows = running
     ? targets
-    : targets.filter((t) => results.has(t.id)).toSorted((a, b) => (rank(a) < rank(b) ? -1 : 1));
+    : targets.filter((t) => results.has(t.url)).toSorted((a, b) => (rank(a) < rank(b) ? -1 : 1));
   if (rows.length === 0) return null;
   return (
     <div class="stack">
@@ -63,7 +64,7 @@ function GroupTable({
           </thead>
           <tbody>
             {rows.map((target) => {
-              const result = results.get(target.id);
+              const result = results.get(target.url);
               const stats = result?.stats;
               return (
                 <tr key={target.id}>
@@ -104,6 +105,7 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
   const abortRef = useRef<AbortController | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const running = status === 'running';
+  const total = distinctTargets(tested).length;
 
   useEffect(() => () => abortRef.current?.abort(), []);
   useEffect(() => {
@@ -119,10 +121,10 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
     setStatus('running');
     try {
       await runLatency(
-        targets,
+        distinctTargets(targets),
         (result) => {
           if (!controller.signal.aborted)
-            setResults((previous) => new Map(previous).set(result.id, result));
+            setResults((previous) => new Map(previous).set(result.url, result));
         },
         { signal: controller.signal },
       );
@@ -135,13 +137,13 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
   const ms = (value: number) => `${Math.round(value).toLocaleString(lang)} ms`;
   const best = tested
     .flatMap((t) => {
-      const stats = results.get(t.id)?.stats;
+      const stats = results.get(t.url)?.stats;
       return stats ? [{ name: nameOf(t, ui), median: stats.median }] : [];
     })
     .sort((a, b) => a.median - b.median)[0];
   const summary =
     status === 'stopped'
-      ? r.stopped(results.size, tested.length)
+      ? r.stopped(results.size, total)
       : best
         ? r.best(best.name, ms(best.median))
         : r.nothing;
@@ -203,7 +205,7 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
       </div>
 
       <div role="status" aria-live="polite" class="visually-hidden">
-        {running ? r.progress(0, tested.length) : status === 'idle' ? '' : summary}
+        {running ? r.progress(0, total) : status === 'idle' ? '' : summary}
       </div>
 
       {status !== 'idle' && (
@@ -213,7 +215,7 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
             <h2 ref={headingRef} tabIndex={-1} class="result-heading">
               {r.title}
             </h2>
-            <p class="verdict">{running ? r.progress(results.size, tested.length) : summary}</p>
+            <p class="verdict">{running ? r.progress(results.size, total) : summary}</p>
             {GROUPS.map((group) => {
               const targets = tested.filter((t) => t.group === group);
               return (

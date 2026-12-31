@@ -1,7 +1,7 @@
 // Test de latence depuis le navigateur : une page web ne peut pas envoyer d'ICMP (« ping »), on chronomètre donc de petites requêtes HTTPS
 // sur une connexion déjà ouverte. Réponses opaques (mode no-cors) : seul le temps est lu, jamais le contenu.
 
-export type LatencyGroup = 'sites' | 'regions' | 'games';
+export type LatencyGroup = 'sites' | 'fortnite' | 'lol' | 'regions' | 'games';
 export interface LatencyTarget {
   id: string;
   group: LatencyGroup;
@@ -16,12 +16,10 @@ const site = (group: LatencyGroup, id: string, name: string, url: string): Laten
   name,
   url,
 });
-const aws = (region: string): LatencyTarget => ({
-  id: region,
-  group: 'regions',
-  name: region,
-  url: `https://dynamodb.${region}.amazonaws.com/ping`,
-});
+const awsUrl = (region: string) => `https://dynamodb.${region}.amazonaws.com/ping`;
+const aws = (region: string) => site('regions', region, region, awsUrl(region));
+/** Page de test réseau d'un hébergeur, dans les villes sans région AWS ; adresse statique (l'accueil, calculé, ajoute 200 ms). */
+const vultrUrl = (city: string) => `https://${city}-ping.vultr.com/robots.txt`;
 
 /** Liste fermée : chaque origine figure aussi dans la CSP (MEASURE_ORIGINS de apps/web/scripts/lib/htaccess.mjs, vérifié par un test) ;
  * les adresses ne redirigent pas vers une autre origine, ce que la CSP bloquerait. */
@@ -35,6 +33,29 @@ export const LATENCY_TARGETS: readonly LatencyTarget[] = [
   site('sites', 'netflix', 'Netflix', 'https://www.netflix.com/robots.txt'),
   site('sites', 'github', 'GitHub', 'https://github.com/robots.txt'),
   site('sites', 'discord', 'Discord', 'https://discord.com/robots.txt'),
+  // Fortnite tourne sur AWS, mais Epic ne publie pas de ville : régions AWS les plus proches des régions du jeu (voir ADR 0021).
+  site('fortnite', 'fn-eu-de', 'Europe', awsUrl('eu-central-1')),
+  site('fortnite', 'fn-eu-fr', 'Europe', awsUrl('eu-west-3')),
+  site('fortnite', 'fn-eu-uk', 'Europe', awsUrl('eu-west-2')),
+  site('fortnite', 'fn-nae', 'NA-East', awsUrl('us-east-1')),
+  site('fortnite', 'fn-nac', 'NA-Central', vultrUrl('tx-us')),
+  site('fortnite', 'fn-naw', 'NA-West', awsUrl('us-west-2')),
+  site('fortnite', 'fn-br', 'Brazil', awsUrl('sa-east-1')),
+  site('fortnite', 'fn-asia', 'Asia', awsUrl('ap-northeast-1')),
+  site('fortnite', 'fn-oce', 'Oceania', awsUrl('ap-southeast-2')),
+  site('fortnite', 'fn-me', 'Middle East', awsUrl('me-central-1')),
+  // League of Legends : villes données par le wiki communautaire ; on mesure un serveur de la même ville, pas ceux de Riot.
+  site('lol', 'lol-euw', 'EUW', vultrUrl('ams-nl')),
+  site('lol', 'lol-eune', 'EUNE', awsUrl('eu-central-1')),
+  site('lol', 'lol-ru', 'RU', awsUrl('eu-north-1')),
+  site('lol', 'lol-na', 'NA', vultrUrl('il-us')),
+  site('lol', 'lol-lan', 'LAN', vultrUrl('fl-us')),
+  site('lol', 'lol-las', 'LAS', vultrUrl('scl-cl')),
+  site('lol', 'lol-br', 'BR', awsUrl('sa-east-1')),
+  site('lol', 'lol-jp', 'JP', awsUrl('ap-northeast-1')),
+  site('lol', 'lol-kr', 'KR', awsUrl('ap-northeast-2')),
+  site('lol', 'lol-sea', 'SEA', awsUrl('ap-southeast-1')),
+  site('lol', 'lol-oce', 'OCE', awsUrl('ap-southeast-2')),
   ...[
     'eu-west-3',
     'eu-central-1',
@@ -90,6 +111,7 @@ export const latencyLevel = (ms: number): LatencyLevel =>
 
 export interface LatencyResult {
   id: string;
+  url: string;
   stats: LatencyStats | null;
   /** Requêtes sans réponse, sur `sent` envoyées (ouverture de connexion non comprise). */
   failed: number;
@@ -139,7 +161,7 @@ export async function measureLatency(
 
   // Ouverture de la connexion (DNS, TCP, TLS). Deux échecs de suite : le serveur est injoignable ou bloqué, inutile d'insister.
   if ((await once()) === null && (await once()) === null)
-    return { id: target.id, stats: null, failed: 0, sent: 0 };
+    return { id: target.id, url: target.url, stats: null, failed: 0, sent: 0 };
 
   const samples: number[] = [];
   let failed = 0;
@@ -154,8 +176,19 @@ export async function measureLatency(
       inARow = 0;
     }
   }
-  return { id: target.id, stats: latencyStats(samples), failed, sent: samples.length + failed };
+  return {
+    id: target.id,
+    url: target.url,
+    stats: latencyStats(samples),
+    failed,
+    sent: samples.length + failed,
+  };
 }
+
+/** Une seule cible par adresse : un même serveur peut servir de repère dans plusieurs groupes. */
+export const distinctTargets = (targets: readonly LatencyTarget[]): LatencyTarget[] => [
+  ...new Map(targets.map((t) => [t.url, t])).values(),
+];
 
 /** Mesure une liste de serveurs, quelques-uns à la fois : tous ensemble, ils se ralentiraient et fausseraient le résultat. */
 export async function runLatency(
