@@ -18,6 +18,7 @@ export const LATENCY = {
         'Mesurez le temps de réponse de vos sites, des grandes régions cloud et des services de jeux, depuis votre connexion.',
       form: {
         groups: 'Serveurs à tester',
+        remembered: 'Votre choix est retenu dans ce navigateur, sans être envoyé.',
         start: 'Lancer le test',
         again: 'Relancer',
         stop: 'Arrêter',
@@ -193,6 +194,7 @@ export const LATENCY = {
         'Measure how fast websites, major cloud regions and game services respond, from your own connection.',
       form: {
         groups: 'Servers to test',
+        remembered: 'Your choice is remembered in this browser and is not sent anywhere.',
         start: 'Start the test',
         again: 'Run again',
         stop: 'Stop',

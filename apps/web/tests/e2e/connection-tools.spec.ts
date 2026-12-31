@@ -61,6 +61,35 @@ test.describe('test de latence', () => {
     ).toBeLessThanOrEqual(0);
   });
 
+  test('les groupes cochés sont retenus d’une visite à l’autre, et oubliés quand tout est recoché', async ({
+    page,
+  }) => {
+    const stored = () => page.evaluate(() => localStorage.getItem('latency-groups'));
+    const box = (name: string) => page.getByRole('checkbox', { name });
+    await ready(page, '/outils/test-latence/');
+    expect(await stored()).toBeNull();
+    await box('Régions cloud (AWS)').uncheck();
+    await box('Services de jeux').uncheck();
+
+    // Même choix au rechargement, et dans l'autre langue
+    for (const [path, off, on] of [
+      ['/outils/test-latence/', 'Régions cloud (AWS)', 'Régions Valorant'],
+      ['/en/tools/latency-test/', 'Cloud regions (AWS)', 'Valorant regions'],
+    ] as const) {
+      await ready(page, path);
+      await expect(box(off)).not.toBeChecked();
+      await expect(box(on)).toBeChecked();
+    }
+    await box('Cloud regions (AWS)').check();
+    await box('Game services').check();
+    expect(await stored()).toBeNull();
+
+    // Valeur inconnue (ancienne version, modification à la main) : réglage de départ
+    await page.evaluate(() => localStorage.setItem('latency-groups', 'inconnu'));
+    await ready(page, '/outils/test-latence/');
+    await expect(page.locator('#outil input:checked')).toHaveCount(7);
+  });
+
   test('un seul groupe, puis arrêt en cours de route', async ({ page }) => {
     await page.route(
       (url) => origins.has(url.origin),

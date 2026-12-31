@@ -8,7 +8,7 @@ import {
   type LatencyTarget,
 } from '@grichard/tools-core/net/latency';
 import { Play, Square } from 'lucide-preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Lang } from '../../lib/i18n';
 import Button from '../ui/Button';
 import { Check } from '../ui/Choice';
@@ -18,6 +18,30 @@ import { LATENCY } from './text';
 type Ui = (typeof LATENCY)['fr']['ui'];
 type Status = 'idle' | 'running' | 'stopped' | 'done';
 const GROUPS: LatencyGroup[] = ['sites', 'fortnite', 'lol', 'valorant', 'cs2', 'regions', 'games'];
+
+const STORAGE_KEY = 'latency-groups';
+
+/** Groupes retenus d'une visite à l'autre ; null sans choix valable (premier passage, stockage bloqué, valeur inconnue). */
+function savedGroups(): LatencyGroup[] | null {
+  try {
+    const saved = (localStorage.getItem(STORAGE_KEY) ?? '').split(',');
+    const known = GROUPS.filter((g) => saved.includes(g));
+    return known.length > 0 ? known : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Tout coché (le réglage de départ) ou rien de coché : il n'y a rien à retenir. */
+function saveGroups(groups: LatencyGroup[]): void {
+  try {
+    if (groups.length === 0 || groups.length === GROUPS.length)
+      localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, groups.join(','));
+  } catch {
+    // stockage bloqué : le choix vaut pour cette visite
+  }
+}
 
 const nameOf = (target: LatencyTarget, ui: Ui): string => {
   const places: Record<string, string> = ui.places;
@@ -109,6 +133,11 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
   const running = status === 'running';
   const total = distinctTargets(tested).length;
 
+  // Après l'hydratation (le HTML pré-rendu est le même pour tous), avant l'affichage : les cases ne clignotent pas
+  useLayoutEffect(() => {
+    const saved = savedGroups();
+    if (saved) setChosen(saved);
+  }, []);
   useEffect(() => () => abortRef.current?.abort(), []);
   useEffect(() => {
     if (status === 'done' || status === 'stopped') headingRef.current?.focus();
@@ -167,15 +196,18 @@ export default function LatencyTool({ lang }: { lang: Lang }) {
                 <Check
                   key={group}
                   checked={chosen.includes(group)}
-                  onChange={(on) =>
-                    setChosen((list) => GROUPS.filter((g) => (g === group ? on : list.includes(g))))
-                  }
+                  onChange={(on) => {
+                    const next = GROUPS.filter((g) => (g === group ? on : chosen.includes(g)));
+                    setChosen(next);
+                    saveGroups(next);
+                  }}
                 >
                   {ui.groups[group]}
                 </Check>
               ))}
             </div>
           </fieldset>
+          <p class="tool-note">{ui.form.remembered}</p>
           {chosen.length === 0 && (
             <p class="tool-note" role="alert">
               {ui.form.none}
